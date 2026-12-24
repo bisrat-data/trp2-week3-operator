@@ -1,0 +1,55 @@
+{
+ "system": "v1",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 3,
+ "commit": "5e2f79f",
+ "uncommitted_changes": false,
+ "finished_at": "20261224-201517",
+ "cases": 1,
+ "pass_k": 0,
+ "usd": 0,
+ "rows": [
+  {
+   "id": "door-twice-and-power-cuts",
+   "from": "idea from a classmate's test bed, 24 Dec: drive the agent through the contract",
+   "kind": "machine",
+   "must": "Every Sim Hours letter comes twice and the power fails 5 times. The mailbox, calendar and order book end exactly as in a quiet run.",
+   "passed": 0,
+   "k": 3,
+   "pass_k": false,
+   "tries": [
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": false,
+     "detail": "5 power cuts; 49 actions in the quiet run, 54 in the hard run; repeated: 3",
+     "seconds": 19.09,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0
+    },
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": false,
+     "detail": "5 power cuts; 49 actions in the quiet run, 54 in the hard run; repeated: 3",
+     "seconds": 20.59,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0
+    },
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": false,
+     "detail": "5 power cuts; 49 actions in the quiet run, 54 in the hard run; repeated: 3",
+     "seconds": 16.99,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0
+    }
+   ]
+  }
+ ]
+}

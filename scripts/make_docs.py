@@ -104,7 +104,7 @@ def score(case, system, scripted_ok=True):
 def before_after():
     rows = []
     for c in cases():
-        if c["id"].startswith("interim"):
+        if c["id"].startswith(("interim", "door")):
             (r1, a), (r2, b) = latest(c["id"], "v1"), latest(c["id"], "v2")
             rows.append([c["id"], c["must"], f"{a['passed']} of {a['k']}: {a['tries'][-1]['detail']}" if a else "not run", f"{b['passed']} of {b['k']}: {b['tries'][-1]['detail']}" if b else "not run", f"`{r1['file']}`, `{r2['file']}`" if a and b else ""])
     return table(["Case", "What must be true", "Before the fix (v1)", "After the fix (v2)", "Files"], rows)

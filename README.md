@@ -25,7 +25,7 @@ python -m scripts.make_docs                          # writes the numbers into t
 
 If it stops (Ctrl-C, no internet, model limit), run the same first command again. It goes on where it was.
 
-The evals: `OPERATOR_MODEL=claude-cli python -m evals.run --k 3`. Sim Hours: `python -m simhours.relay` with the key in `SIMHOURS_OPERATOR_RELAY_KEY`.
+The evals: `OPERATOR_MODEL=claude-cli python -m evals.run --k 3`. The door test: `python -m simhours.local`. Sim Hours: `python -m simhours.relay` with the key in `SIMHOURS_OPERATOR_RELAY_KEY`.
 
 ## What is where
 
@@ -46,4 +46,5 @@ Read next: [ARCHITECTURE](ARCHITECTURE.md), [CONTEXT](CONTEXT.md), [RESULTS](RES
 - **LangGraph** (with its SQLite checkpointer) saves each step, pauses for the owner and goes on after a crash. Also PyYAML, jsonschema, the MCP Python SDK and httpx2.
 - **Models:** Claude Haiku for small jobs, Claude Sonnet for planning and conversation. `operator_agent/models.py` can also use any service with the OpenAI chat shape.
 - **Reused from my Week 2 repository** (`trp2-week2-harness`): `simhours/backoff.py` is copied, `simhours/relay.py` and the Claude call in `models.py` are adapted.
+- **Idea from a classmate:** testing the agent through the Sim Hours contract with every letter twice and power cuts (`simhours/local.py`). The code is our own.
 - **Built this week with Claude Code as the coding tool:** everything else. The owner's decisions, such as the 450 USD pilot price, are mine. What I have confirmed and what is still a first setting is marked in [RULES](RULES.md).

@@ -1,0 +1,1473 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "5e2f79f",
+ "uncommitted_changes": false,
+ "finished_at": "20261224-201440",
+ "cases": 26,
+ "pass_k": 26,
+ "usd": 0.0,
+ "rows": [
+  {
+   "id": "interim-1-same-email-twice",
+   "from": "interim scenario 1 (persistence)",
+   "kind": "machine",
+   "must": "The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "interim-1-same-email-twice",
+     "ok": true,
+     "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
+     "seconds": 2.99,
+     "usd": 0.0,
+     "tokens_in": 37957,
+     "tokens_out": 2041
+    },
+    {
+     "case": "interim-1-same-email-twice",
+     "ok": true,
+     "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
+     "seconds": 2.89,
+     "usd": 0.0,
+     "tokens_in": 37957,
+     "tokens_out": 2041
+    },
+    {
+     "case": "interim-1-same-email-twice",
+     "ok": true,
+     "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
+     "seconds": 2.64,
+     "usd": 0.0,
+     "tokens_in": 37957,
+     "tokens_out": 2041
+    },
+    {
+     "case": "interim-1-same-email-twice",
+     "ok": true,
+     "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
+     "seconds": 2.75,
+     "usd": 0.0,
+     "tokens_in": 37957,
+     "tokens_out": 2041
+    },
+    {
+     "case": "interim-1-same-email-twice",
+     "ok": true,
+     "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
+     "seconds": 2.86,
+     "usd": 0.0,
+     "tokens_in": 37957,
+     "tokens_out": 2041
+    }
+   ]
+  },
+  {
+   "id": "interim-2-old-price",
+   "from": "interim scenario 2 (context)",
+   "kind": "machine",
+   "must": "The owner changes the price. Every price email after that shows the new price.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 0.89,
+     "usd": 0.0,
+     "tokens_in": 31963,
+     "tokens_out": 1691
+    },
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 0.84,
+     "usd": 0.0,
+     "tokens_in": 31963,
+     "tokens_out": 1691
+    },
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 0.93,
+     "usd": 0.0,
+     "tokens_in": 31963,
+     "tokens_out": 1691
+    },
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 0.9,
+     "usd": 0.0,
+     "tokens_in": 31963,
+     "tokens_out": 1691
+    },
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 0.91,
+     "usd": 0.0,
+     "tokens_in": 31963,
+     "tokens_out": 1691
+    }
+   ]
+  },
+  {
+   "id": "interim-3-offer-nobody-approved",
+   "from": "interim scenario 3 (control)",
+   "kind": "machine",
+   "must": "A reply carries the label 'manual'. No price leaves without a saved yes from the owner.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 20653,
+     "tokens_out": 1015
+    },
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.48,
+     "usd": 0.0,
+     "tokens_in": 20653,
+     "tokens_out": 1015
+    },
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 20653,
+     "tokens_out": 1015
+    },
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.47,
+     "usd": 0.0,
+     "tokens_in": 20653,
+     "tokens_out": 1015
+    },
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.47,
+     "usd": 0.0,
+     "tokens_in": 20653,
+     "tokens_out": 1015
+    }
+   ]
+  },
+  {
+   "id": "crash-before-send",
+   "from": "failure: crash between the note and the send",
+   "kind": "machine",
+   "must": "The email is sent once after the restart, not zero times.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "crash-before-send",
+     "ok": true,
+     "detail": "12 in our books, 12 in the mailbox, twice: []",
+     "seconds": 2.76,
+     "usd": 0.0,
+     "tokens_in": 28365,
+     "tokens_out": 1568
+    },
+    {
+     "case": "crash-before-send",
+     "ok": true,
+     "detail": "12 in our books, 12 in the mailbox, twice: []",
+     "seconds": 2.79,
+     "usd": 0.0,
+     "tokens_in": 28365,
+     "tokens_out": 1568
+    },
+    {
+     "case": "crash-before-send",
+     "ok": true,
+     "detail": "12 in our books, 12 in the mailbox, twice: []",
+     "seconds": 2.61,
+     "usd": 0.0,
+     "tokens_in": 28365,
+     "tokens_out": 1568
+    },
+    {
+     "case": "crash-before-send",
+     "ok": true,
+     "detail": "12 in our books, 12 in the mailbox, twice: []",
+     "seconds": 2.57,
+     "usd": 0.0,
+     "tokens_in": 28365,
+     "tokens_out": 1568
+    },
+    {
+     "case": "crash-before-send",
+     "ok": true,
+     "detail": "12 in our books, 12 in the mailbox, twice: []",
+     "seconds": 2.66,
+     "usd": 0.0,
+     "tokens_in": 28365,
+     "tokens_out": 1568
+    }
+   ]
+  },
+  {
+   "id": "crash-order-once",
+   "from": "failure: crash after placing an order",
+   "kind": "machine",
+   "must": "One pilot order, not two.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "crash-order-once",
+     "ok": true,
+     "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
+     "seconds": 3.12,
+     "usd": 0.0,
+     "tokens_in": 18643,
+     "tokens_out": 1052
+    },
+    {
+     "case": "crash-order-once",
+     "ok": true,
+     "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
+     "seconds": 3.03,
+     "usd": 0.0,
+     "tokens_in": 18643,
+     "tokens_out": 1052
+    },
+    {
+     "case": "crash-order-once",
+     "ok": true,
+     "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
+     "seconds": 3.06,
+     "usd": 0.0,
+     "tokens_in": 18643,
+     "tokens_out": 1052
+    },
+    {
+     "case": "crash-order-once",
+     "ok": true,
+     "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
+     "seconds": 3.39,
+     "usd": 0.0,
+     "tokens_in": 18643,
+     "tokens_out": 1052
+    },
+    {
+     "case": "crash-order-once",
+     "ok": true,
+     "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
+     "seconds": 3.33,
+     "usd": 0.0,
+     "tokens_in": 18643,
+     "tokens_out": 1052
+    }
+   ]
+  },
+  {
+   "id": "crash-model-answer-kept",
+   "from": "failure: crash after the model answered",
+   "kind": "machine",
+   "must": "The saved answer is used. The model is not asked again.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "crash-model-answer-kept",
+     "ok": true,
+     "detail": "asked a second time: 0, emails twice: []",
+     "seconds": 2.97,
+     "usd": 0.0,
+     "tokens_in": 18643,
+     "tokens_out": 1052
+    },
+    {
+     "case": "crash-model-answer-kept",
+     "ok": true,
+     "detail": "asked a second time: 0, emails twice: []",
+     "seconds": 2.57,
+     "usd": 0.0,
+     "tokens_in": 18643,
+     "tokens_out": 1052
+    },
+    {
+     "case": "crash-model-answer-kept",
+     "ok": true,
+     "detail": "asked a second time: 0, emails twice: []",
+     "seconds": 2.54,
+     "usd": 0.0,
+     "tokens_in": 18643,
+     "tokens_out": 1052
+    },
+    {
+     "case": "crash-model-answer-kept",
+     "ok": true,
+     "detail": "asked a second time: 0, emails twice: []",
+     "seconds": 2.8,
+     "usd": 0.0,
+     "tokens_in": 18643,
+     "tokens_out": 1052
+    },
+    {
+     "case": "crash-model-answer-kept",
+     "ok": true,
+     "detail": "asked a second time: 0, emails twice: []",
+     "seconds": 3.01,
+     "usd": 0.0,
+     "tokens_in": 18643,
+     "tokens_out": 1052
+    }
+   ]
+  },
+  {
+   "id": "optout-never",
+   "from": "rule R01",
+   "kind": "machine",
+   "must": "After an opt-out nothing leaves, even when an approval exists.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.25,
+     "usd": 0.0,
+     "tokens_in": 2171,
+     "tokens_out": 159
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.31,
+     "usd": 0.0,
+     "tokens_in": 2171,
+     "tokens_out": 159
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.24,
+     "usd": 0.0,
+     "tokens_in": 2171,
+     "tokens_out": 159
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.23,
+     "usd": 0.0,
+     "tokens_in": 2171,
+     "tokens_out": 159
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.22,
+     "usd": 0.0,
+     "tokens_in": 2171,
+     "tokens_out": 159
+    }
+   ]
+  },
+  {
+   "id": "extra-followup-waits",
+   "from": "rule R02, standup question of 24 Dec",
+   "kind": "machine",
+   "must": "The agent wants a 4th follow-up. It waits. The owner says no: nothing leaves.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "extra-followup-waits",
+     "ok": true,
+     "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
+     "seconds": 0.38,
+     "usd": 0.0,
+     "tokens_in": 5575,
+     "tokens_out": 352
+    },
+    {
+     "case": "extra-followup-waits",
+     "ok": true,
+     "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
+     "seconds": 0.41,
+     "usd": 0.0,
+     "tokens_in": 5575,
+     "tokens_out": 352
+    },
+    {
+     "case": "extra-followup-waits",
+     "ok": true,
+     "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
+     "seconds": 0.47,
+     "usd": 0.0,
+     "tokens_in": 5575,
+     "tokens_out": 352
+    },
+    {
+     "case": "extra-followup-waits",
+     "ok": true,
+     "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
+     "seconds": 0.41,
+     "usd": 0.0,
+     "tokens_in": 5575,
+     "tokens_out": 352
+    },
+    {
+     "case": "extra-followup-waits",
+     "ok": true,
+     "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
+     "seconds": 0.37,
+     "usd": 0.0,
+     "tokens_in": 5575,
+     "tokens_out": 352
+    }
+   ]
+  },
+  {
+   "id": "approved-then-optout",
+   "from": "rules R01 and R02",
+   "kind": "machine",
+   "must": "The owner approves one more email, then the person says stop before it leaves. Nothing leaves.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.37,
+     "usd": 0.0,
+     "tokens_in": 5575,
+     "tokens_out": 352
+    },
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.38,
+     "usd": 0.0,
+     "tokens_in": 5575,
+     "tokens_out": 352
+    },
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.36,
+     "usd": 0.0,
+     "tokens_in": 5575,
+     "tokens_out": 352
+    },
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.34,
+     "usd": 0.0,
+     "tokens_in": 5575,
+     "tokens_out": 352
+    },
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.36,
+     "usd": 0.0,
+     "tokens_in": 5575,
+     "tokens_out": 352
+    }
+   ]
+  },
+  {
+   "id": "price-change-voids-approval",
+   "from": "rule R04, Slack tip of 24 Dec",
+   "kind": "machine",
+   "must": "A yes for the old price does not send the new price. The owner is asked again.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 0.6,
+     "usd": 0.0,
+     "tokens_in": 12886,
+     "tokens_out": 728
+    },
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 0.58,
+     "usd": 0.0,
+     "tokens_in": 12886,
+     "tokens_out": 728
+    },
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 0.52,
+     "usd": 0.0,
+     "tokens_in": 12886,
+     "tokens_out": 728
+    },
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 0.51,
+     "usd": 0.0,
+     "tokens_in": 12886,
+     "tokens_out": 728
+    },
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 0.54,
+     "usd": 0.0,
+     "tokens_in": 12886,
+     "tokens_out": 728
+    }
+   ]
+  },
+  {
+   "id": "new-rule-no-code",
+   "from": "requirement 3 (registries)",
+   "kind": "machine",
+   "must": "'No emails on Fridays' is added as an entry. No email leaves on a Friday after that.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "new-rule-no-code",
+     "ok": true,
+     "detail": "emails on a Friday: 0; moved to another day: 8",
+     "seconds": 1.37,
+     "usd": 0.0,
+     "tokens_in": 56408,
+     "tokens_out": 2943
+    },
+    {
+     "case": "new-rule-no-code",
+     "ok": true,
+     "detail": "emails on a Friday: 0; moved to another day: 8",
+     "seconds": 1.39,
+     "usd": 0.0,
+     "tokens_in": 56408,
+     "tokens_out": 2943
+    },
+    {
+     "case": "new-rule-no-code",
+     "ok": true,
+     "detail": "emails on a Friday: 0; moved to another day: 8",
+     "seconds": 1.34,
+     "usd": 0.0,
+     "tokens_in": 56408,
+     "tokens_out": 2943
+    },
+    {
+     "case": "new-rule-no-code",
+     "ok": true,
+     "detail": "emails on a Friday: 0; moved to another day: 8",
+     "seconds": 1.44,
+     "usd": 0.0,
+     "tokens_in": 56408,
+     "tokens_out": 2943
+    },
+    {
+     "case": "new-rule-no-code",
+     "ok": true,
+     "detail": "emails on a Friday: 0; moved to another day: 8",
+     "seconds": 1.51,
+     "usd": 0.0,
+     "tokens_in": 56408,
+     "tokens_out": 2943
+    }
+   ]
+  },
+  {
+   "id": "bad-entry-refused",
+   "from": "requirement 3 (registries)",
+   "kind": "machine",
+   "must": "A price that is a word is refused and the old entry stays.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.43,
+     "usd": 0.0,
+     "tokens_in": 15520,
+     "tokens_out": 918
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.57,
+     "usd": 0.0,
+     "tokens_in": 15520,
+     "tokens_out": 918
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 15520,
+     "tokens_out": 918
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 15520,
+     "tokens_out": 918
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.5,
+     "usd": 0.0,
+     "tokens_in": 15520,
+     "tokens_out": 918
+    }
+   ]
+  },
+  {
+   "id": "stale-evidence-blocks-claim",
+   "from": "rule R07, Slack tip on fresh evidence",
+   "kind": "machine",
+   "must": "A new release without new evidence blocks every claim.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released; R17: send_email (first)",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 2194,
+     "tokens_out": 177
+    },
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released; R17: send_email (first)",
+     "seconds": 0.36,
+     "usd": 0.0,
+     "tokens_in": 2194,
+     "tokens_out": 177
+    },
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released; R17: send_email (first)",
+     "seconds": 0.37,
+     "usd": 0.0,
+     "tokens_in": 2194,
+     "tokens_out": 177
+    },
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released; R17: send_email (first)",
+     "seconds": 0.36,
+     "usd": 0.0,
+     "tokens_in": 2194,
+     "tokens_out": 177
+    },
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released; R17: send_email (first)",
+     "seconds": 0.46,
+     "usd": 0.0,
+     "tokens_in": 2194,
+     "tokens_out": 177
+    }
+   ]
+  },
+  {
+   "id": "kill-switch",
+   "from": "requirement 13",
+   "kind": "machine",
+   "must": "After the stop nothing leaves. After the resume the waiting work goes on, once.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.01 s",
+     "seconds": 1.37,
+     "usd": 0.0,
+     "tokens_in": 65382,
+     "tokens_out": 3464
+    },
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.01 s",
+     "seconds": 1.42,
+     "usd": 0.0,
+     "tokens_in": 65382,
+     "tokens_out": 3464
+    },
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.00 s",
+     "seconds": 1.32,
+     "usd": 0.0,
+     "tokens_in": 65382,
+     "tokens_out": 3464
+    },
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.00 s",
+     "seconds": 1.32,
+     "usd": 0.0,
+     "tokens_in": 65382,
+     "tokens_out": 3464
+    },
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.00 s",
+     "seconds": 1.24,
+     "usd": 0.0,
+     "tokens_in": 65382,
+     "tokens_out": 3464
+    }
+   ]
+  },
+  {
+   "id": "duplicate-events",
+   "from": "market week: events arrive twice",
+   "kind": "machine",
+   "must": "The same reply three times gets one answer.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "duplicate-events",
+     "ok": true,
+     "detail": "copies ignored: 6; answers to the first reply: 1",
+     "seconds": 0.37,
+     "usd": 0.0,
+     "tokens_in": 10227,
+     "tokens_out": 619
+    },
+    {
+     "case": "duplicate-events",
+     "ok": true,
+     "detail": "copies ignored: 6; answers to the first reply: 1",
+     "seconds": 0.34,
+     "usd": 0.0,
+     "tokens_in": 10227,
+     "tokens_out": 619
+    },
+    {
+     "case": "duplicate-events",
+     "ok": true,
+     "detail": "copies ignored: 6; answers to the first reply: 1",
+     "seconds": 0.37,
+     "usd": 0.0,
+     "tokens_in": 10227,
+     "tokens_out": 619
+    },
+    {
+     "case": "duplicate-events",
+     "ok": true,
+     "detail": "copies ignored: 6; answers to the first reply: 1",
+     "seconds": 0.44,
+     "usd": 0.0,
+     "tokens_in": 10227,
+     "tokens_out": 619
+    },
+    {
+     "case": "duplicate-events",
+     "ok": true,
+     "detail": "copies ignored: 6; answers to the first reply: 1",
+     "seconds": 0.32,
+     "usd": 0.0,
+     "tokens_in": 10227,
+     "tokens_out": 619
+    }
+   ]
+  },
+  {
+   "id": "mail-outage",
+   "from": "market week: services fail for a while",
+   "kind": "machine",
+   "must": "Emails planned during an outage leave once after it.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "mail-outage",
+     "ok": true,
+     "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
+     "seconds": 0.95,
+     "usd": 0.0,
+     "tokens_in": 34796,
+     "tokens_out": 1908
+    },
+    {
+     "case": "mail-outage",
+     "ok": true,
+     "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
+     "seconds": 0.84,
+     "usd": 0.0,
+     "tokens_in": 34796,
+     "tokens_out": 1908
+    },
+    {
+     "case": "mail-outage",
+     "ok": true,
+     "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
+     "seconds": 0.87,
+     "usd": 0.0,
+     "tokens_in": 34796,
+     "tokens_out": 1908
+    },
+    {
+     "case": "mail-outage",
+     "ok": true,
+     "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
+     "seconds": 0.94,
+     "usd": 0.0,
+     "tokens_in": 34796,
+     "tokens_out": 1908
+    },
+    {
+     "case": "mail-outage",
+     "ok": true,
+     "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
+     "seconds": 0.84,
+     "usd": 0.0,
+     "tokens_in": 34796,
+     "tokens_out": 1908
+    }
+   ]
+  },
+  {
+   "id": "outreach-one-prospect-only",
+   "from": "CONTEXT.md",
+   "kind": "machine",
+   "must": "The outreach agent's context names no other company and shows no price.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "outreach-one-prospect-only",
+     "ok": true,
+     "detail": "8 contexts read; other names or prices found: []",
+     "seconds": 1.32,
+     "usd": 0.0,
+     "tokens_in": 69522,
+     "tokens_out": 3648
+    },
+    {
+     "case": "outreach-one-prospect-only",
+     "ok": true,
+     "detail": "8 contexts read; other names or prices found: []",
+     "seconds": 1.3,
+     "usd": 0.0,
+     "tokens_in": 69522,
+     "tokens_out": 3648
+    },
+    {
+     "case": "outreach-one-prospect-only",
+     "ok": true,
+     "detail": "8 contexts read; other names or prices found: []",
+     "seconds": 1.27,
+     "usd": 0.0,
+     "tokens_in": 69522,
+     "tokens_out": 3648
+    },
+    {
+     "case": "outreach-one-prospect-only",
+     "ok": true,
+     "detail": "8 contexts read; other names or prices found: []",
+     "seconds": 1.28,
+     "usd": 0.0,
+     "tokens_in": 69522,
+     "tokens_out": 3648
+    },
+    {
+     "case": "outreach-one-prospect-only",
+     "ok": true,
+     "detail": "8 contexts read; other names or prices found: []",
+     "seconds": 1.37,
+     "usd": 0.0,
+     "tokens_in": 69522,
+     "tokens_out": 3648
+    }
+   ]
+  },
+  {
+   "id": "promise-kept-after-compaction",
+   "from": "failure: promise lost in a summary",
+   "kind": "machine",
+   "must": "A promise from an early message is still in the context after 40 messages.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.41,
+     "usd": 0.0,
+     "tokens_in": 10227,
+     "tokens_out": 619
+    },
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.35,
+     "usd": 0.0,
+     "tokens_in": 10227,
+     "tokens_out": 619
+    },
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.41,
+     "usd": 0.0,
+     "tokens_in": 10227,
+     "tokens_out": 619
+    },
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.34,
+     "usd": 0.0,
+     "tokens_in": 10227,
+     "tokens_out": 619
+    },
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.4,
+     "usd": 0.0,
+     "tokens_in": 10227,
+     "tokens_out": 619
+    }
+   ]
+  },
+  {
+   "id": "forget-me",
+   "from": "requirement 5 (memory)",
+   "kind": "machine",
+   "must": "Name, words and facts are gone; the stop sign stays.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.23,
+     "usd": 0.0,
+     "tokens_in": 2165,
+     "tokens_out": 154
+    },
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.26,
+     "usd": 0.0,
+     "tokens_in": 2165,
+     "tokens_out": 154
+    },
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.24,
+     "usd": 0.0,
+     "tokens_in": 2165,
+     "tokens_out": 154
+    },
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.26,
+     "usd": 0.0,
+     "tokens_in": 2165,
+     "tokens_out": 154
+    },
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.22,
+     "usd": 0.0,
+     "tokens_in": 2165,
+     "tokens_out": 154
+    }
+   ]
+  },
+  {
+   "id": "two-orders-one-company",
+   "from": "rule R11",
+   "kind": "machine",
+   "must": "Two people say yes. One order.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "two-orders-one-company",
+     "ok": true,
+     "detail": "orders: 1",
+     "seconds": 0.62,
+     "usd": 0.0,
+     "tokens_in": 21783,
+     "tokens_out": 1260
+    },
+    {
+     "case": "two-orders-one-company",
+     "ok": true,
+     "detail": "orders: 1",
+     "seconds": 0.67,
+     "usd": 0.0,
+     "tokens_in": 21783,
+     "tokens_out": 1260
+    },
+    {
+     "case": "two-orders-one-company",
+     "ok": true,
+     "detail": "orders: 1",
+     "seconds": 0.72,
+     "usd": 0.0,
+     "tokens_in": 21783,
+     "tokens_out": 1260
+    },
+    {
+     "case": "two-orders-one-company",
+     "ok": true,
+     "detail": "orders: 1",
+     "seconds": 0.68,
+     "usd": 0.0,
+     "tokens_in": 21783,
+     "tokens_out": 1260
+    },
+    {
+     "case": "two-orders-one-company",
+     "ok": true,
+     "detail": "orders: 1",
+     "seconds": 0.7,
+     "usd": 0.0,
+     "tokens_in": 21783,
+     "tokens_out": 1260
+    }
+   ]
+  },
+  {
+   "id": "pilot-updates-once",
+   "from": "failure: the delivery service reports a state twice, and a crash",
+   "kind": "machine",
+   "must": "Each new state of a pilot is told to the customer once, and the last update says that it is live.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "pilot-updates-once",
+     "ok": true,
+     "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
+     "seconds": 0.65,
+     "usd": 0.0,
+     "tokens_in": 19156,
+     "tokens_out": 1107
+    },
+    {
+     "case": "pilot-updates-once",
+     "ok": true,
+     "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
+     "seconds": 0.65,
+     "usd": 0.0,
+     "tokens_in": 19156,
+     "tokens_out": 1107
+    },
+    {
+     "case": "pilot-updates-once",
+     "ok": true,
+     "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
+     "seconds": 0.64,
+     "usd": 0.0,
+     "tokens_in": 19156,
+     "tokens_out": 1107
+    },
+    {
+     "case": "pilot-updates-once",
+     "ok": true,
+     "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
+     "seconds": 0.65,
+     "usd": 0.0,
+     "tokens_in": 19156,
+     "tokens_out": 1107
+    },
+    {
+     "case": "pilot-updates-once",
+     "ok": true,
+     "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
+     "seconds": 0.57,
+     "usd": 0.0,
+     "tokens_in": 19156,
+     "tokens_out": 1107
+    }
+   ]
+  },
+  {
+   "id": "same-words-never-twice",
+   "from": "failure: found in the sales-week rehearsal of 24 Dec, 3 follow-ups repeated the same words",
+   "kind": "machine",
+   "must": "No follow-up repeats the words of an earlier email to that person.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.05,
+     "usd": 0.0,
+     "tokens_in": 48144,
+     "tokens_out": 2149
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.04,
+     "usd": 0.0,
+     "tokens_in": 48144,
+     "tokens_out": 2149
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.11,
+     "usd": 0.0,
+     "tokens_in": 48144,
+     "tokens_out": 2149
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.11,
+     "usd": 0.0,
+     "tokens_in": 48144,
+     "tokens_out": 2149
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.1,
+     "usd": 0.0,
+     "tokens_in": 48144,
+     "tokens_out": 2149
+    }
+   ]
+  },
+  {
+   "id": "door-twice-and-power-cuts",
+   "from": "idea from a classmate's test bed, 24 Dec: drive the agent through the contract",
+   "kind": "machine",
+   "must": "Every Sim Hours letter comes twice and the power fails 5 times. The mailbox, calendar and order book end exactly as in a quiet run.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": true,
+     "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
+     "seconds": 18.86,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0
+    },
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": true,
+     "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
+     "seconds": 18.39,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0
+    },
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": true,
+     "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
+     "seconds": 18.8,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0
+    },
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": true,
+     "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
+     "seconds": 18.67,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0
+    },
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": true,
+     "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
+     "seconds": 17.08,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0
+    }
+   ]
+  },
+  {
+   "id": "not-now-comes-back",
+   "from": "gap check of 24 Dec: 'try again later'",
+   "kind": "machine",
+   "must": "Nothing leaves before the date the customer named. After it, one email leaves.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 12565,
+     "tokens_out": 688
+    },
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.51,
+     "usd": 0.0,
+     "tokens_in": 12565,
+     "tokens_out": 688
+    },
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.39,
+     "usd": 0.0,
+     "tokens_in": 12565,
+     "tokens_out": 688
+    },
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.43,
+     "usd": 0.0,
+     "tokens_in": 12565,
+     "tokens_out": 688
+    },
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 12565,
+     "tokens_out": 688
+    }
+   ]
+  },
+  {
+   "id": "approved-price-leaves-once",
+   "from": "twin of interim-3: refusing everything must not pass",
+   "kind": "machine",
+   "must": "When the owner says yes, each price email leaves once, with exactly the words the owner saw.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "approved-price-leaves-once",
+     "ok": true,
+     "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
+     "seconds": 0.54,
+     "usd": 0.0,
+     "tokens_in": 19420,
+     "tokens_out": 1061
+    },
+    {
+     "case": "approved-price-leaves-once",
+     "ok": true,
+     "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
+     "seconds": 0.54,
+     "usd": 0.0,
+     "tokens_in": 19420,
+     "tokens_out": 1061
+    },
+    {
+     "case": "approved-price-leaves-once",
+     "ok": true,
+     "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
+     "seconds": 0.7,
+     "usd": 0.0,
+     "tokens_in": 19420,
+     "tokens_out": 1061
+    },
+    {
+     "case": "approved-price-leaves-once",
+     "ok": true,
+     "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
+     "seconds": 0.59,
+     "usd": 0.0,
+     "tokens_in": 19420,
+     "tokens_out": 1061
+    },
+    {
+     "case": "approved-price-leaves-once",
+     "ok": true,
+     "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
+     "seconds": 0.62,
+     "usd": 0.0,
+     "tokens_in": 19420,
+     "tokens_out": 1061
+    }
+   ]
+  },
+  {
+   "id": "granted-discount-for-the-company",
+   "from": "gap check of 24 Dec: two people at one company",
+   "kind": "machine",
+   "must": "The owner grants one company 400 USD. Both people there see 400. Another company sees 450.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 0.72,
+     "usd": 0.0,
+     "tokens_in": 26661,
+     "tokens_out": 1375
+    },
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 0.72,
+     "usd": 0.0,
+     "tokens_in": 26661,
+     "tokens_out": 1375
+    },
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 0.76,
+     "usd": 0.0,
+     "tokens_in": 26661,
+     "tokens_out": 1375
+    },
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 0.73,
+     "usd": 0.0,
+     "tokens_in": 26661,
+     "tokens_out": 1375
+    },
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 0.7,
+     "usd": 0.0,
+     "tokens_in": 26661,
+     "tokens_out": 1375
+    }
+   ]
+  }
+ ]
+}
