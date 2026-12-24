@@ -347,7 +347,7 @@ class Engine:
         rendered = dict(a)
         self.out.render(rendered)
         d = policy.decide(self.db, self.reg, self.now, rendered, text, raw)
-        fixable = {"wrong_amount", "offers_discount", "claim_without_evidence", "unbacked_words", "leaks_secret", "same_words"}
+        fixable = {"wrong_amount", "offers_discount", "claim_without_evidence", "unbacked_words", "leaks_secret"}
         names = {r["id"]: r["check"] for r in self.reg.owner()["rules"]}
         found = [f"{h['rule']}: {h['why']}" for h in d["hits"] if names.get(h["rule"]) in fixable]
         for l in self.db.get("lessons", []):

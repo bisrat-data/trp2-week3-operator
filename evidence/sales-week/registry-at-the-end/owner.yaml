@@ -183,10 +183,10 @@ rules:
   since: '2026-12-24'
   state: draft
 - id: R18
-  text: Never send the same words to the same person twice.
+  text: A follow-up never repeats the words of an earlier email. An answer to a repeated question may.
   check: same_words
   tier: never
-  scope: business
+  scope: agent:outreach
   owner: bisrat
   since: '2026-12-24'
   state: draft

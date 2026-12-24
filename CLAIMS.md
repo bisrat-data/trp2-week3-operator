@@ -1,0 +1,28 @@
+# What I claim, and what backs it
+
+| Claim | File that shows it |
+|---|---|
+| A crash does not send an email twice, and none is lost | `evals/results/` (cases `interim-1`, `crash-before-send`), "Restarts" in [RESULTS](RESULTS.md) |
+| No price leaves without a saved yes from the owner | cases `interim-3`, `price-change-voids-approval`, `evidence/sales-week/approvals.jsonl` |
+| After a price change every new quote has the new price | case `interim-2` |
+| Nobody who said stop gets another email | case `optout-never`, `approved-then-optout`, "Emails to them after that" in RESULTS |
+| Each product claim has an unchanged evidence file | `registry/products/`, `evidence/week2/`, case `stale-evidence-blocks-claim` |
+| A second product and a new rule need no new code | cases `second-product`, `new-rule-no-code` |
+| Costs per day and per agent | `evidence/sales-week/results.json`, made from `traces/` |
+
+## Known gaps
+
+1. **The market is mine.** I wrote the 35 teams and the system. It is easier than a market that somebody else wrote. The Sim Hours week is the better test.
+2. **The simulated people follow fixed scripts.** They look for words in our emails. A real person writes in ways I did not think of.
+3. **Follow-ups and first emails are not read by the reviewer agent.** They use approved templates with two open sentences, and code checks numbers, prices and claim ids. A wrong statement without a number could pass.
+4. **An indirect "stop" depends on a model.** Code catches only clear words.
+5. **The rule that catches unbacked words looks for numbers and a short word list.** It does not understand a sentence.
+6. **The owner in the sales week is a script** and says yes to most prices. A real owner is slower.
+7. **The policy trusts the local computer.** Somebody who can change the files can change the rules. The approval has no password.
+8. **Pilots are simulated in my own market.** The state "live" comes from my practice service, not from a real Week 2 build.
+9. **Agents do not improve their own instructions.** The brief's "dreaming" and research agents are not built.
+10. **Costs are what the model program reports,** at API prices, not what I paid.
+
+## Note to the owner
+
+You can let it find teams, write first emails and answer questions, and read its short daily report. Keep the approval for prices and orders. Before a real customer gets an email, I would want three things: your own reading of each template, a week where you read every email before it leaves, and a real mail service that can answer "do you have number X?", because the promise "never twice" depends on that answer.
