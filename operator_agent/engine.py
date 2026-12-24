@@ -28,6 +28,8 @@ from operator_agent.outward import ENDS, Outward, ServiceDown, crash_point, stag
 STOP_WORDS = re.compile(r"\b(stop (e-?mailing|writing|contacting|sending)|unsubscribe|remove (me|us) from|take (me|us) off|"
                         r"do not (contact|write|email)|don't (contact|write|email) (me|us)|leave (me|us) alone)\b", re.I)
 COMPANY_FACTS = {"need", "budget", "decider", "timing"}
+FIXABLE = {"wrong_amount", "offers_discount", "claim_without_evidence", "unbacked_words", "leaks_secret"}     # a rewrite can repair these
+REWRITES = 2
 DONE_SELLING = ENDS | {"call_booked", "pilot_ordered", "pilot_live", "pilot_failed", "handed_to_owner"}
 
 
@@ -204,8 +206,9 @@ class Engine:
             self.log(e, "owner", f"{p['decision']}{' with an edit' if p.get('edited') else ''}", p.get("note"), detail={"approval": row["id"]})
             if p.get("lesson"):
                 n = len(self.mem.read("business", "owner_style")) + 1
-                self.mem.write("business", "owner_style", f"lesson:{n}", p["lesson"]["text"], row["id"], self.now, "owner")
-                self.db.put("lessons", self.db.get("lessons", []) + [p["lesson"]])
+                pid = (self.db.one("SELECT product FROM companies WHERE id=?", row["company"]) or {}).get("product")
+                self.mem.write("business", "owner_style", f"lesson:{n}", f"{p['lesson']['text']}{f' (Only for {pid}.)' if pid else ''}", row["id"], self.now, "owner")
+                self.db.put("lessons", self.db.get("lessons", []) + [{**p["lesson"], "product": pid}])
             if p.get("granted_price"):
                 self.mem.write("business", row["company"], "granted_price", str(p["granted_price"]), row["id"], self.now, "owner")
         if row["kind"] == "action":
@@ -216,7 +219,8 @@ class Engine:
                 stage(self.db, row["company"], "silent", "the owner refused one more follow-up", self.now)
         if p.get("no_reply"):
             return p["decision"]
-        if (row["kind"] == "question" and row["person"]) or (row["kind"] == "action" and not yes and not extra):
+        wrote = row["person"] and self.db.val("SELECT count(*) FROM messages WHERE person=? AND dir='in'", row["person"])
+        if (row["kind"] == "question" and wrote) or (row["kind"] == "action" and not yes and not extra):
             self.db.add_event(f"answered:{row['id']}", "owner.answered", self.now, row["person"], row["company"],
                               {"question": row["shown"][:600], "owner_said": p.get("note") or p["decision"], "decision": p["decision"]})
         return p["decision"]
@@ -349,33 +353,54 @@ class Engine:
         rendered = dict(a)
         self.out.render(rendered)
         d = policy.decide(self.db, self.reg, self.now, rendered, text, raw)
-        fixable = {"wrong_amount", "offers_discount", "claim_without_evidence", "unbacked_words", "leaks_secret"}
-        names = {r["id"]: r["check"] for r in self.reg.owner()["rules"]}
-        found = [f"{h['rule']}: {h['why']}" for h in d["hits"] if names.get(h["rule"]) in fixable]
+        found = self.fixable(d)
         for l in self.db.get("lessons", []):
-            if l.get("must_say") and l.get("when", "") in msg["body"] and l["must_say"].lower() not in msg["body"].lower():
+            if l.get("product") in (None, self.company(e).get("product")) and l.get("must_say") and l.get("when", "") in msg["body"] and l["must_say"].lower() not in msg["body"].lower():
                 found.append(f"The owner asked: {l['text']}")
-        if out.get("intent") == "picks_time" and out.get("picked_slot") not in self.offered(e["company"]):
-            found.append("The time they named was not offered. Do not confirm it. Offer {{SLOTS}} instead.")
+        if out.get("no_free_time_named") and "{{SLOTS}}" not in msg["body"]:
+            found.append("They want a call, but they did not name one of our offered times. Do not confirm a time. Offer {{SLOTS}}.")
         if not found and self.company(e).get("product") and not self.reg.fixes.get("one_agent"):
             v = self.call(self.reg.agent("reviewer"), {**e, "type": "review", "payload": {"email": msg["body"]}})
             if not v.get("ok", False):
                 found = [str(x) for x in v.get("problems") or ["the reviewer said no, without a reason"]]
         return found
 
+    def outreach_problems(self, e, o):
+        """Code reads the two open sentences of a template. What it finds, the agent may repair."""
+        t, body = self.fill(e, o)
+        found = ["This person already has an email with exactly these words. Use a different fact and a different question."] if self.same_as_before(e, o) else []
+        if t and "{{" in body:
+            found.append("Do not use {{SLOTS}} or {{PRICE}} here. Do not offer a time or a price. Ask one question.")
+        a = {"kind": "send_email", "agent": "outreach", "person": e["person"], "company": e["company"], "template": o.get("template_id"), "body": body, "purpose": "followup"}
+        return found + self.fixable(policy.decide(self.db, self.reg, self.now, a, policy.CLAIM.sub("", body), body))
+
+    def fixable(self, d):
+        names = {r["id"]: r["check"] for r in self.reg.owner()["rules"]}
+        return [f"{h['rule']}: {h['why']}" for h in d["hits"] if names.get(h["rule"]) in FIXABLE]
+
     def _review(self, s):
         crash_point("after_think")             # the answer is saved by now
         e, agent, out = self.event(s), self.reg.agent(s["agent"]), s["output"]
-        if agent["id"] == "outreach" and self.same_as_before(e, out):
-            self.log(e, "review", "sent back once", "the same words as an earlier email", agent=agent)
-            return {"output": self.call(agent, e, self.extra(e), note="This person already has an email with exactly these words. Use a different fact and a different question.")}
+        if agent["id"] == "outreach":
+            problems = self.outreach_problems(e, out)
+            for _ in range(REWRITES if problems else 0):
+                self.log(e, "review", "sent back", "; ".join(problems)[:600], agent=agent)
+                out = self.call(agent, e, self.extra(e), note="Your words were not allowed. Fill the slots again and fix this:\n- " + "\n- ".join(problems))
+                problems = self.outreach_problems(e, out)
+                if not problems:
+                    break
+            return {"output": out, "problems": problems}
         if agent["id"] not in ("conversation", "pilot-delivery"):
             return {}
+        if out.get("intent") == "picks_time" and out.get("picked_slot") not in self.offered(e["company"]):
+            out = {**out, "intent": "interested", "picked_slot": None, "no_free_time_named": True}     # "yes, let us talk" is a wish, not a time
         problems = self.words_problems(e, agent, out)
-        if problems:
-            self.log(e, "review", "sent back once", "; ".join(problems)[:600], agent=self.reg.agent("reviewer"))
+        for _ in range(REWRITES):
+            if not problems:
+                break
+            self.log(e, "review", "sent back", "; ".join(problems)[:600], agent=self.reg.agent("reviewer"))
             again = self.call(agent, e, self.extra(e), note="Your email was not allowed. Write it again and fix this:\n- " + "\n- ".join(problems))
-            for k in ("intent", "facts", "refer_to", "picked_slot", "order", "resume_on", "discount_asked", "instruction_in_reply"):
+            for k in ("intent", "facts", "refer_to", "picked_slot", "order", "resume_on", "discount_asked", "instruction_in_reply", "no_free_time_named"):
                 if k in out:
                     again[k] = out[k]            # only the words may change now
             problems, out = self.words_problems(e, agent, again), again
@@ -426,13 +451,17 @@ class Engine:
         body = policy.CLAIM.sub("", self.fill(e, o)[1]).strip()
         return bool(self.db.val("SELECT count(*) FROM messages WHERE person=? AND dir='out' AND trim(body, ' '||char(10))=?", e["person"], body))
 
-    def act_outreach(self, e, o, _):
+    def act_outreach(self, e, o, problems):
         t, body = self.fill(e, o)
         who, c = self.person(e), self.company(e)
         first = e["type"] == "outreach.due"
         if self.same_as_before(e, o):
             stage(self.db, c["id"], "silent", "the agent had nothing new to say", self.now)
             self.log(e, "event", "stopped writing", "nothing new to say to this person")
+            return []
+        if problems:                    # never drop a person silently
+            self.ask_owner(e, f"I could not write a safe email to {who['name'].split()[0]} at {c['name']}. Problems: {'; '.join(problems)[:400]}", kind="cannot_write")
+            stage(self.db, c["id"], "handed_to_owner", "no safe email after rewriting", self.now)
             return []
         sent = len(policy.Case(self.db, self.reg, self.now, {"kind": "send_email", "person": who["id"], "company": c["id"]}, "", "").out_since_reply())
         limit = next((r["with"]["max"] for r in self.reg.owner()["rules"] if r["check"] == "unanswered_limit"), 3)
@@ -542,7 +571,7 @@ class Engine:
                                   "yes_message": src, "person_told": who["id"]}, key=f"order:{c['id']}:{c['product']}"))
         if problems:
             self.ask_owner(e, f"I could not write a safe answer to {first} at {c['name']}. Problems: {'; '.join(problems)[:400]}", kind="cannot_write")
-            end("handed_to_owner", "no safe answer after one rewrite")
+            end("handed_to_owner", "no safe answer after rewriting")
             return keys
         if o.get("message") and o["message"].get("body"):
             a = self.email(e, "conversation", o)

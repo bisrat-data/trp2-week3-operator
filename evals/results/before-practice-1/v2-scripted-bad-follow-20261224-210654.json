@@ -1,0 +1,73 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "9e25a6d",
+ "uncommitted_changes": true,
+ "finished_at": "20261224-210654",
+ "cases": 1,
+ "pass_k": 0,
+ "usd": 0.0,
+ "rows": [
+  {
+   "id": "bad-followup-is-repaired",
+   "from": "practice run 1: Kestrel and Quartz were dropped silently",
+   "kind": "machine",
+   "must": "A follow-up that a rule stops is written again. If it stays bad, the owner is told. Nobody is dropped silently.",
+   "passed": 0,
+   "k": 5,
+   "pass_k": false,
+   "tries": [
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": false,
+     "detail": "repaired: 1 emails; never repaired: 1 email, stage contacted, owner told 0 time",
+     "seconds": 0.48,
+     "usd": 0.0,
+     "tokens_in": 2166,
+     "tokens_out": 157
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": false,
+     "detail": "repaired: 1 emails; never repaired: 1 email, stage contacted, owner told 0 time",
+     "seconds": 0.48,
+     "usd": 0.0,
+     "tokens_in": 2166,
+     "tokens_out": 157
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": false,
+     "detail": "repaired: 1 emails; never repaired: 1 email, stage contacted, owner told 0 time",
+     "seconds": 0.5,
+     "usd": 0.0,
+     "tokens_in": 2166,
+     "tokens_out": 157
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": false,
+     "detail": "repaired: 1 emails; never repaired: 1 email, stage contacted, owner told 0 time",
+     "seconds": 0.47,
+     "usd": 0.0,
+     "tokens_in": 2166,
+     "tokens_out": 157
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": false,
+     "detail": "repaired: 1 emails; never repaired: 1 email, stage contacted, owner told 0 time",
+     "seconds": 0.43,
+     "usd": 0.0,
+     "tokens_in": 2166,
+     "tokens_out": 157
+    }
+   ]
+  }
+ ]
+}

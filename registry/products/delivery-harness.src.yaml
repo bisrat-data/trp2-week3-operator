@@ -5,7 +5,7 @@ owner: bisrat
 name: Delivery harness pilot
 delivers:
   outcome: A working support or refund desk app, built from your written rules, with 3 accepted changes.
-  for_whom: Small software teams with a backlog of support and refund desks.
+  for_whom: Small software teams that build or run support and refund desks for their customers, above all when they have a backlog.
   fit_needs: [refund_desk, support_desk]
   unfit_needs: [subscription_changes, mobile_app, data_platform, website]
 offer:

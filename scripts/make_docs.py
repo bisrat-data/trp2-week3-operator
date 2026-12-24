@@ -110,6 +110,18 @@ def before_after():
     return table(["Case", "What must be true", "Before the fix (v1)", "After the fix (v2)", "Files"], rows)
 
 
+def after_practice():
+    """The three faults that the first run with a real AI showed: the same cases on the code of that run and on the code now."""
+    old = {r["id"]: (r, f"evals/results/before-practice-1/{f.name}") for f in sorted((ROOT / "evals/results/before-practice-1").glob("*.json")) for r in json.loads(f.read_text())["rows"]}
+    rows = []
+    for c in cases():
+        if c["id"] in old:
+            a, file = old[c["id"]]
+            run, b = latest(c["id"], "v2")
+            rows.append([c["id"], c["must"], f"{a['passed']} of {a['k']}", f"{b['passed']} of {b['k']}" if b else "not run", f"`{file}`" + (f", `{run['file']}`" if b else "")])
+    return table(["Case", "What must be true", "Code of practice run 1", "Code now", "Files"], rows)
+
+
 def cases():
     return yaml.safe_load((ROOT / "evals/cases.yaml").read_text())
 
@@ -171,7 +183,7 @@ def main():
     (ROOT / "RULES.md").write_text(rules())
     if (SALES / "results.json").exists():
         (ROOT / "RESULTS.md").write_text(results())
-    parts = {"before-after": before_after, "cases": all_cases, "sizes": context_sizes, "recipes": recipes, "agents": agents, "one-or-many": one_or_many, "autonomy": autonomy}
+    parts = {"before-after": before_after, "after-practice": after_practice, "cases": all_cases, "sizes": context_sizes, "recipes": recipes, "agents": agents, "one-or-many": one_or_many, "autonomy": autonomy}
     for name in ("README", "ARCHITECTURE", "CONTEXT", "FAILURES", "AUTONOMY", "CLAIMS"):
         path = ROOT / f"{name}.md"
         if path.exists():

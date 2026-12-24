@@ -19,6 +19,21 @@
 | 2. The old price in new quotes | Agents used a saved copy of the price | Agents write `{{PRICE}}`. Code reads the registry at the moment of sending, and an old yes is void | The owner is asked again after a price change |
 | 3. An offer nobody approved | The check believed the label "manual", which anybody can write | The check reads the words themselves and looks for the owner's saved yes | More emails wait for the owner |
 
+## What the first run with a real AI showed
+
+Practice run 1 (24 December, Haiku and Sonnet) booked 3 calls, and 23 of 35 teams ended right. No rule was broken, but the system was **too careful in the wrong place**. The files are in the branch `run-practice-1`.
+
+| What went wrong | Teams | Cause | Fix |
+|---|---|---|---|
+| "Yes, let us talk" was handed to the owner | 7 | The AI called it "picks a time". Our code then said "this time was not offered", and a rewrite could not repair that | A wish without a time is a wish. The answer offers our free times |
+| A correct answer was refused | 1 | The reviewer wanted a claim id for the pilot terms | The reviewer checks the meaning. Code checks ids and numbers. Two rewrites are allowed |
+| A follow-up was blocked, and then nothing happened | 2 | The AI offered a "15-minute call". The rule stopped it, but nobody was told | The agent repairs its words, or the owner is told |
+| Teams that build desks were called "not a fit" | 2 | The product entry did not say clearly who the customer is | One clearer sentence in the product entry and in the research agent |
+| The rule check email had to name "accepted changes" | 1 | A lesson about one product was used for both | A lesson belongs to its product |
+
+<!-- auto:after-practice -->
+<!-- /auto -->
+
 ## Failures we found while building
 
 | What went wrong | How we saw it | What changed | Case |

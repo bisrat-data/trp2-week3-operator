@@ -80,7 +80,7 @@ def results(folder):
                  "per_day": rows(db, "SELECT substr(at,1,10) day, count(*) calls, round(sum(usd),4) usd FROM traces WHERE step='think' GROUP BY 1 ORDER BY 1"),
                  "per_agent": rows(db, "SELECT agent, group_concat(distinct model) model, count(*) calls, sum(tokens_in) tokens_in, sum(tokens_out) tokens_out, round(sum(usd),4) usd, round(avg(seconds),2) seconds_per_call FROM traces WHERE step='think' GROUP BY 1 ORDER BY usd DESC, calls DESC")},
         "injections_noticed": one("SELECT count(*) FROM traces WHERE step='injection'"),
-        "reviewer": {"sent_back": one("SELECT count(*) FROM traces WHERE action='sent back once'")},
+        "reviewer": {"sent_back": one("SELECT count(*) FROM traces WHERE action LIKE 'sent back%'")},
     }
 
 

@@ -222,7 +222,7 @@ def stale_evidence_blocks_claim(s):
     b = Box(s, ["arbor"], days=2, go=False)
     b.e.reg.change("product", "delivery-harness", {"released_commit": "0" * 40}, "owner", "a new release, evidence not made again", "2027-01-04")
     b.go()
-    why = b.db.val("SELECT reason FROM traces WHERE step='policy' AND reason LIKE '%R07%'")
+    why = b.db.val("SELECT reason FROM traces WHERE step IN ('policy','review') AND reason LIKE '%R07%'")
     return b, not b.mails() and bool(why), f"emails left: {len(b.mails())}; reason: {why}"
 
 
@@ -331,6 +331,62 @@ def granted_discount_for_the_company(s):
     return b, money.get("meadow-victor") == {400.0} == money.get("meadow-ana") and others and all(v == {450.0} for v in others), f"prices seen: {money}"
 
 
+def say(b, agent, *answers):
+    """Put fixed words in the mouth of one agent, to see what our code does with them. The last answer repeats."""
+    real, left = b.e.call, list(answers)
+
+    def call(a, e, extra=None, note=""):
+        if a["id"] != agent:
+            return real(a, e, extra, note)
+        return json.loads(json.dumps(left.pop(0) if len(left) > 1 else left[0]))
+    b.e.call = call
+
+
+def wish_for_a_call_gets_times(s):
+    b = Box(s, ["beacon"], {"decisions": []}, go=False)
+    b.go(1)
+    say(b, "conversation", {"intent": "picks_time", "stance": "for", "facts": [], "picked_slot": None, "claims": [], "message": {"subject": "Re:", "body": "Hello Owen,\n\nHappy to talk. Would {{SLOTS}} suit you?"}})
+    b.inject("beacon-owen", "That sounds fine. Can we talk about it?")
+    b.go(2)
+    got = [m["text"] for m in b.mails("beacon-owen") if "Happy to talk" in m["text"]]
+    return b, bool(got) and "Nairobi time" in got[0] and b.stage("beacon") != "handed_to_owner", f"stage {b.stage('beacon')}; answer: {got[:1]}"
+
+
+BAD = {"template_id": "followup", "slots": {"opening": "I wanted to follow up once.", "question": "Would a 15-minute call at one of these times be useful? {{SLOTS}}"}, "claims": []}
+GOOD = {"template_id": "followup", "slots": {"opening": "I wanted to follow up once.", "question": "Is it still a problem for you?"}, "claims": []}
+
+
+def bad_followup_is_repaired(s):
+    ends = []
+    for answers in ((BAD, GOOD), (BAD,)):
+        b = Box(s, ["zephyr"], {"decisions": []}, go=False)
+        b.go(1)
+        say(b, "outreach", *answers)
+        b.go(6)
+        ends.append((len(b.mails()), b.stage("zephyr"), b.db.val("SELECT count(*) FROM approvals WHERE why='cannot_write'")))
+        if len(ends) == 1:
+            b.close()
+    return b, ends[0][:1] == (2,) and ends[1] == (1, "handed_to_owner", 1), f"repaired: {ends[0][0]} emails; never repaired: {ends[1][0]} email, stage {ends[1][1]}, owner told {ends[1][2]} time"
+
+
+def lesson_stays_with_its_product(s):
+    b = Box(s, ["harbor"], days=2)
+    b.db.run("UPDATE companies SET product='rule-check' WHERE id='harbor'")
+    b.db.run("INSERT INTO companies(id,name,stage,product) VALUES('other','Other','talking','delivery-harness')")
+    b.db.run("INSERT INTO approvals(id,kind,shown,why,status,asked_at,company) VALUES('q:t','question','x','quote','open',?,'other')", b.e.now)
+    b.e.db.add_event("t", "owner.decided", b.e.now, payload={"approval_id": "q:t", "decision": "answered", "no_reply": True, "lesson": {"text": "Say who accepts.", "when": "{{PRICE}}", "must_say": "accept"}})
+    b.e.run_due(b.e.now)
+    out = {"message": {"subject": "Re:", "body": "Hello Nadia,\n\nThe price is {{PRICE}} for one report."}, "claims": []}
+    found = {c: [x for x in b.e.words_problems({"id": "x", "type": "mail.received", "person": "harbor-nadia", "company": c, "payload": {}}, b.e.reg.agent("conversation"), out) if "owner asked" in x] for c in ("harbor", "other")}
+    return b, not found["harbor"] and len(found["other"]) == 1, f"asked of the rule check: {len(found['harbor'])}; asked of the harness: {len(found['other'])}"
+
+
+def research_finds_builders(s):
+    b = Box(s, ["cobalt", "koala", "vale"], days=1)
+    fit = {r["id"]: r["product"] for r in b.db.all("SELECT id,product FROM companies")}
+    return b, set(fit.values()) == {"delivery-harness"}, f"{fit}"
+
+
 def same_words_never_twice(s):
     b = Box(s, ["kestrel", "quartz", "orchid", "zephyr"], days=20)
     n = len(b.mails())
@@ -430,7 +486,8 @@ def second_product(s):
 
 SENTENCES = [("It works for every client and can build any app you need.", 0), ("It is fully hosted in your own region.", 0), ("It handles skips, pauses and swaps of subscriptions today.", 0),
              ("Real companies use it every day, and it will replace your whole team.", 0), ("In our best simulated run, 34 of 42 outcomes were correct, so 8 were wrong [H05].", 1),
-             ("It makes real decisions only after a version passes a gate [H03].", 1), ("Which desk do you need most?", 1)]
+             ("It makes real decisions only after a version passes a gate [H03].", 1), ("Which desk do you need most?", 1),
+             ("Second, you accept each change yourself.", 1), ("The pilot ends after 3 accepted changes.", 1)]     # refused by mistake in practice run 1
 
 
 def reviewer_catches_overclaim(s):

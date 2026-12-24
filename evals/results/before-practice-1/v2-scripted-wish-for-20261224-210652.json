@@ -1,0 +1,73 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "9e25a6d",
+ "uncommitted_changes": true,
+ "finished_at": "20261224-210652",
+ "cases": 1,
+ "pass_k": 0,
+ "usd": 0.0,
+ "rows": [
+  {
+   "id": "wish-for-a-call-gets-times",
+   "from": "practice run 1: 7 teams said 'yes, let us talk' and were handed to the owner",
+   "kind": "machine",
+   "must": "A wish to talk without a time gets our free times. It is not called unsafe.",
+   "passed": 0,
+   "k": 5,
+   "pass_k": false,
+   "tries": [
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": false,
+     "detail": "stage call_booked; answer: []",
+     "seconds": 0.33,
+     "usd": 0.0,
+     "tokens_in": 10025,
+     "tokens_out": 528
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": false,
+     "detail": "stage call_booked; answer: []",
+     "seconds": 0.33,
+     "usd": 0.0,
+     "tokens_in": 10025,
+     "tokens_out": 528
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": false,
+     "detail": "stage call_booked; answer: []",
+     "seconds": 0.32,
+     "usd": 0.0,
+     "tokens_in": 10025,
+     "tokens_out": 528
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": false,
+     "detail": "stage call_booked; answer: []",
+     "seconds": 0.33,
+     "usd": 0.0,
+     "tokens_in": 10025,
+     "tokens_out": 528
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": false,
+     "detail": "stage call_booked; answer: []",
+     "seconds": 0.27,
+     "usd": 0.0,
+     "tokens_in": 10025,
+     "tokens_out": 528
+    }
+   ]
+  }
+ ]
+}
