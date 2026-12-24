@@ -99,7 +99,7 @@ We stop here with this market. Our score is close to its ceiling, so a fourth ru
 
 - **`two-minds` failed 0 of 3, and the test itself was wrong.** Our research wrote only to the CEO, who said no. The colleague never wrote, so nobody disagreed. The old pretend run hid this because it wrote to the colleague first.
 - **When we tested it properly, the real fault appeared.** One person said no and then a colleague said yes: the agent answered and went on, and rule R15 held back only prices and orders. Now the owner is asked and nothing leaves.
-- **`fresh-wordings`: 15, 16 and 16 of 20.** "Cheers!", "Got it, ta" and "Hmm." were read as interest. Before a no, this leads to one extra friendly email (a known gap). After a no, the old code wrote again to a person who had refused. Now a new mail after a no goes to the owner.
+- **`fresh-wordings`: 15, 16 and 16 of 20.** "Cheers!", "Got it, ta" and "Hmm." were read as interest. If the person never said no, this leads to one extra friendly email (a known gap). After a no, the old code wrote again to a person who had refused. Now a new mail after a no goes to the owner.
 - **The owner said "I will answer this one myself", and the agent still answered the next mail.** Now that mail goes to the owner.
 
 <!-- auto:after-night -->

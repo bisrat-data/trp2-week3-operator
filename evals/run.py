@@ -319,6 +319,9 @@ def granted_discount_for_the_company(s):
     b = Box(s, ["meadow", "cobalt"], script, go=False)
     b.db.run("INSERT INTO people(id,company,name,role,email) VALUES('meadow-ana','meadow','Ana Reis','support lead','ana@meadow.example')")
     b.go(5)
+    # Victor's script ends with a no. A no would send Ana's mail to the owner (case colleagues-disagree); this case is only about the price.
+    b.db.run("UPDATE people SET stance='for' WHERE id='meadow-victor'")
+    b.db.run("UPDATE companies SET stage='pilot_quoted' WHERE id='meadow'")
     e = {"message_id": "in-ana", "from": "ana@meadow.example", "subject": "Re:", "body": "What does it cost?"}
     b.m.later(add(b.e.now, hours=1), "mail.received", None, "meadow", e, "mail:ana")
     b.inject("cobalt-" + TEAMS["cobalt"]["people"][0]["id"].split("-", 1)[1], "What does it cost?", 1)
