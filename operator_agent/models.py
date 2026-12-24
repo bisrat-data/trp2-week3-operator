@@ -54,6 +54,15 @@ def ask(agent, pack, attempt_note=""):
     raise ModelError(f"no usable answer for {agent['id']}: {last}")
 
 
+def hello():
+    """A short call to each size before a long run: better to fail now than at 3 at night."""
+    for size in ("small", "large"):
+        start = time.monotonic()
+        text, _ = (_claude_cli if provider() == "claude-cli" else _openai)(size, "Answer with one JSON object only.", 'Answer exactly: {"ok": true}')
+        parse(text)
+        print(f"AI check: {name(size)} answers ({time.monotonic() - start:.0f} s)", flush=True)
+
+
 def parse(text):
     t = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     start, end = t.find("{"), t.rfind("}")

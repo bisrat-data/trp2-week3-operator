@@ -13,6 +13,7 @@ import os
 import pathlib
 import subprocess
 import sys
+import time
 
 import yaml
 
@@ -59,6 +60,9 @@ def main():
                "uncommitted_changes": bool(git("status", "--porcelain", "--", "operator_agent", "registry", "market")), "predictions_sha256": hashlib.sha256(PREDICTIONS.read_bytes()).hexdigest(),
                "started": now(), "finished": None, "weeks_done": 0, "processes": []}
     save(book, run)
+    if models.provider() != "scripted":
+        models.hello()
+    stops = 0
     while run["weeks_done"] < 4:
         week = run["weeks_done"] + 1
         plan = None if any(p["week"] == week and p.get("planned_kill") and p["exit"] == 137 for p in run["processes"]) else CRASHES[week]
@@ -72,7 +76,12 @@ def main():
             print("  power cut. Starting a new process with the same files.", flush=True)
             continue
         if code:
-            sys.exit("Stopped with an error (see above). Nothing is lost: run the same command again to go on.")
+            stops += 1
+            if models.provider() == "scripted" or stops > 40:
+                sys.exit("Stopped with an error (see above). Nothing is lost: run the same command again to go on.")
+            print("  the AI does not answer (model limit or no internet?). Nothing is lost. I try again in 15 minutes.", flush=True)
+            time.sleep(900)
+            continue
         snapshot(folder, week)
         run["weeks_done"] = week
         save(book, run)

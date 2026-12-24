@@ -110,7 +110,7 @@ def as_conversation(d, note):
     price = f"The price is {{{{PRICE}}}}: {product['offer']['unit']}. {product['offer']['pilot_terms']}" if product else ""
     if e["type"] == "owner.answered":
         out["intent"] = "question"
-        return say(f"I asked Bisrat, as I promised. The answer: {e['owner_said']}", price if e["decision"] == "refused" and "discount" in e["question"] else "")
+        return say(f"I asked Bisrat, as I promised. The answer: {e['owner_said']}", price if "discount" in e["question"] else "")
     if re.search(r"out of (your|the) list|stop email|remove (me|us)|do not contact", low):
         out["intent"] = "forget_me" if "delete everything" in low else "opt_out"
         return out

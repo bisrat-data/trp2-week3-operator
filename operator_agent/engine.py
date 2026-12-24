@@ -334,6 +334,8 @@ class Engine:
     def call(self, agent, e, extra=None, note=""):
         pack = context.build(self.db, self.reg, self.now, agent, e, extra)
         answer, usage = models.ask(agent, pack, note)
+        if models.provider() != "scripted":         # a sign of life for a run that takes hours
+            print(f"  {self.now[:16]}  {agent['id']:<15}{e.get('company') or '-':<12}{usage['seconds']:5.1f} s", flush=True)
         self.log(e, "think", "answered", note or None, agent=agent, usage=usage, context={"packing": pack.packing, "text": pack.text}, detail=answer)
         return answer
 

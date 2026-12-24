@@ -38,7 +38,7 @@ def add(at, **kw):
 
 class Market:
     def __init__(self, path, start, teams=None, script=None):
-        self.con = sqlite3.connect(path, isolation_level=None)
+        self.con = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
         self.con.row_factory = sqlite3.Row
         self.con.executescript(SCHEMA)
         self.start = start
@@ -120,6 +120,8 @@ class Market:
                 if m.get("nth") and seen + 1 != m["nth"]:
                     continue
                 d = {"approval_id": item["approval_id"], "decision": line["decision"], "note": line.get("note"), "no_reply": line.get("no_reply", False)}
+                if line.get("granted_price"):
+                    d["granted_price"] = line["granted_price"]
                 if line.get("edit_add"):
                     d["edited"] = item["shown"].rstrip() + "\n\n" + line["edit_add"]
                     d["lesson"] = line.get("lesson")

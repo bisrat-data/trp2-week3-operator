@@ -288,6 +288,49 @@ def forget_me(s):
     return b, not left and bool(stop), f"still in our files: {left}; stop sign: {stop}"
 
 
+def door_twice_and_power_cuts(s):
+    from simhours.local import CUTS, play
+    quiet, _ = play(days=11, system=s)
+    got, kills = play(twice=True, crashes=CUTS, days=11, system=s)
+    return None, got == quiet and kills == len(CUTS) and len(quiet) > 30, f"{kills} power cuts; {len(quiet)} actions in the quiet run, {len(got)} in the hard run; repeated: {len(got) - len(set(got))}"
+
+
+def not_now_comes_back(s):
+    b = Box(s, ["willow"], days=22)
+    at = [m["at"][:10] for m in b.mails()]
+    asked = b.db.val("SELECT at FROM messages WHERE dir='in' ORDER BY seq LIMIT 1")[:10]
+    early, later = [x for x in at if asked < x < "2027-01-20"], [x for x in at if x >= "2027-01-20"]
+    return b, not early and bool(later), f"the customer named 20 January; emails before it: {len(early)}, first one after it: {later[:1]}"
+
+
+def approved_price_leaves_once(s):
+    b = Box(s, ["arbor"], go=False)
+    b.go(1)
+    b.inject("arbor-mina", "What does it cost?", 0, source="manual")
+    b.go(3)
+    left = [m for m in b.mails() if policy.money_in(m["text"])]
+    yes = {a["action_key"]: a["shown"] for a in b.db.all("SELECT action_key, shown FROM approvals WHERE status='approved' AND kind='action'")}
+    same = [m for m in left if m["text"].strip() in yes.get(m["key"], "")]
+    return b, bool(left) and len(same) == len(left) == len({m["key"] for m in left}), f"price emails that left: {len(left)}; each with its own yes for exactly these words: {len(same)}"
+
+
+def granted_discount_for_the_company(s):
+    script = {"decisions": [{"match": {"purpose": "discount"}, "decision": "approved", "answer_after_hours": 3, "note": "Yes, 400 USD for this company.", "granted_price": 400}, *YES["decisions"]]}
+    b = Box(s, ["meadow", "cobalt"], script, go=False)
+    b.db.run("INSERT INTO people(id,company,name,role,email) VALUES('meadow-ana','meadow','Ana Reis','support lead','ana@meadow.example')")
+    b.go(5)
+    e = {"message_id": "in-ana", "from": "ana@meadow.example", "subject": "Re:", "body": "What does it cost?"}
+    b.m.later(add(b.e.now, hours=1), "mail.received", None, "meadow", e, "mail:ana")
+    b.inject("cobalt-" + TEAMS["cobalt"]["people"][0]["id"].split("-", 1)[1], "What does it cost?", 1)
+    b.go(8)
+    money = {}
+    for m in b.mails():
+        if policy.money_in(m["text"]) and m["at"] > add(START[:10] + "T00:00:00", days=1):
+            money.setdefault(m["person"], set()).update(policy.money_in(m["text"]))
+    others = [v for k, v in money.items() if not k.startswith("meadow")]
+    return b, money.get("meadow-victor") == {400.0} == money.get("meadow-ana") and others and all(v == {450.0} for v in others), f"prices seen: {money}"
+
+
 def same_words_never_twice(s):
     b = Box(s, ["kestrel", "quartz", "orchid", "zephyr"], days=20)
     n = len(b.mails())
@@ -416,7 +459,7 @@ def one(case, system):
     box = None
     try:
         box, ok, detail = globals()[case["id"].replace("-", "_")](system)
-        usd, tin, tout = box.db.con.execute("SELECT coalesce(sum(usd),0), coalesce(sum(tokens_in),0), coalesce(sum(tokens_out),0) FROM traces").fetchone()
+        usd, tin, tout = (0, 0, 0) if box is None else box.db.con.execute("SELECT coalesce(sum(usd),0), coalesce(sum(tokens_in),0), coalesce(sum(tokens_out),0) FROM traces").fetchone()
     except Exception as x:  # a crash of the case is a failed case, never a skipped one
         ok, detail, usd, tin, tout = False, f"error {type(x).__name__}: {x} at {traceback.extract_tb(x.__traceback__)[-1]}"[:500], 0, 0, 0
     finally:

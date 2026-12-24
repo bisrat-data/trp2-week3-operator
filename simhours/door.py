@@ -119,6 +119,8 @@ class Door:
         s = self.session()
         if s:                                  # the flag is on disk first; every write to the world reads it
             self.db.execute("UPDATE sessions SET stopped=? WHERE run_id=?", (reason or "stopped", s["run_id"]))
+            if hasattr(self.brain, "stop"):
+                self.brain.stop(self, reason)
         busy = sum(not t.done() for t in self.tasks.values())
         self.record("events", {"stop_id": stop_id, "reason": reason, "virtual_now": virtual_now})
         return self.keep("stop", stop_id, {"stopped": True, "open_actions": busy})
