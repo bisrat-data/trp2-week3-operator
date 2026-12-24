@@ -1,0 +1,15 @@
+id: followup
+version: 1
+status: approved      # simulated approval in the sales week; Bisrat still has to read it
+use: followup
+subject: "Re: my question to {{COMPANY}}"
+body: |
+  Hello {{NAME}},
+
+  {{opening}}
+
+  {{question}}
+
+  A short yes or no is enough. If you prefer not to hear from us, just say so and I will stop.
+slots: [opening, question]
+approved_by: bisrat

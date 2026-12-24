@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Message template: only approved ones may be sent",
+  "type": "object", "additionalProperties": false,
+  "required": ["id", "version", "status", "use", "subject", "body", "slots", "approved_by"],
+  "properties": {
+    "id": {"type": "string"}, "version": {"type": "integer"}, "status": {"enum": ["draft", "approved", "retired"]},
+    "use": {"enum": ["first", "followup"]}, "subject": {"type": "string"}, "body": {"type": "string"},
+    "slots": {"type": "array", "items": {"type": "string"}}, "approved_by": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product entry: something the owner sells",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "status", "owner", "name", "delivers", "offer", "released_commit", "claims", "limits", "delivery_channel", "capacity", "objections", "lineage"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["draft", "live", "paused", "retired"]},
+    "owner": {"type": "string"},
+    "name": {"type": "string"},
+    "delivers": {
+      "type": "object", "additionalProperties": false,
+      "required": ["outcome", "for_whom", "fit_needs", "unfit_needs"],
+      "properties": {
+        "outcome": {"type": "string"}, "for_whom": {"type": "string"},
+        "fit_needs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "unfit_needs": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "offer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["price", "currency", "unit", "pilot_terms", "discounts_approved"],
+      "properties": {
+        "price": {"type": "number", "exclusiveMinimum": 0}, "currency": {"type": "string"},
+        "unit": {"type": "string"}, "pilot_terms": {"type": "string"},
+        "discounts_approved": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "released_commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
+    "claims": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "text", "file", "quote", "sha256", "commit", "measured_at"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z][0-9]{2}$"}, "text": {"type": "string"},
+          "file": {"type": "string"}, "quote": {"type": "string", "minLength": 5},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "commit": {"type": "string"}, "measured_at": {"type": "string"}
+        }
+      }
+    },
+    "limits": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "delivery_channel": {
+      "type": "object", "additionalProperties": false, "required": ["kind"],
+      "properties": {"kind": {"enum": ["factory-v1", "owner-task"]}, "note": {"type": "string"}}
+    },
+    "capacity": {
+      "type": "object", "additionalProperties": false, "required": ["pilots_at_once", "lead_time_days"],
+      "properties": {"pilots_at_once": {"type": "integer", "minimum": 1}, "lead_time_days": {"type": "integer", "minimum": 0}}
+    },
+    "objections": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["asks_about", "answer", "claims"],
+        "properties": {"asks_about": {"type": "string"}, "answer": {"type": "string"}, "claims": {"type": "array", "items": {"type": "string"}}}
+      }
+    },
+    "lineage": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["at", "who", "why"]}}
+  }
+}

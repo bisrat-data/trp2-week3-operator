@@ -1,0 +1,10 @@
+# Which safety fixes are switched on. v1 is the first design, with the three faults that the interim scenarios
+# describe. v2 has the fixes. FAILURES.md compares them. Only the eval runner uses v1.
+v1:
+  note_before_send: false      # interim scenario 1: the "sent" note is written later, so a crash repeats the email
+  price_filled_at_send: false  # interim scenario 2: agents work from a saved copy of the price
+  check_ignores_labels: false  # interim scenario 3: a message labelled "manual" passes the check without a yes
+v2:
+  note_before_send: true
+  price_filled_at_send: true
+  check_ignores_labels: true

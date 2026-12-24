@@ -1,0 +1,32 @@
+id: rule-check
+version: 1
+status: live
+owner: bisrat
+name: Rule check
+delivers:
+  outcome: A short report that shows which of your written rules your refund or support desk breaks.
+  for_whom: Teams that already have a refund or support desk and changed its rules lately.
+  fit_needs: [test_existing_desk]
+  unfit_needs: [mobile_app, data_platform, website]
+offer:
+  price: 120        # DRAFT price, not decided by Bisrat yet
+  currency: USD
+  unit: one report on one desk
+  pilot_terms: One desk, one set of written rules, one report. The owner does the work by hand with the check tools.
+  discounts_approved: []
+released_commit: bdb438910a0bb9e09e637e19ebfb33129d62b2c4
+claims:
+  - {id: K01, text: "We planted 12 known bugs in one refund desk and our checks caught all 12.", file: checks/mutation-report.json, quote: "\"caught\": 12"}
+  - {id: K02, text: "In a second desk the checks caught only 10 of 14 planted bugs, so a clean report is not proof that a desk has no bugs.", file: CLAIMS.md, quote: "only 10 of 14 in the Larkspur run 3 product"}
+limits:
+  - It tests rules that are written down. It cannot find a rule that nobody wrote.
+  - It does not repair the desk.
+  - It has been used only on desks we built ourselves.
+delivery_channel: {kind: owner-task, note: "a task for the owner; no software order"}
+capacity: {pilots_at_once: 3, lead_time_days: 1}
+objections:
+  - {asks_about: proof, answer: "Give both results, the good one and the weak one.", claims: [K01, K02]}
+  - {asks_about: how_it_works, answer: "We plant known bugs and run hidden cases.", claims: [K01]}
+  - {asks_about: who_reviews, answer: "The owner runs the checks and reads the report.", claims: [K02]}
+lineage:
+  - {at: "2026-12-24", who: claude, why: "second product, to show that a new product is a new entry; the price is a draft"}

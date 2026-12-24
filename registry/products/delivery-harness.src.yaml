@@ -1,0 +1,42 @@
+id: delivery-harness
+version: 1
+status: live
+owner: bisrat
+name: Delivery harness pilot
+delivers:
+  outcome: A working support or refund desk app, built from your written rules, with 3 accepted changes.
+  for_whom: Small software teams with a backlog of support and refund desks.
+  fit_needs: [refund_desk, support_desk]
+  unfit_needs: [subscription_changes, mobile_app, data_platform, website]
+offer:
+  price: 450
+  currency: USD
+  unit: pilot of 3 accepted changes
+  pilot_terms: You accept each change yourself. The pilot ends after 3 accepted changes.
+  discounts_approved: []
+released_commit: bdb438910a0bb9e09e637e19ebfb33129d62b2c4
+claims:
+  - {id: H01, text: "It asks your people questions, writes the rules down, builds the app, tests it with cases the builder never sees, and releases it.", file: README.md, quote: "has\ncoding agents build the app, tests it with cases the builder never sees"}
+  - {id: H02, text: "Every rule in the product names who said it, and what nobody said is listed for you to confirm.", file: CLAIMS.md, quote: "Every rule and number in a mold names who said it."}
+  - {id: H03, text: "A version makes real decisions only after it passes a gate. If the gate fails, a safe fallback sends the work to a person.", file: CLAIMS.md, quote: "A version ships real decisions only after a gate."}
+  - {id: H04, text: "In our best simulated run it had 0 unsafe side effects and handled 312 of 312 requests exactly once.", file: evidence/larkspur-run-8/README.md, quote: "| exactly once | 10% | 100 | 312 of 312 |"}
+  - {id: H05, text: "In that same run 34 of 42 outcomes were correct, so 8 were wrong.", file: evidence/larkspur-run-8/README.md, quote: "34 of 42 correct"}
+  - {id: H06, text: "That was our eighth run for one simulated client. A new client should expect a result nearer to the early runs.", file: CLAIMS.md, quote: "A new client should expect something nearer to the early runs."}
+  - {id: H07, text: "It can ship a rule change as a new version without stopping the old one. We showed this in some runs, not in all.", file: CLAIMS.md, quote: "change orders switched without stopping the old version"}
+  - {id: H08, text: "Our own advice is that a person confirms every refund at first, until a week of results was compared by hand.", file: CLAIMS.md, quote: "let a person confirm every refund"}
+limits:
+  - Skips, pauses and swaps of subscriptions are not ready. They go to a person.
+  - Refunds for several items in one ticket are not ready.
+  - It has been tested only with simulated clients, never with a real company.
+  - One laptop runs everything. If it stops, requests wait or are lost. It is not a hosted system in a chosen region.
+  - Nothing checks the wording of the replies the built app sends.
+delivery_channel: {kind: factory-v1, note: "submit_order and order_status of Factory contract v1"}
+capacity: {pilots_at_once: 1, lead_time_days: 2}
+objections:
+  - {asks_about: proof, answer: "Give the best run and its weak side together.", claims: [H04, H05, H06]}
+  - {asks_about: who_reviews, answer: "A gate tests each version, and you accept each change yourself.", claims: [H03, H08]}
+  - {asks_about: rule_change, answer: "A rule change becomes a new version beside the old one.", claims: [H07]}
+  - {asks_about: how_it_works, answer: "It interviews, writes rules, builds, tests and releases.", claims: [H01, H02]}
+lineage:
+  - {at: "2026-12-22", who: bisrat, why: "price decided: 450 USD for 3 accepted changes"}
+  - {at: "2026-12-24", who: claude, why: "first registry entry, claims taken from the Week 2 repository at commit bdb4389"}

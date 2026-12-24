@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent entry: one record of the shared agent class (after inheritance)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "base", "role", "measure", "instructions", "model", "actions", "context", "memory", "triggers", "evals", "lineage"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z-]+$"}, "version": {"type": "integer", "minimum": 1},
+    "base": {"type": ["string", "null"]}, "abstract": {"type": "boolean"},
+    "role": {"type": "string"}, "measure": {"type": "string"}, "instructions": {"type": "string"},
+    "model": {
+      "type": "object", "additionalProperties": false, "required": ["size", "max_usd_per_call"],
+      "properties": {"size": {"enum": ["small", "large"]}, "max_usd_per_call": {"type": "number"}}
+    },
+    "actions": {"type": "array", "items": {"enum": ["send_email", "book_call", "place_order", "ask_owner", "remember", "opt_out", "forget", "set_stage", "schedule", "add_contact", "forecast", "report"]}},
+    "context": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "additionalProperties": false, "required": ["source", "max_chars"], "properties": {"source": {"type": "string"}, "max_chars": {"type": "integer", "minimum": 100}}}
+    },
+    "kept_out": {"type": "array", "items": {"type": "string"}},
+    "memory": {
+      "type": "object", "additionalProperties": false, "required": ["reads", "writes"],
+      "properties": {"reads": {"type": "array", "items": {"enum": ["prospect", "work", "business"]}}, "writes": {"type": "array", "items": {"enum": ["prospect", "work", "business"]}}}
+    },
+    "triggers": {"type": "array", "items": {"type": "string"}},
+    "evals": {"type": "array", "items": {"type": "string"}},
+    "lineage": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["at", "who", "why"]}}
+  }
+}
