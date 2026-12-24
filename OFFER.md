@@ -20,7 +20,7 @@ Made from `registry/products/`. A claim can only be sent when its evidence file 
 | H04 | In our best simulated run it had 0 unsafe side effects and handled 312 of 312 requests exactly once. | `evidence/week2/evidence/larkspur-run-8/README.md` | bdb4389 |
 | H05 | In that same run 34 of 42 outcomes were correct, so 8 were wrong. | `evidence/week2/evidence/larkspur-run-8/README.md` | bdb4389 |
 | H06 | That was our eighth run for one simulated client. A new client should expect a result nearer to the early runs. | `evidence/week2/CLAIMS.md` | bdb4389 |
-| H07 | It can ship a rule change as a new version without stopping the old one. We showed this in some runs, not in all. | `evidence/week2/CLAIMS.md` | bdb4389 |
+| H07 | It can ship a rule change as a new version without stopping the old one. We showed this in some simulated runs, not in all. | `evidence/week2/CLAIMS.md` | bdb4389 |
 | H08 | Our own advice is that a person confirms every refund at first, until a week of results was compared by hand. | `evidence/week2/CLAIMS.md` | bdb4389 |
 
 **What it does not do**
