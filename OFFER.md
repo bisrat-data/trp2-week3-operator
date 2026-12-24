@@ -7,7 +7,7 @@ Made from `registry/products/`. A claim can only be sent when its evidence file 
 ## Delivery harness pilot (`delivery-harness`, version 1)
 
 - **What you get:** A working support or refund desk app, built from your written rules, with 3 accepted changes.
-- **For whom:** Small software teams with a backlog of support and refund desks.
+- **For whom:** Small software teams that build or run support and refund desks for their customers, above all when they have a backlog.
 - **Price:** 450 USD, pilot of 3 accepted changes. You accept each change yourself. The pilot ends after 3 accepted changes.
 - **Not for:** subscription changes, mobile app, data platform, website
 - **How it is delivered:** submit_order and order_status of Factory contract v1. At most 1 at once.

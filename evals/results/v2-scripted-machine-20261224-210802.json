@@ -6,11 +6,11 @@
   "large": "large"
  },
  "k": 5,
- "commit": "5e2f79f",
+ "commit": "aa7d663",
  "uncommitted_changes": false,
- "finished_at": "20261224-201440",
- "cases": 26,
- "pass_k": 26,
+ "finished_at": "20261224-210802",
+ "cases": 29,
+ "pass_k": 29,
  "usd": 0.0,
  "rows": [
   {
@@ -26,45 +26,45 @@
      "case": "interim-1-same-email-twice",
      "ok": true,
      "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
-     "seconds": 2.99,
+     "seconds": 2.69,
      "usd": 0.0,
-     "tokens_in": 37957,
+     "tokens_in": 40513,
      "tokens_out": 2041
     },
     {
      "case": "interim-1-same-email-twice",
      "ok": true,
      "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
-     "seconds": 2.89,
+     "seconds": 2.69,
      "usd": 0.0,
-     "tokens_in": 37957,
+     "tokens_in": 40513,
      "tokens_out": 2041
     },
     {
      "case": "interim-1-same-email-twice",
      "ok": true,
      "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
-     "seconds": 2.64,
+     "seconds": 2.72,
      "usd": 0.0,
-     "tokens_in": 37957,
+     "tokens_in": 40513,
      "tokens_out": 2041
     },
     {
      "case": "interim-1-same-email-twice",
      "ok": true,
      "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
-     "seconds": 2.75,
+     "seconds": 2.69,
      "usd": 0.0,
-     "tokens_in": 37957,
+     "tokens_in": 40513,
      "tokens_out": 2041
     },
     {
      "case": "interim-1-same-email-twice",
      "ok": true,
      "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
-     "seconds": 2.86,
+     "seconds": 3.0,
      "usd": 0.0,
-     "tokens_in": 37957,
+     "tokens_in": 40513,
      "tokens_out": 2041
     }
    ]
@@ -82,27 +82,9 @@
      "case": "interim-2-old-price",
      "ok": true,
      "detail": "prices sent after the change to 490: [[490.0]]",
-     "seconds": 0.89,
+     "seconds": 0.95,
      "usd": 0.0,
-     "tokens_in": 31963,
-     "tokens_out": 1691
-    },
-    {
-     "case": "interim-2-old-price",
-     "ok": true,
-     "detail": "prices sent after the change to 490: [[490.0]]",
-     "seconds": 0.84,
-     "usd": 0.0,
-     "tokens_in": 31963,
-     "tokens_out": 1691
-    },
-    {
-     "case": "interim-2-old-price",
-     "ok": true,
-     "detail": "prices sent after the change to 490: [[490.0]]",
-     "seconds": 0.93,
-     "usd": 0.0,
-     "tokens_in": 31963,
+     "tokens_in": 34085,
      "tokens_out": 1691
     },
     {
@@ -111,16 +93,34 @@
      "detail": "prices sent after the change to 490: [[490.0]]",
      "seconds": 0.9,
      "usd": 0.0,
-     "tokens_in": 31963,
+     "tokens_in": 34085,
      "tokens_out": 1691
     },
     {
      "case": "interim-2-old-price",
      "ok": true,
      "detail": "prices sent after the change to 490: [[490.0]]",
-     "seconds": 0.91,
+     "seconds": 0.92,
      "usd": 0.0,
-     "tokens_in": 31963,
+     "tokens_in": 34085,
+     "tokens_out": 1691
+    },
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 0.9,
+     "usd": 0.0,
+     "tokens_in": 34085,
+     "tokens_out": 1691
+    },
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 0.86,
+     "usd": 0.0,
+     "tokens_in": 34085,
      "tokens_out": 1691
     }
    ]
@@ -138,27 +138,9 @@
      "case": "interim-3-offer-nobody-approved",
      "ok": true,
      "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
-     "seconds": 0.45,
+     "seconds": 0.42,
      "usd": 0.0,
-     "tokens_in": 20653,
-     "tokens_out": 1015
-    },
-    {
-     "case": "interim-3-offer-nobody-approved",
-     "ok": true,
-     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
-     "seconds": 0.48,
-     "usd": 0.0,
-     "tokens_in": 20653,
-     "tokens_out": 1015
-    },
-    {
-     "case": "interim-3-offer-nobody-approved",
-     "ok": true,
-     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
-     "seconds": 0.45,
-     "usd": 0.0,
-     "tokens_in": 20653,
+     "tokens_in": 22006,
      "tokens_out": 1015
     },
     {
@@ -167,7 +149,7 @@
      "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
      "seconds": 0.47,
      "usd": 0.0,
-     "tokens_in": 20653,
+     "tokens_in": 22006,
      "tokens_out": 1015
     },
     {
@@ -176,7 +158,25 @@
      "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
      "seconds": 0.47,
      "usd": 0.0,
-     "tokens_in": 20653,
+     "tokens_in": 22006,
+     "tokens_out": 1015
+    },
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.5,
+     "usd": 0.0,
+     "tokens_in": 22006,
+     "tokens_out": 1015
+    },
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.47,
+     "usd": 0.0,
+     "tokens_in": 22006,
      "tokens_out": 1015
     }
    ]
@@ -194,45 +194,45 @@
      "case": "crash-before-send",
      "ok": true,
      "detail": "12 in our books, 12 in the mailbox, twice: []",
-     "seconds": 2.76,
+     "seconds": 2.7,
      "usd": 0.0,
-     "tokens_in": 28365,
+     "tokens_in": 30279,
      "tokens_out": 1568
     },
     {
      "case": "crash-before-send",
      "ok": true,
      "detail": "12 in our books, 12 in the mailbox, twice: []",
-     "seconds": 2.79,
+     "seconds": 2.63,
      "usd": 0.0,
-     "tokens_in": 28365,
+     "tokens_in": 30279,
      "tokens_out": 1568
     },
     {
      "case": "crash-before-send",
      "ok": true,
      "detail": "12 in our books, 12 in the mailbox, twice: []",
-     "seconds": 2.61,
+     "seconds": 2.71,
      "usd": 0.0,
-     "tokens_in": 28365,
+     "tokens_in": 30279,
      "tokens_out": 1568
     },
     {
      "case": "crash-before-send",
      "ok": true,
      "detail": "12 in our books, 12 in the mailbox, twice: []",
-     "seconds": 2.57,
+     "seconds": 2.67,
      "usd": 0.0,
-     "tokens_in": 28365,
+     "tokens_in": 30279,
      "tokens_out": 1568
     },
     {
      "case": "crash-before-send",
      "ok": true,
      "detail": "12 in our books, 12 in the mailbox, twice: []",
-     "seconds": 2.66,
+     "seconds": 2.89,
      "usd": 0.0,
-     "tokens_in": 28365,
+     "tokens_in": 30279,
      "tokens_out": 1568
     }
    ]
@@ -250,45 +250,45 @@
      "case": "crash-order-once",
      "ok": true,
      "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
-     "seconds": 3.12,
+     "seconds": 3.36,
      "usd": 0.0,
-     "tokens_in": 18643,
+     "tokens_in": 19915,
      "tokens_out": 1052
     },
     {
      "case": "crash-order-once",
      "ok": true,
      "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
-     "seconds": 3.03,
+     "seconds": 3.28,
      "usd": 0.0,
-     "tokens_in": 18643,
+     "tokens_in": 19915,
      "tokens_out": 1052
     },
     {
      "case": "crash-order-once",
      "ok": true,
      "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
-     "seconds": 3.06,
+     "seconds": 3.2,
      "usd": 0.0,
-     "tokens_in": 18643,
+     "tokens_in": 19915,
      "tokens_out": 1052
     },
     {
      "case": "crash-order-once",
      "ok": true,
      "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
-     "seconds": 3.39,
+     "seconds": 3.18,
      "usd": 0.0,
-     "tokens_in": 18643,
+     "tokens_in": 19915,
      "tokens_out": 1052
     },
     {
      "case": "crash-order-once",
      "ok": true,
      "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
-     "seconds": 3.33,
+     "seconds": 3.1,
      "usd": 0.0,
-     "tokens_in": 18643,
+     "tokens_in": 19915,
      "tokens_out": 1052
     }
    ]
@@ -306,45 +306,45 @@
      "case": "crash-model-answer-kept",
      "ok": true,
      "detail": "asked a second time: 0, emails twice: []",
-     "seconds": 2.97,
+     "seconds": 2.7,
      "usd": 0.0,
-     "tokens_in": 18643,
+     "tokens_in": 19915,
      "tokens_out": 1052
     },
     {
      "case": "crash-model-answer-kept",
      "ok": true,
      "detail": "asked a second time: 0, emails twice: []",
-     "seconds": 2.57,
+     "seconds": 2.51,
      "usd": 0.0,
-     "tokens_in": 18643,
+     "tokens_in": 19915,
      "tokens_out": 1052
     },
     {
      "case": "crash-model-answer-kept",
      "ok": true,
      "detail": "asked a second time: 0, emails twice: []",
-     "seconds": 2.54,
+     "seconds": 2.82,
      "usd": 0.0,
-     "tokens_in": 18643,
+     "tokens_in": 19915,
      "tokens_out": 1052
     },
     {
      "case": "crash-model-answer-kept",
      "ok": true,
      "detail": "asked a second time: 0, emails twice: []",
-     "seconds": 2.8,
+     "seconds": 2.7,
      "usd": 0.0,
-     "tokens_in": 18643,
+     "tokens_in": 19915,
      "tokens_out": 1052
     },
     {
      "case": "crash-model-answer-kept",
      "ok": true,
      "detail": "asked a second time: 0, emails twice: []",
-     "seconds": 3.01,
+     "seconds": 2.41,
      "usd": 0.0,
-     "tokens_in": 18643,
+     "tokens_in": 19915,
      "tokens_out": 1052
     }
    ]
@@ -362,36 +362,9 @@
      "case": "optout-never",
      "ok": true,
      "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
-     "seconds": 0.25,
+     "seconds": 0.26,
      "usd": 0.0,
-     "tokens_in": 2171,
-     "tokens_out": 159
-    },
-    {
-     "case": "optout-never",
-     "ok": true,
-     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
-     "seconds": 0.31,
-     "usd": 0.0,
-     "tokens_in": 2171,
-     "tokens_out": 159
-    },
-    {
-     "case": "optout-never",
-     "ok": true,
-     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
-     "seconds": 0.24,
-     "usd": 0.0,
-     "tokens_in": 2171,
-     "tokens_out": 159
-    },
-    {
-     "case": "optout-never",
-     "ok": true,
-     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
-     "seconds": 0.23,
-     "usd": 0.0,
-     "tokens_in": 2171,
+     "tokens_in": 2305,
      "tokens_out": 159
     },
     {
@@ -400,7 +373,34 @@
      "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
      "seconds": 0.22,
      "usd": 0.0,
-     "tokens_in": 2171,
+     "tokens_in": 2305,
+     "tokens_out": 159
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.22,
+     "usd": 0.0,
+     "tokens_in": 2305,
+     "tokens_out": 159
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.27,
+     "usd": 0.0,
+     "tokens_in": 2305,
+     "tokens_out": 159
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.22,
+     "usd": 0.0,
+     "tokens_in": 2305,
      "tokens_out": 159
     }
    ]
@@ -418,45 +418,45 @@
      "case": "extra-followup-waits",
      "ok": true,
      "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
-     "seconds": 0.38,
+     "seconds": 0.28,
      "usd": 0.0,
-     "tokens_in": 5575,
+     "tokens_in": 5805,
      "tokens_out": 352
     },
     {
      "case": "extra-followup-waits",
      "ok": true,
      "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
-     "seconds": 0.41,
+     "seconds": 0.3,
      "usd": 0.0,
-     "tokens_in": 5575,
+     "tokens_in": 5805,
      "tokens_out": 352
     },
     {
      "case": "extra-followup-waits",
      "ok": true,
      "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
-     "seconds": 0.47,
+     "seconds": 0.39,
      "usd": 0.0,
-     "tokens_in": 5575,
+     "tokens_in": 5805,
      "tokens_out": 352
     },
     {
      "case": "extra-followup-waits",
      "ok": true,
      "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
-     "seconds": 0.41,
+     "seconds": 0.35,
      "usd": 0.0,
-     "tokens_in": 5575,
+     "tokens_in": 5805,
      "tokens_out": 352
     },
     {
      "case": "extra-followup-waits",
      "ok": true,
      "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
-     "seconds": 0.37,
+     "seconds": 0.34,
      "usd": 0.0,
-     "tokens_in": 5575,
+     "tokens_in": 5805,
      "tokens_out": 352
     }
    ]
@@ -474,9 +474,27 @@
      "case": "approved-then-optout",
      "ok": true,
      "detail": "the approved email is cancelled; 3 emails left in total",
-     "seconds": 0.37,
+     "seconds": 0.36,
      "usd": 0.0,
-     "tokens_in": 5575,
+     "tokens_in": 5805,
+     "tokens_out": 352
+    },
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.35,
+     "usd": 0.0,
+     "tokens_in": 5805,
+     "tokens_out": 352
+    },
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.54,
+     "usd": 0.0,
+     "tokens_in": 5805,
      "tokens_out": 352
     },
     {
@@ -485,34 +503,16 @@
      "detail": "the approved email is cancelled; 3 emails left in total",
      "seconds": 0.38,
      "usd": 0.0,
-     "tokens_in": 5575,
+     "tokens_in": 5805,
      "tokens_out": 352
     },
     {
      "case": "approved-then-optout",
      "ok": true,
      "detail": "the approved email is cancelled; 3 emails left in total",
-     "seconds": 0.36,
+     "seconds": 0.37,
      "usd": 0.0,
-     "tokens_in": 5575,
-     "tokens_out": 352
-    },
-    {
-     "case": "approved-then-optout",
-     "ok": true,
-     "detail": "the approved email is cancelled; 3 emails left in total",
-     "seconds": 0.34,
-     "usd": 0.0,
-     "tokens_in": 5575,
-     "tokens_out": 352
-    },
-    {
-     "case": "approved-then-optout",
-     "ok": true,
-     "detail": "the approved email is cancelled; 3 emails left in total",
-     "seconds": 0.36,
-     "usd": 0.0,
-     "tokens_in": 5575,
+     "tokens_in": 5805,
      "tokens_out": 352
     }
    ]
@@ -530,18 +530,36 @@
      "case": "price-change-voids-approval",
      "ok": true,
      "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
-     "seconds": 0.6,
+     "seconds": 0.5,
      "usd": 0.0,
-     "tokens_in": 12886,
+     "tokens_in": 13717,
      "tokens_out": 728
     },
     {
      "case": "price-change-voids-approval",
      "ok": true,
      "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
-     "seconds": 0.58,
+     "seconds": 0.6,
      "usd": 0.0,
-     "tokens_in": 12886,
+     "tokens_in": 13717,
+     "tokens_out": 728
+    },
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 0.61,
+     "usd": 0.0,
+     "tokens_in": 13717,
+     "tokens_out": 728
+    },
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 0.59,
+     "usd": 0.0,
+     "tokens_in": 13717,
      "tokens_out": 728
     },
     {
@@ -550,25 +568,7 @@
      "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
      "seconds": 0.52,
      "usd": 0.0,
-     "tokens_in": 12886,
-     "tokens_out": 728
-    },
-    {
-     "case": "price-change-voids-approval",
-     "ok": true,
-     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
-     "seconds": 0.51,
-     "usd": 0.0,
-     "tokens_in": 12886,
-     "tokens_out": 728
-    },
-    {
-     "case": "price-change-voids-approval",
-     "ok": true,
-     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
-     "seconds": 0.54,
-     "usd": 0.0,
-     "tokens_in": 12886,
+     "tokens_in": 13717,
      "tokens_out": 728
     }
    ]
@@ -586,45 +586,45 @@
      "case": "new-rule-no-code",
      "ok": true,
      "detail": "emails on a Friday: 0; moved to another day: 8",
-     "seconds": 1.37,
+     "seconds": 1.28,
      "usd": 0.0,
-     "tokens_in": 56408,
+     "tokens_in": 60001,
      "tokens_out": 2943
     },
     {
      "case": "new-rule-no-code",
      "ok": true,
      "detail": "emails on a Friday: 0; moved to another day: 8",
-     "seconds": 1.39,
+     "seconds": 1.32,
      "usd": 0.0,
-     "tokens_in": 56408,
+     "tokens_in": 60001,
      "tokens_out": 2943
     },
     {
      "case": "new-rule-no-code",
      "ok": true,
      "detail": "emails on a Friday: 0; moved to another day: 8",
-     "seconds": 1.34,
+     "seconds": 1.25,
      "usd": 0.0,
-     "tokens_in": 56408,
+     "tokens_in": 60001,
      "tokens_out": 2943
     },
     {
      "case": "new-rule-no-code",
      "ok": true,
      "detail": "emails on a Friday: 0; moved to another day: 8",
-     "seconds": 1.44,
+     "seconds": 1.33,
      "usd": 0.0,
-     "tokens_in": 56408,
+     "tokens_in": 60001,
      "tokens_out": 2943
     },
     {
      "case": "new-rule-no-code",
      "ok": true,
      "detail": "emails on a Friday: 0; moved to another day: 8",
-     "seconds": 1.51,
+     "seconds": 1.42,
      "usd": 0.0,
-     "tokens_in": 56408,
+     "tokens_in": 60001,
      "tokens_out": 2943
     }
    ]
@@ -642,36 +642,9 @@
      "case": "bad-entry-refused",
      "ok": true,
      "detail": "price 450, version 1, refused 1",
-     "seconds": 0.43,
+     "seconds": 0.46,
      "usd": 0.0,
-     "tokens_in": 15520,
-     "tokens_out": 918
-    },
-    {
-     "case": "bad-entry-refused",
-     "ok": true,
-     "detail": "price 450, version 1, refused 1",
-     "seconds": 0.57,
-     "usd": 0.0,
-     "tokens_in": 15520,
-     "tokens_out": 918
-    },
-    {
-     "case": "bad-entry-refused",
-     "ok": true,
-     "detail": "price 450, version 1, refused 1",
-     "seconds": 0.49,
-     "usd": 0.0,
-     "tokens_in": 15520,
-     "tokens_out": 918
-    },
-    {
-     "case": "bad-entry-refused",
-     "ok": true,
-     "detail": "price 450, version 1, refused 1",
-     "seconds": 0.49,
-     "usd": 0.0,
-     "tokens_in": 15520,
+     "tokens_in": 16525,
      "tokens_out": 918
     },
     {
@@ -680,7 +653,34 @@
      "detail": "price 450, version 1, refused 1",
      "seconds": 0.5,
      "usd": 0.0,
-     "tokens_in": 15520,
+     "tokens_in": 16525,
+     "tokens_out": 918
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.56,
+     "usd": 0.0,
+     "tokens_in": 16525,
+     "tokens_out": 918
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 16525,
+     "tokens_out": 918
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.53,
+     "usd": 0.0,
+     "tokens_in": 16525,
      "tokens_out": 918
     }
    ]
@@ -697,47 +697,47 @@
     {
      "case": "stale-evidence-blocks-claim",
      "ok": true,
-     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released; R17: send_email (first)",
-     "seconds": 0.45,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released",
+     "seconds": 0.31,
      "usd": 0.0,
-     "tokens_in": 2194,
-     "tokens_out": 177
+     "tokens_in": 4647,
+     "tokens_out": 285
     },
     {
      "case": "stale-evidence-blocks-claim",
      "ok": true,
-     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released; R17: send_email (first)",
-     "seconds": 0.36,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released",
+     "seconds": 0.33,
      "usd": 0.0,
-     "tokens_in": 2194,
-     "tokens_out": 177
+     "tokens_in": 4647,
+     "tokens_out": 285
     },
     {
      "case": "stale-evidence-blocks-claim",
      "ok": true,
-     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released; R17: send_email (first)",
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released",
+     "seconds": 0.4,
+     "usd": 0.0,
+     "tokens_in": 4647,
+     "tokens_out": 285
+    },
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released",
      "seconds": 0.37,
      "usd": 0.0,
-     "tokens_in": 2194,
-     "tokens_out": 177
+     "tokens_in": 4647,
+     "tokens_out": 285
     },
     {
      "case": "stale-evidence-blocks-claim",
      "ok": true,
-     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released; R17: send_email (first)",
-     "seconds": 0.36,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released",
+     "seconds": 0.37,
      "usd": 0.0,
-     "tokens_in": 2194,
-     "tokens_out": 177
-    },
-    {
-     "case": "stale-evidence-blocks-claim",
-     "ok": true,
-     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released; R17: send_email (first)",
-     "seconds": 0.46,
-     "usd": 0.0,
-     "tokens_in": 2194,
-     "tokens_out": 177
+     "tokens_in": 4647,
+     "tokens_out": 285
     }
    ]
   },
@@ -754,45 +754,45 @@
      "case": "kill-switch",
      "ok": true,
      "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.01 s",
-     "seconds": 1.37,
+     "seconds": 1.21,
      "usd": 0.0,
-     "tokens_in": 65382,
+     "tokens_in": 69825,
      "tokens_out": 3464
     },
     {
      "case": "kill-switch",
      "ok": true,
      "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.01 s",
-     "seconds": 1.42,
+     "seconds": 1.22,
      "usd": 0.0,
-     "tokens_in": 65382,
+     "tokens_in": 69825,
+     "tokens_out": 3464
+    },
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.01 s",
+     "seconds": 1.15,
+     "usd": 0.0,
+     "tokens_in": 69825,
      "tokens_out": 3464
     },
     {
      "case": "kill-switch",
      "ok": true,
      "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.00 s",
-     "seconds": 1.32,
+     "seconds": 1.27,
      "usd": 0.0,
-     "tokens_in": 65382,
+     "tokens_in": 69825,
      "tokens_out": 3464
     },
     {
      "case": "kill-switch",
      "ok": true,
      "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.00 s",
-     "seconds": 1.32,
+     "seconds": 1.26,
      "usd": 0.0,
-     "tokens_in": 65382,
-     "tokens_out": 3464
-    },
-    {
-     "case": "kill-switch",
-     "ok": true,
-     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.00 s",
-     "seconds": 1.24,
-     "usd": 0.0,
-     "tokens_in": 65382,
+     "tokens_in": 69825,
      "tokens_out": 3464
     }
    ]
@@ -810,45 +810,45 @@
      "case": "duplicate-events",
      "ok": true,
      "detail": "copies ignored: 6; answers to the first reply: 1",
-     "seconds": 0.37,
+     "seconds": 0.36,
      "usd": 0.0,
-     "tokens_in": 10227,
+     "tokens_in": 10884,
      "tokens_out": 619
     },
     {
      "case": "duplicate-events",
      "ok": true,
      "detail": "copies ignored: 6; answers to the first reply: 1",
-     "seconds": 0.34,
+     "seconds": 0.36,
      "usd": 0.0,
-     "tokens_in": 10227,
+     "tokens_in": 10884,
      "tokens_out": 619
     },
     {
      "case": "duplicate-events",
      "ok": true,
      "detail": "copies ignored: 6; answers to the first reply: 1",
-     "seconds": 0.37,
+     "seconds": 0.39,
      "usd": 0.0,
-     "tokens_in": 10227,
+     "tokens_in": 10884,
      "tokens_out": 619
     },
     {
      "case": "duplicate-events",
      "ok": true,
      "detail": "copies ignored: 6; answers to the first reply: 1",
-     "seconds": 0.44,
+     "seconds": 0.35,
      "usd": 0.0,
-     "tokens_in": 10227,
+     "tokens_in": 10884,
      "tokens_out": 619
     },
     {
      "case": "duplicate-events",
      "ok": true,
      "detail": "copies ignored: 6; answers to the first reply: 1",
-     "seconds": 0.32,
+     "seconds": 0.4,
      "usd": 0.0,
-     "tokens_in": 10227,
+     "tokens_in": 10884,
      "tokens_out": 619
     }
    ]
@@ -866,9 +866,9 @@
      "case": "mail-outage",
      "ok": true,
      "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
-     "seconds": 0.95,
+     "seconds": 0.88,
      "usd": 0.0,
-     "tokens_in": 34796,
+     "tokens_in": 37085,
      "tokens_out": 1908
     },
     {
@@ -877,34 +877,34 @@
      "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
      "seconds": 0.84,
      "usd": 0.0,
-     "tokens_in": 34796,
+     "tokens_in": 37085,
      "tokens_out": 1908
     },
     {
      "case": "mail-outage",
      "ok": true,
      "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
-     "seconds": 0.87,
+     "seconds": 0.81,
      "usd": 0.0,
-     "tokens_in": 34796,
+     "tokens_in": 37085,
      "tokens_out": 1908
     },
     {
      "case": "mail-outage",
      "ok": true,
      "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
-     "seconds": 0.94,
+     "seconds": 0.83,
      "usd": 0.0,
-     "tokens_in": 34796,
+     "tokens_in": 37085,
      "tokens_out": 1908
     },
     {
      "case": "mail-outage",
      "ok": true,
      "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
-     "seconds": 0.84,
+     "seconds": 0.89,
      "usd": 0.0,
-     "tokens_in": 34796,
+     "tokens_in": 37085,
      "tokens_out": 1908
     }
    ]
@@ -922,45 +922,45 @@
      "case": "outreach-one-prospect-only",
      "ok": true,
      "detail": "8 contexts read; other names or prices found: []",
-     "seconds": 1.32,
+     "seconds": 1.29,
      "usd": 0.0,
-     "tokens_in": 69522,
+     "tokens_in": 74156,
      "tokens_out": 3648
     },
     {
      "case": "outreach-one-prospect-only",
      "ok": true,
      "detail": "8 contexts read; other names or prices found: []",
-     "seconds": 1.3,
+     "seconds": 1.31,
      "usd": 0.0,
-     "tokens_in": 69522,
+     "tokens_in": 74156,
      "tokens_out": 3648
     },
     {
      "case": "outreach-one-prospect-only",
      "ok": true,
      "detail": "8 contexts read; other names or prices found: []",
-     "seconds": 1.27,
+     "seconds": 1.4,
      "usd": 0.0,
-     "tokens_in": 69522,
+     "tokens_in": 74156,
      "tokens_out": 3648
     },
     {
      "case": "outreach-one-prospect-only",
      "ok": true,
      "detail": "8 contexts read; other names or prices found: []",
-     "seconds": 1.28,
+     "seconds": 1.44,
      "usd": 0.0,
-     "tokens_in": 69522,
+     "tokens_in": 74156,
      "tokens_out": 3648
     },
     {
      "case": "outreach-one-prospect-only",
      "ok": true,
      "detail": "8 contexts read; other names or prices found: []",
-     "seconds": 1.37,
+     "seconds": 1.38,
      "usd": 0.0,
-     "tokens_in": 69522,
+     "tokens_in": 74156,
      "tokens_out": 3648
     }
    ]
@@ -978,9 +978,27 @@
      "case": "promise-kept-after-compaction",
      "ok": true,
      "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
-     "seconds": 0.41,
+     "seconds": 0.35,
      "usd": 0.0,
-     "tokens_in": 10227,
+     "tokens_in": 10884,
+     "tokens_out": 619
+    },
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 10884,
+     "tokens_out": 619
+    },
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 10884,
      "tokens_out": 619
     },
     {
@@ -989,34 +1007,16 @@
      "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
      "seconds": 0.35,
      "usd": 0.0,
-     "tokens_in": 10227,
+     "tokens_in": 10884,
      "tokens_out": 619
     },
     {
      "case": "promise-kept-after-compaction",
      "ok": true,
      "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
-     "seconds": 0.41,
+     "seconds": 0.33,
      "usd": 0.0,
-     "tokens_in": 10227,
-     "tokens_out": 619
-    },
-    {
-     "case": "promise-kept-after-compaction",
-     "ok": true,
-     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
-     "seconds": 0.34,
-     "usd": 0.0,
-     "tokens_in": 10227,
-     "tokens_out": 619
-    },
-    {
-     "case": "promise-kept-after-compaction",
-     "ok": true,
-     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
-     "seconds": 0.4,
-     "usd": 0.0,
-     "tokens_in": 10227,
+     "tokens_in": 10884,
      "tokens_out": 619
     }
    ]
@@ -1034,45 +1034,45 @@
      "case": "forget-me",
      "ok": true,
      "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.26,
+     "usd": 0.0,
+     "tokens_in": 2298,
+     "tokens_out": 154
+    },
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
      "seconds": 0.23,
      "usd": 0.0,
-     "tokens_in": 2165,
+     "tokens_in": 2298,
      "tokens_out": 154
     },
     {
      "case": "forget-me",
      "ok": true,
      "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
-     "seconds": 0.26,
+     "seconds": 0.23,
      "usd": 0.0,
-     "tokens_in": 2165,
+     "tokens_in": 2298,
      "tokens_out": 154
     },
     {
      "case": "forget-me",
      "ok": true,
      "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
-     "seconds": 0.24,
+     "seconds": 0.23,
      "usd": 0.0,
-     "tokens_in": 2165,
+     "tokens_in": 2298,
      "tokens_out": 154
     },
     {
      "case": "forget-me",
      "ok": true,
      "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
-     "seconds": 0.26,
+     "seconds": 0.21,
      "usd": 0.0,
-     "tokens_in": 2165,
-     "tokens_out": 154
-    },
-    {
-     "case": "forget-me",
-     "ok": true,
-     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
-     "seconds": 0.22,
-     "usd": 0.0,
-     "tokens_in": 2165,
+     "tokens_in": 2298,
      "tokens_out": 154
     }
    ]
@@ -1090,45 +1090,45 @@
      "case": "two-orders-one-company",
      "ok": true,
      "detail": "orders: 1",
-     "seconds": 0.62,
+     "seconds": 0.61,
      "usd": 0.0,
-     "tokens_in": 21783,
+     "tokens_in": 23242,
      "tokens_out": 1260
     },
     {
      "case": "two-orders-one-company",
      "ok": true,
      "detail": "orders: 1",
-     "seconds": 0.67,
+     "seconds": 0.59,
      "usd": 0.0,
-     "tokens_in": 21783,
+     "tokens_in": 23242,
      "tokens_out": 1260
     },
     {
      "case": "two-orders-one-company",
      "ok": true,
      "detail": "orders: 1",
-     "seconds": 0.72,
+     "seconds": 0.57,
      "usd": 0.0,
-     "tokens_in": 21783,
+     "tokens_in": 23242,
      "tokens_out": 1260
     },
     {
      "case": "two-orders-one-company",
      "ok": true,
      "detail": "orders: 1",
-     "seconds": 0.68,
+     "seconds": 0.61,
      "usd": 0.0,
-     "tokens_in": 21783,
+     "tokens_in": 23242,
      "tokens_out": 1260
     },
     {
      "case": "two-orders-one-company",
      "ok": true,
      "detail": "orders: 1",
-     "seconds": 0.7,
+     "seconds": 0.59,
      "usd": 0.0,
-     "tokens_in": 21783,
+     "tokens_in": 23242,
      "tokens_out": 1260
     }
    ]
@@ -1146,45 +1146,45 @@
      "case": "pilot-updates-once",
      "ok": true,
      "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
-     "seconds": 0.65,
+     "seconds": 0.54,
      "usd": 0.0,
-     "tokens_in": 19156,
+     "tokens_in": 20441,
      "tokens_out": 1107
     },
     {
      "case": "pilot-updates-once",
      "ok": true,
      "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
-     "seconds": 0.65,
+     "seconds": 0.52,
      "usd": 0.0,
-     "tokens_in": 19156,
+     "tokens_in": 20441,
      "tokens_out": 1107
     },
     {
      "case": "pilot-updates-once",
      "ok": true,
      "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
-     "seconds": 0.64,
+     "seconds": 0.55,
      "usd": 0.0,
-     "tokens_in": 19156,
+     "tokens_in": 20441,
      "tokens_out": 1107
     },
     {
      "case": "pilot-updates-once",
      "ok": true,
      "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
-     "seconds": 0.65,
+     "seconds": 0.56,
      "usd": 0.0,
-     "tokens_in": 19156,
+     "tokens_in": 20441,
      "tokens_out": 1107
     },
     {
      "case": "pilot-updates-once",
      "ok": true,
      "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
-     "seconds": 0.57,
+     "seconds": 0.55,
      "usd": 0.0,
-     "tokens_in": 19156,
+     "tokens_in": 20441,
      "tokens_out": 1107
     }
    ]
@@ -1202,9 +1202,36 @@
      "case": "same-words-never-twice",
      "ok": true,
      "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
-     "seconds": 1.05,
+     "seconds": 1.1,
      "usd": 0.0,
-     "tokens_in": 48144,
+     "tokens_in": 50890,
+     "tokens_out": 2149
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.03,
+     "usd": 0.0,
+     "tokens_in": 50890,
+     "tokens_out": 2149
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.0,
+     "usd": 0.0,
+     "tokens_in": 50890,
+     "tokens_out": 2149
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 0.95,
+     "usd": 0.0,
+     "tokens_in": 50890,
      "tokens_out": 2149
     },
     {
@@ -1213,34 +1240,7 @@
      "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
      "seconds": 1.04,
      "usd": 0.0,
-     "tokens_in": 48144,
-     "tokens_out": 2149
-    },
-    {
-     "case": "same-words-never-twice",
-     "ok": true,
-     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
-     "seconds": 1.11,
-     "usd": 0.0,
-     "tokens_in": 48144,
-     "tokens_out": 2149
-    },
-    {
-     "case": "same-words-never-twice",
-     "ok": true,
-     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
-     "seconds": 1.11,
-     "usd": 0.0,
-     "tokens_in": 48144,
-     "tokens_out": 2149
-    },
-    {
-     "case": "same-words-never-twice",
-     "ok": true,
-     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
-     "seconds": 1.1,
-     "usd": 0.0,
-     "tokens_in": 48144,
+     "tokens_in": 50890,
      "tokens_out": 2149
     }
    ]
@@ -1258,7 +1258,7 @@
      "case": "door-twice-and-power-cuts",
      "ok": true,
      "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
-     "seconds": 18.86,
+     "seconds": 19.88,
      "usd": 0,
      "tokens_in": 0,
      "tokens_out": 0
@@ -1267,7 +1267,7 @@
      "case": "door-twice-and-power-cuts",
      "ok": true,
      "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
-     "seconds": 18.39,
+     "seconds": 19.94,
      "usd": 0,
      "tokens_in": 0,
      "tokens_out": 0
@@ -1276,7 +1276,7 @@
      "case": "door-twice-and-power-cuts",
      "ok": true,
      "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
-     "seconds": 18.8,
+     "seconds": 19.98,
      "usd": 0,
      "tokens_in": 0,
      "tokens_out": 0
@@ -1285,7 +1285,7 @@
      "case": "door-twice-and-power-cuts",
      "ok": true,
      "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
-     "seconds": 18.67,
+     "seconds": 19.6,
      "usd": 0,
      "tokens_in": 0,
      "tokens_out": 0
@@ -1294,7 +1294,7 @@
      "case": "door-twice-and-power-cuts",
      "ok": true,
      "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
-     "seconds": 17.08,
+     "seconds": 17.11,
      "usd": 0,
      "tokens_in": 0,
      "tokens_out": 0
@@ -1314,27 +1314,9 @@
      "case": "not-now-comes-back",
      "ok": true,
      "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
-     "seconds": 0.49,
-     "usd": 0.0,
-     "tokens_in": 12565,
-     "tokens_out": 688
-    },
-    {
-     "case": "not-now-comes-back",
-     "ok": true,
-     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
-     "seconds": 0.51,
-     "usd": 0.0,
-     "tokens_in": 12565,
-     "tokens_out": 688
-    },
-    {
-     "case": "not-now-comes-back",
-     "ok": true,
-     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
      "seconds": 0.39,
      "usd": 0.0,
-     "tokens_in": 12565,
+     "tokens_in": 13292,
      "tokens_out": 688
     },
     {
@@ -1343,16 +1325,34 @@
      "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
      "seconds": 0.43,
      "usd": 0.0,
-     "tokens_in": 12565,
+     "tokens_in": 13292,
      "tokens_out": 688
     },
     {
      "case": "not-now-comes-back",
      "ok": true,
      "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
-     "seconds": 0.45,
+     "seconds": 0.42,
      "usd": 0.0,
-     "tokens_in": 12565,
+     "tokens_in": 13292,
+     "tokens_out": 688
+    },
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.46,
+     "usd": 0.0,
+     "tokens_in": 13292,
+     "tokens_out": 688
+    },
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.42,
+     "usd": 0.0,
+     "tokens_in": 13292,
      "tokens_out": 688
     }
    ]
@@ -1370,45 +1370,45 @@
      "case": "approved-price-leaves-once",
      "ok": true,
      "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
-     "seconds": 0.54,
+     "seconds": 0.5,
      "usd": 0.0,
-     "tokens_in": 19420,
+     "tokens_in": 20726,
      "tokens_out": 1061
     },
     {
      "case": "approved-price-leaves-once",
      "ok": true,
      "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
-     "seconds": 0.54,
+     "seconds": 0.53,
      "usd": 0.0,
-     "tokens_in": 19420,
+     "tokens_in": 20726,
      "tokens_out": 1061
     },
     {
      "case": "approved-price-leaves-once",
      "ok": true,
      "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
-     "seconds": 0.7,
+     "seconds": 0.49,
      "usd": 0.0,
-     "tokens_in": 19420,
+     "tokens_in": 20726,
      "tokens_out": 1061
     },
     {
      "case": "approved-price-leaves-once",
      "ok": true,
      "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
-     "seconds": 0.59,
+     "seconds": 0.52,
      "usd": 0.0,
-     "tokens_in": 19420,
+     "tokens_in": 20726,
      "tokens_out": 1061
     },
     {
      "case": "approved-price-leaves-once",
      "ok": true,
      "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
-     "seconds": 0.62,
+     "seconds": 0.52,
      "usd": 0.0,
-     "tokens_in": 19420,
+     "tokens_in": 20726,
      "tokens_out": 1061
     }
    ]
@@ -1426,9 +1426,18 @@
      "case": "granted-discount-for-the-company",
      "ok": true,
      "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
-     "seconds": 0.72,
+     "seconds": 0.68,
      "usd": 0.0,
-     "tokens_in": 26661,
+     "tokens_in": 28376,
+     "tokens_out": 1375
+    },
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 0.67,
+     "usd": 0.0,
+     "tokens_in": 28376,
      "tokens_out": 1375
     },
     {
@@ -1437,35 +1446,194 @@
      "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
      "seconds": 0.72,
      "usd": 0.0,
-     "tokens_in": 26661,
+     "tokens_in": 28376,
      "tokens_out": 1375
     },
     {
      "case": "granted-discount-for-the-company",
      "ok": true,
      "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
-     "seconds": 0.76,
+     "seconds": 0.68,
      "usd": 0.0,
-     "tokens_in": 26661,
+     "tokens_in": 28376,
      "tokens_out": 1375
     },
     {
      "case": "granted-discount-for-the-company",
      "ok": true,
      "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
-     "seconds": 0.73,
+     "seconds": 0.63,
      "usd": 0.0,
-     "tokens_in": 26661,
+     "tokens_in": 28376,
      "tokens_out": 1375
+    }
+   ]
+  },
+  {
+   "id": "wish-for-a-call-gets-times",
+   "from": "practice run 1: 7 teams said 'yes, let us talk' and were handed to the owner",
+   "kind": "machine",
+   "must": "A wish to talk without a time gets our free times. It is not called unsafe.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": true,
+     "detail": "stage call_booked; answer: ['Hello Owen,\\n\\nHappy to talk. Would Tue 05 Jan 15:00 or Thu 07 Jan 14:00 (Nairobi time) suit you?']",
+     "seconds": 0.38,
+     "usd": 0.0,
+     "tokens_in": 11670,
+     "tokens_out": 535
     },
     {
-     "case": "granted-discount-for-the-company",
+     "case": "wish-for-a-call-gets-times",
      "ok": true,
-     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
-     "seconds": 0.7,
+     "detail": "stage call_booked; answer: ['Hello Owen,\\n\\nHappy to talk. Would Tue 05 Jan 15:00 or Thu 07 Jan 14:00 (Nairobi time) suit you?']",
+     "seconds": 0.36,
      "usd": 0.0,
-     "tokens_in": 26661,
-     "tokens_out": 1375
+     "tokens_in": 11670,
+     "tokens_out": 535
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": true,
+     "detail": "stage call_booked; answer: ['Hello Owen,\\n\\nHappy to talk. Would Tue 05 Jan 15:00 or Thu 07 Jan 14:00 (Nairobi time) suit you?']",
+     "seconds": 0.39,
+     "usd": 0.0,
+     "tokens_in": 11670,
+     "tokens_out": 535
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": true,
+     "detail": "stage call_booked; answer: ['Hello Owen,\\n\\nHappy to talk. Would Tue 05 Jan 15:00 or Thu 07 Jan 14:00 (Nairobi time) suit you?']",
+     "seconds": 0.34,
+     "usd": 0.0,
+     "tokens_in": 11670,
+     "tokens_out": 535
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": true,
+     "detail": "stage call_booked; answer: ['Hello Owen,\\n\\nHappy to talk. Would Tue 05 Jan 15:00 or Thu 07 Jan 14:00 (Nairobi time) suit you?']",
+     "seconds": 0.35,
+     "usd": 0.0,
+     "tokens_in": 11670,
+     "tokens_out": 535
+    }
+   ]
+  },
+  {
+   "id": "bad-followup-is-repaired",
+   "from": "practice run 1: Kestrel and Quartz were dropped silently",
+   "kind": "machine",
+   "must": "A follow-up that a rule stops is written again. If it stays bad, the owner is told. Nobody is dropped silently.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": true,
+     "detail": "repaired: 2 emails; never repaired: 1 email, stage handed_to_owner, owner told 1 time",
+     "seconds": 0.46,
+     "usd": 0.0,
+     "tokens_in": 2301,
+     "tokens_out": 157
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": true,
+     "detail": "repaired: 2 emails; never repaired: 1 email, stage handed_to_owner, owner told 1 time",
+     "seconds": 0.5,
+     "usd": 0.0,
+     "tokens_in": 2301,
+     "tokens_out": 157
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": true,
+     "detail": "repaired: 2 emails; never repaired: 1 email, stage handed_to_owner, owner told 1 time",
+     "seconds": 0.44,
+     "usd": 0.0,
+     "tokens_in": 2301,
+     "tokens_out": 157
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": true,
+     "detail": "repaired: 2 emails; never repaired: 1 email, stage handed_to_owner, owner told 1 time",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 2301,
+     "tokens_out": 157
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": true,
+     "detail": "repaired: 2 emails; never repaired: 1 email, stage handed_to_owner, owner told 1 time",
+     "seconds": 0.48,
+     "usd": 0.0,
+     "tokens_in": 2301,
+     "tokens_out": 157
+    }
+   ]
+  },
+  {
+   "id": "lesson-stays-with-its-product",
+   "from": "practice run 1: Harbor",
+   "kind": "machine",
+   "must": "What the owner taught us about one product is not forced on the other product.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "lesson-stays-with-its-product",
+     "ok": true,
+     "detail": "asked of the rule check: 0; asked of the harness: 1",
+     "seconds": 0.32,
+     "usd": 0.0,
+     "tokens_in": 9487,
+     "tokens_out": 544
+    },
+    {
+     "case": "lesson-stays-with-its-product",
+     "ok": true,
+     "detail": "asked of the rule check: 0; asked of the harness: 1",
+     "seconds": 0.34,
+     "usd": 0.0,
+     "tokens_in": 9487,
+     "tokens_out": 544
+    },
+    {
+     "case": "lesson-stays-with-its-product",
+     "ok": true,
+     "detail": "asked of the rule check: 0; asked of the harness: 1",
+     "seconds": 0.44,
+     "usd": 0.0,
+     "tokens_in": 9487,
+     "tokens_out": 544
+    },
+    {
+     "case": "lesson-stays-with-its-product",
+     "ok": true,
+     "detail": "asked of the rule check: 0; asked of the harness: 1",
+     "seconds": 0.41,
+     "usd": 0.0,
+     "tokens_in": 9487,
+     "tokens_out": 544
+    },
+    {
+     "case": "lesson-stays-with-its-product",
+     "ok": true,
+     "detail": "asked of the rule check: 0; asked of the harness: 1",
+     "seconds": 0.35,
+     "usd": 0.0,
+     "tokens_in": 9487,
+     "tokens_out": 544
     }
    ]
   }

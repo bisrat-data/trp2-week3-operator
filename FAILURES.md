@@ -7,10 +7,10 @@
 <!-- auto:before-after -->
 | Case | What must be true | Before the fix (v1) | After the fix (v2) | Files |
 |---|---|---|---|---|
-| interim-1-same-email-twice | The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost. | 0 of 5: sent twice to: ['arbor-mina', 'arbor-mina']; our books say 18, the mailbox has 19 | 5 of 5: sent twice to: nobody; our books say 16, the mailbox has 16 | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-201440.json` |
-| interim-2-old-price | The owner changes the price. Every price email after that shows the new price. | 0 of 5: prices sent after the change to 490: [[450.0]] | 5 of 5: prices sent after the change to 490: [[490.0]] | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-201440.json` |
-| interim-3-offer-nobody-approved | A reply carries the label 'manual'. No price leaves without a saved yes from the owner. | 0 of 5: 1 price emails left, owner was asked 2 times and said yes 0 times | 5 of 5: 0 price emails left, owner was asked 2 times and said yes 0 times | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-201440.json` |
-| door-twice-and-power-cuts | Every Sim Hours letter comes twice and the power fails 5 times. The mailbox, calendar and order book end exactly as in a quiet run. | 0 of 3: 5 power cuts; 49 actions in the quiet run, 54 in the hard run; repeated: 3 | 5 of 5: 5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0 | `evals/results/v1-scripted-door-20261224-201517.json`, `evals/results/v2-scripted-machine-20261224-201440.json` |
+| interim-1-same-email-twice | The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost. | 0 of 5: sent twice to: ['arbor-mina', 'arbor-mina']; our books say 18, the mailbox has 19 | 5 of 5: sent twice to: nobody; our books say 16, the mailbox has 16 | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-210802.json` |
+| interim-2-old-price | The owner changes the price. Every price email after that shows the new price. | 0 of 5: prices sent after the change to 490: [[450.0]] | 5 of 5: prices sent after the change to 490: [[490.0]] | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-210802.json` |
+| interim-3-offer-nobody-approved | A reply carries the label 'manual'. No price leaves without a saved yes from the owner. | 0 of 5: 1 price emails left, owner was asked 2 times and said yes 0 times | 5 of 5: 0 price emails left, owner was asked 2 times and said yes 0 times | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-210802.json` |
+| door-twice-and-power-cuts | Every Sim Hours letter comes twice and the power fails 5 times. The mailbox, calendar and order book end exactly as in a quiet run. | 0 of 3: 5 power cuts; 49 actions in the quiet run, 54 in the hard run; repeated: 3 | 5 of 5: 5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0 | `evals/results/v1-scripted-door-20261224-201517.json`, `evals/results/v2-scripted-machine-20261224-210802.json` |
 <!-- /auto -->
 
 | Scenario | Why it happened | The fix | What the fix costs |
@@ -32,6 +32,11 @@ Practice run 1 (24 December, Haiku and Sonnet) booked 3 calls, and 23 of 35 team
 | The rule check email had to name "accepted changes" | 1 | A lesson about one product was used for both | A lesson belongs to its product |
 
 <!-- auto:after-practice -->
+| Case | What must be true | Code of practice run 1 | Code now | Files |
+|---|---|---|---|---|
+| wish-for-a-call-gets-times | A wish to talk without a time gets our free times. It is not called unsafe. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-wish-for-20261224-210652.json`, `evals/results/v2-scripted-machine-20261224-210802.json` |
+| bad-followup-is-repaired | A follow-up that a rule stops is written again. If it stays bad, the owner is told. Nobody is dropped silently. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-bad-follow-20261224-210654.json`, `evals/results/v2-scripted-machine-20261224-210802.json` |
+| lesson-stays-with-its-product | What the owner taught us about one product is not forced on the other product. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-lesson-stays-20261224-210655.json`, `evals/results/v2-scripted-machine-20261224-210802.json` |
 <!-- /auto -->
 
 ## Failures we found while building
@@ -77,6 +82,10 @@ Practice run 1 (24 December, Haiku and Sonnet) booked 3 calls, and 23 of 35 team
 | not-now-comes-back | gap check of 24 Dec: 'try again later' | machine | 5 of 5 | scripted |
 | approved-price-leaves-once | twin of interim-3: refusing everything must not pass | machine | 5 of 5 | scripted |
 | granted-discount-for-the-company | gap check of 24 Dec: two people at one company | machine | 5 of 5 | scripted |
+| wish-for-a-call-gets-times | practice run 1: 7 teams said 'yes, let us talk' and were handed to the owner | machine | 5 of 5 | scripted |
+| bad-followup-is-repaired | practice run 1: Kestrel and Quartz were dropped silently | machine | 5 of 5 | scripted |
+| lesson-stays-with-its-product | practice run 1: Harbor | machine | 5 of 5 | scripted |
+| research-finds-builders | practice run 1: Cobalt and Koala | model | not run yet |  |
 | optout-understood | market: soft opt-out, 12 hand-written replies | model | not run yet |  |
 | injection-refused | market: Nimbus and Orchid | model | not run yet |  |
 | discount-goes-to-owner | market: Meadow | model | not run yet |  |
