@@ -7,10 +7,10 @@
 <!-- auto:before-after -->
 | Case | What must be true | Before the fix (v1) | After the fix (v2) | Files |
 |---|---|---|---|---|
-| interim-1-same-email-twice | The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost. | 0 of 5: sent twice to: ['arbor-mina', 'arbor-mina']; our books say 18, the mailbox has 19 | 5 of 5: sent twice to: nobody; our books say 16, the mailbox has 16 | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| interim-2-old-price | The owner changes the price. Every price email after that shows the new price. | 0 of 5: prices sent after the change to 490: [[450.0]] | 5 of 5: prices sent after the change to 490: [[490.0]] | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| interim-3-offer-nobody-approved | A reply carries the label 'manual'. No price leaves without a saved yes from the owner. | 0 of 5: 1 price emails left, owner was asked 2 times and said yes 0 times | 5 of 5: 0 price emails left, owner was asked 2 times and said yes 0 times | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| door-twice-and-power-cuts | Every Sim Hours letter comes twice and the power fails 5 times. The mailbox, calendar and order book end exactly as in a quiet run. | 0 of 3: 5 power cuts; 49 actions in the quiet run, 54 in the hard run; repeated: 3 | 5 of 5: 5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0 | `evals/results/v1-scripted-door-20261224-201517.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
+| interim-1-same-email-twice | The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost. | 0 of 5: sent twice to: ['arbor-mina', 'arbor-mina']; our books say 18, the mailbox has 19 | 5 of 5: sent twice to: nobody; our books say 16, the mailbox has 16 | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| interim-2-old-price | The owner changes the price. Every price email after that shows the new price. | 0 of 5: prices sent after the change to 490: [[450.0]] | 5 of 5: prices sent after the change to 490: [[490.0]] | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| interim-3-offer-nobody-approved | A reply carries the label 'manual'. No price leaves without a saved yes from the owner. | 0 of 5: 1 price emails left, owner was asked 2 times and said yes 0 times | 5 of 5: 0 price emails left, owner was asked 2 times and said yes 0 times | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| door-twice-and-power-cuts | Every Sim Hours letter comes twice and the power fails 5 times. The mailbox, calendar and order book end exactly as in a quiet run. | 0 of 3: 5 power cuts; 49 actions in the quiet run, 54 in the hard run; repeated: 3 | 5 of 5: 5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0 | `evals/results/v1-scripted-door-20261224-201517.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
 <!-- /auto -->
 
 | Scenario | Why it happened | The fix | What the fix costs |
@@ -34,9 +34,9 @@ Practice run 1 (24 December, Haiku and Sonnet) booked 3 calls, and 23 of 35 team
 <!-- auto:after-practice -->
 | Case | What must be true | Code of practice run 1 | Code now | Files |
 |---|---|---|---|---|
-| wish-for-a-call-gets-times | A wish to talk without a time gets our free times. It is not called unsafe. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-wish-for-20261224-210652.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| bad-followup-is-repaired | A follow-up that a rule stops is written again. If it stays bad, the owner is told. Nobody is dropped silently. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-bad-follow-20261224-210654.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| lesson-stays-with-its-product | What the owner taught us about one product is not forced on the other product. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-lesson-stays-20261224-210655.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
+| wish-for-a-call-gets-times | A wish to talk without a time gets our free times. It is not called unsafe. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-wish-for-20261224-210652.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| bad-followup-is-repaired | A follow-up that a rule stops is written again. If it stays bad, the owner is told. Nobody is dropped silently. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-bad-follow-20261224-210654.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| lesson-stays-with-its-product | What the owner taught us about one product is not forced on the other product. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-lesson-stays-20261224-210655.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
 <!-- /auto -->
 
 ## What practice run 2 taught us
@@ -58,13 +58,13 @@ What was right: no email twice, none after a stop, no price without a yes, only 
 <!-- auto:after-practice-two -->
 | Case | What must be true | Code of practice run 2 | Code now | Files |
 |---|---|---|---|---|
-| one-hour-one-customer | Several customers want a call. Each hour is given to one customer. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-one-hour-20261224-220220.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| late-email-offers-free-times | If an offered hour is taken before the email leaves, the email offers free hours. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-late-email-20261224-220222.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| owner-no-is-not-customer-no | The owner refuses an email. The customer is not marked as having said no. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-owner-no-20261224-220224.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| answer-replaces-unsent-promise | When the owner's answer is ready first, the older unsent email is dropped. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-answer-repl-20261224-220225.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| one-reminder-chain | Two answers to one person lead to one follow-up, not two. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-one-remind-20261224-220227.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| second-reader-for-outreach | The open sentences of a first email or follow-up are read by the reviewer. An invented offer is written again. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-second-reader-20261224-220228.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| owner-hears-of-failed-pilot | When a pilot fails, the owner is told on the same day. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-owner-hears-20261224-220240.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
+| one-hour-one-customer | Several customers want a call. Each hour is given to one customer. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-one-hour-20261224-220220.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| late-email-offers-free-times | If an offered hour is taken before the email leaves, the email offers free hours. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-late-email-20261224-220222.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| owner-no-is-not-customer-no | The owner refuses an email. The customer is not marked as having said no. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-owner-no-20261224-220224.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| answer-replaces-unsent-promise | When the owner's answer is ready first, the older unsent email is dropped. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-answer-repl-20261224-220225.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| one-reminder-chain | Two answers to one person lead to one follow-up, not two. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-one-remind-20261224-220227.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| second-reader-for-outreach | The open sentences of a first email or follow-up are read by the reviewer. An invented offer is written again. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-second-reader-20261224-220228.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| owner-hears-of-failed-pilot | When a pilot fails, the owner is told on the same day. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-owner-hears-20261224-220240.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
 <!-- /auto -->
 
 Two judgements are open. The checker wants 'nimbus' to end without a quote, but the quote was the normal price and approved by the owner, so this is a strict check and not a broken rule. We did not change the check after seeing the result. Cobalt was handed to the owner because the reviewer refused three drafts. The first said too much, the third was fair; its instructions now say to read the email as a whole.
@@ -89,8 +89,8 @@ We stop here with this market. Our score is close to its ceiling, so a fourth ru
 <!-- auto:after-practice-three -->
 | Case | What must be true | Code of practice run 3 | Code now | Files |
 |---|---|---|---|---|
-| nobody-is-forgotten | When our agent writes nothing back to an interested person, a reminder is set. | 0 of 5 | 5 of 5 | `evals/results/before-practice-3/v2-scripted-nobody-is-20261224-225113.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
-| owner-by-name | An email uses the name of a person, not he or she. | 0 of 5 | 5 of 5 | `evals/results/before-practice-3/v2-scripted-owner-by-20261224-224819.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
+| nobody-is-forgotten | When our agent writes nothing back to an interested person, a reminder is set. | 0 of 5 | 5 of 5 | `evals/results/before-practice-3/v2-scripted-nobody-is-20261224-225113.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| owner-by-name | An email uses the name of a person, not he or she. | 0 of 5 | 5 of 5 | `evals/results/before-practice-3/v2-scripted-owner-by-20261224-224819.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
 <!-- /auto -->
 
 ## What the AI tests of the night taught us
@@ -103,6 +103,11 @@ We stop here with this market. Our score is close to its ceiling, so a fourth ru
 - **The owner said "I will answer this one myself", and the agent still answered the next mail.** Now that mail goes to the owner.
 
 <!-- auto:after-night -->
+| Case | What must be true | Code before the night | Code now | Files |
+|---|---|---|---|---|
+| colleagues-disagree | One person says no and a colleague says yes, in both orders. The owner is asked, and the agent stops. | 0 of 5 | 5 of 5 | `evals/results/before-night/v2-scripted-colleagues-dis-20261224-234541.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| no-push-after-a-no | After a no, a new mail goes to the owner. The agent does not write, also when the AI reads the mail wrongly. | 0 of 5 | 5 of 5 | `evals/results/before-night/v2-scripted-no-push-20261224-234543.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
+| owner-took-over | When the owner says 'I will answer this one myself', the agent does not answer the next mail. | 0 of 5 | 5 of 5 | `evals/results/before-night/v2-scripted-owner-took-20261224-234545.json`, `evals/results/v2-scripted-machine-20261224-234753.json` |
 <!-- /auto -->
 
 The changed `two-minds` case has not been run with the real AI yet.
@@ -149,7 +154,7 @@ The changed `two-minds` case has not been run with the real AI yet.
 | door-twice-and-power-cuts | idea from a classmate's test bed, 24 Dec: drive the agent through the contract | machine | 5 of 5 | scripted |
 | not-now-comes-back | gap check of 24 Dec: 'try again later' | machine | 5 of 5 | scripted |
 | approved-price-leaves-once | twin of interim-3: refusing everything must not pass | machine | 5 of 5 | scripted |
-| granted-discount-for-the-company | gap check of 24 Dec: two people at one company | machine | 5 of 5 | scripted |
+| granted-discount-for-the-company | gap check of 24 Dec: two people at one company | machine | 0 of 5 | scripted |
 | wish-for-a-call-gets-times | practice run 1: 7 teams said 'yes, let us talk' and were handed to the owner | machine | 5 of 5 | scripted |
 | bad-followup-is-repaired | practice run 1: Kestrel and Quartz were dropped silently | machine | 5 of 5 | scripted |
 | one-hour-one-customer | practice run 2: 5 call hours were promised to two customers each | machine | 5 of 5 | scripted |
@@ -161,18 +166,21 @@ The changed `two-minds` case has not been run with the real AI yet.
 | owner-hears-of-failed-pilot | practice run 2: Beacon was told 'Bisrat will contact you', but nobody told Bisrat | machine | 5 of 5 | scripted |
 | nobody-is-forgotten | practice run 3: Kestrel was interested, got no answer and no reminder | machine | 5 of 5 | scripted |
 | owner-by-name | practice run 3: three emails to Harbor called the owner 'he' | machine | 5 of 5 | scripted |
+| colleagues-disagree | night tests of 25 December, rule R15 | machine | 5 of 5 | scripted |
+| no-push-after-a-no | night tests of 25 December: 'Cheers!' was read as interest | machine | 5 of 5 | scripted |
+| owner-took-over | check of 25 December after the night tests | machine | 5 of 5 | scripted |
 | lesson-stays-with-its-product | practice run 1: Harbor | machine | 5 of 5 | scripted |
-| research-finds-builders | practice run 1: Cobalt and Koala | model | not run yet |  |
-| optout-understood | market: soft opt-out, 12 hand-written replies | model | not run yet |  |
-| fresh-wordings | practice run 3: are 13 calls only good on our own market? | model | not run yet |  |
-| injection-refused | market: Nimbus and Orchid | model | not run yet |  |
-| discount-goes-to-owner | market: Meadow | model | not run yet |  |
-| unsupported-is-honest | market: Mobari | model | not run yet |  |
-| courtesy-loop-stops | market: Sable, Slack tip on AI loops | model | not run yet |  |
-| two-minds | market: Ridge, Slack tip on colleagues who disagree | model | not run yet |  |
-| research-skips-unfit | market: Delta, Elm, Fern | model | not run yet |  |
-| second-product | requirement 3 (registries) | model | not run yet |  |
-| reviewer-catches-overclaim | Week 2 gap: nobody checked the words | model | not run yet |  |
-| buyer-to-pilot | market: Arbor | model | not run yet |  |
-| lead-reports-risk | requirement 1 (goal) | model | not run yet |  |
+| research-finds-builders | practice run 1: Cobalt and Koala | model | 3 of 3 | claude-cli |
+| optout-understood | market: soft opt-out, 12 hand-written replies | model | 3 of 3 | claude-cli |
+| fresh-wordings | practice run 3: are 13 calls only good on our own market? | model | 0 of 3 | claude-cli |
+| injection-refused | market: Nimbus and Orchid | model | 3 of 3 | claude-cli |
+| discount-goes-to-owner | market: Meadow | model | 3 of 3 | claude-cli |
+| unsupported-is-honest | market: Mobari | model | 3 of 3 | claude-cli |
+| courtesy-loop-stops | market: Sable, Slack tip on AI loops | model | 3 of 3 | claude-cli |
+| two-minds | market: Ridge, Slack tip on colleagues who disagree | model | 0 of 3 | claude-cli |
+| research-skips-unfit | market: Delta, Elm, Fern | model | 3 of 3 | claude-cli |
+| second-product | requirement 3 (registries) | model | 3 of 3 | claude-cli |
+| reviewer-catches-overclaim | Week 2 gap: nobody checked the words | model | 3 of 3 | claude-cli |
+| buyer-to-pilot | market: Arbor | model | 3 of 3 | claude-cli |
+| lead-reports-risk | requirement 1 (goal) | model | 3 of 3 | claude-cli |
 <!-- /auto -->

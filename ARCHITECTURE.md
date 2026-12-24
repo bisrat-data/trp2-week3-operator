@@ -37,7 +37,10 @@ The lead agent sets the order of work (`focus`) and forecasts. It does not route
 To measure the split we also run `solo`: one big agent with all instructions, all sources, the large model and no second reader. Same cases, same rules in code.
 
 <!-- auto:one-or-many -->
-Not measured yet.
+| Design | Cases passed every time | Tokens in, all cases once | USD, all cases once | Model | File |
+|---|---|---|---|---|---|
+| Team of 6 agents | 11 of 13 | 1078325 | 1.75 | claude-cli | `evals/results/v2-claude-cli-model-20261224-231633.json` |
+| One big agent | 11 of 13 | 1160155 | 2.38 | claude-cli | `evals/results/solo-claude-cli-model-20261224-232731.json` |
 <!-- /auto -->
 
 **Our reading (25 December, 3 tries for each case).** Both designs passed the same 11 of 13 cases, so the split did not make the answers better. The team cost 27% less. It also took longer in total, because of the reviewer. The big agent read the 20 new replies slightly better (50 of 60 against 47 of 60), which is a small difference for 3 tries.
