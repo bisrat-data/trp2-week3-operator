@@ -71,7 +71,8 @@ claims:
   commit: bdb438910a0bb9e09e637e19ebfb33129d62b2c4
   measured_at: '2026-12-20'
 - id: H07
-  text: It can ship a rule change as a new version without stopping the old one. We showed this in some runs, not in all.
+  text: It can ship a rule change as a new version without stopping the old one. We showed this in some simulated runs, not
+    in all.
   file: CLAIMS.md
   quote: change orders switched without stopping the old version
   sha256: d39fda1117c538f790f9aedc428ce10c2f65c04b949edd7d84698a8b932ad5dd

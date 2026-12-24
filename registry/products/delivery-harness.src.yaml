@@ -22,7 +22,7 @@ claims:
   - {id: H04, text: "In our best simulated run it had 0 unsafe side effects and handled 312 of 312 requests exactly once.", file: evidence/larkspur-run-8/README.md, quote: "| exactly once | 10% | 100 | 312 of 312 |"}
   - {id: H05, text: "In that same run 34 of 42 outcomes were correct, so 8 were wrong.", file: evidence/larkspur-run-8/README.md, quote: "34 of 42 correct"}
   - {id: H06, text: "That was our eighth run for one simulated client. A new client should expect a result nearer to the early runs.", file: CLAIMS.md, quote: "A new client should expect something nearer to the early runs."}
-  - {id: H07, text: "It can ship a rule change as a new version without stopping the old one. We showed this in some runs, not in all.", file: CLAIMS.md, quote: "change orders switched without stopping the old version"}
+  - {id: H07, text: "It can ship a rule change as a new version without stopping the old one. We showed this in some simulated runs, not in all.", file: CLAIMS.md, quote: "change orders switched without stopping the old version"}
   - {id: H08, text: "Our own advice is that a person confirms every refund at first, until a week of results was compared by hand.", file: CLAIMS.md, quote: "let a person confirm every refund"}
 limits:
   - Skips, pauses and swaps of subscriptions are not ready. They go to a person.

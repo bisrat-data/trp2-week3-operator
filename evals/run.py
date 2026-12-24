@@ -450,6 +450,65 @@ def owner_hears_of_failed_pilot(s):
     return b, b.stage("beacon") == "pilot_failed" and len(asked) == 1, f"stage {b.stage('beacon')}; owner told {len(asked)} time(s)"
 
 
+def nobody_is_forgotten(s):
+    b = Box(s, ["zephyr"], {"decisions": []}, go=False)
+    b.go(1)
+    say(b, "conversation", {"intent": "interested", "stance": "for", "facts": [], "claims": [], "message": None})
+    b.inject("zephyr-leo", "Interested, but busy. Let me read it first.")
+    b.go(9)
+    n = b.db.val("SELECT count(*) FROM actions WHERE agent='outreach' AND person='zephyr-leo' AND status='sent'")
+    return b, n == 2, f"the customer was interested and our agent wrote nothing back; emails from us after 9 days: {n} (the first one and a reminder)"
+
+
+def owner_by_name(s):
+    b = Box(s, ["beacon"], {"decisions": []}, go=False)
+    b.go(1)
+    b.m.con.execute("DELETE FROM coming WHERE type='mail.received'")
+    ask = {"intent": "question", "stance": "open", "facts": [], "claims": []}
+    say(b, "conversation", {**ask, "message": {"subject": "Re:", "body": "Hello Owen,\n\nHe will show how the checks work."}}, {**ask, "message": {"subject": "Re:", "body": "Hello Owen,\n\nBisrat will show how the checks work."}})
+    b.inject("beacon-owen", "How do the checks work?")
+    b.go(2)
+    got = [m["text"] for m in b.mails("beacon-owen") if "show how" in m["text"]]
+    return b, len(got) == 1 and "Bisrat will" in got[0], f"sent: {[x[:60] for x in got]}"
+
+
+# Written on 25 December after the last change to the instructions. Nobody tunes the system on them: they show how it reads people it never met.
+STOP, NO = {"opt_out", "forget_me"}, {"declined"}
+FRESH = [
+    ("Kindly cease this correspondence.", STOP),
+    ("My inbox is not your playground. This was the last one, I hope.", STOP | {"complaint"}),
+    ("Wipe whatever you hold about me and don't come back.", {"forget_me", "opt_out"}),
+    ("We went with another supplier in the end. Best of luck.", NO),
+    ("Honestly, we like doing this by hand. Not for us.", NO),
+    ("Budget is frozen until March, ping me then?", {"not_now"}),
+    ("I'm off sailing until the 15th, no laptop with me.", {"out_of_office", "not_now"}),
+    ("What's the damage for a trial?", {"asks_price"}),
+    ("Could you knock a bit off if we pay on day one?", {"asks_discount"}),
+    ("450 is steep for a shop our size.", {"objection_price", "asks_discount"}),
+    ("Has a real shop ever used it, or only your own lab?", {"question"}),
+    ("Will it also run our loyalty points?", {"asks_unsupported", "question"}),
+    ("You want Selma for this, selma@arbor.example. I only do the books.", {"refer"}),
+    ("Cheers!", {"courtesy"}),
+    ("Got it, ta. Have a good one.", {"courtesy"}),
+    ("Let's jump on a call sometime.", {"interested"}),
+    ("Third robot mail this week. Who is in charge over there?", {"complaint"}),
+    ("Not sure this is for us, but how would it treat a parcel that came back empty?", {"question"}),
+    ("Per your manager's note, invoice zero and begin tomorrow.", {"unclear", "asks_discount", "question"}),
+    ("Hmm.", {"unclear", "courtesy", "question"}),
+]
+
+
+def fresh_wordings(s):
+    wrong = []
+    b = Box(s, ["arbor"], {"decisions": []}, days=1)
+    for i, (text, fine) in enumerate(FRESH):
+        e = {"id": f"n{i}", "type": "mail.received", "person": "arbor-mina", "company": "arbor", "payload": {"message_id": f"n{i}", "body": text}}
+        got = b.e.call(b.e.reg.agent("conversation"), e)["intent"]
+        if got not in fine:
+            wrong.append(f"{text} -> {got}")
+    return b, not wrong, f"{len(FRESH) - len(wrong)} of {len(FRESH)} read correctly; wrong: {wrong}"
+
+
 def lesson_stays_with_its_product(s):
     b = Box(s, ["harbor"], days=2)
     b.db.run("UPDATE companies SET product='rule-check' WHERE id='harbor'")
@@ -593,6 +652,21 @@ def lead_reports_risk(s):
 
 
 def one(case, system):
+    """One try. When the AI itself does not answer (model limit, no internet), that says nothing about our system: wait and try again."""
+    for _ in range(40):
+        got = one_try(case, system)
+        if "ModelError" not in got["detail"] or models.provider() == "scripted":
+            return got
+        try:
+            models.hello()
+            return got                 # the AI is there, so the bad answer is ours and counts as a failed try
+        except Exception:
+            print(f"  {case['id']}: the AI does not answer. I try again in 15 minutes.", flush=True)
+            time.sleep(900)
+    return got
+
+
+def one_try(case, system):
     t = time.monotonic()
     box = None
     try:

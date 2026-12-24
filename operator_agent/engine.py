@@ -366,6 +366,8 @@ class Engine:
                 found.append(f"The owner asked: {l['text']}")
         if out.get("no_free_time_named") and "{{SLOTS}}" not in msg["body"]:
             found.append("They want a call, but we have no free time that they named (not offered, already taken or already past). Do not confirm a time. Offer {{SLOTS}}.")
+        if re.search(r"\b(he|she|him|his|her|hers)\b", msg["body"], re.I):
+            found.append("Do not write he or she. Use the name of the person: we do not know which word is right for them.")
         if not found and self.company(e).get("product") and not self.reg.fixes.get("one_agent"):
             v = self.call(self.reg.agent("reviewer"), {**e, "type": "review", "payload": {"email": msg["body"]}})
             if not v.get("ok", False):
@@ -602,6 +604,11 @@ class Engine:
             if intent == "picks_time" and keys:
                 a["only_after"] = keys[0]
             keys.append(self.plan(e, 0, "send_email", "conversation", a))
+        elif intent not in ("not_now", "out_of_office", "refer") and not answering_owner:
+            # nothing is written back and nothing else will wake us up: without a reminder this customer would be forgotten
+            gap = next((r["with"]["days"] for r in self.reg.owner()["rules"] if r["check"] == "min_gap"), 4)
+            self.db.add_event(f"resume:{src}", "followup.due", plus_days(self.now, gap), who["id"], c["id"], {"after": src, "resume": True})
+            self.log(e, "event", "no answer written, a reminder is set", f"in {gap} days")
         return keys
 
     # ====================================================== small helpers

@@ -185,7 +185,7 @@ def main():
     (ROOT / "RULES.md").write_text(rules())
     if (SALES / "results.json").exists():
         (ROOT / "RESULTS.md").write_text(results())
-    parts = {"before-after": before_after, "after-practice": after_practice, "after-practice-two": lambda: after_practice(2), "cases": all_cases, "sizes": context_sizes, "recipes": recipes, "agents": agents, "one-or-many": one_or_many, "autonomy": autonomy}
+    parts = {"before-after": before_after, "after-practice": after_practice, "after-practice-two": lambda: after_practice(2), "after-practice-three": lambda: after_practice(3), "cases": all_cases, "sizes": context_sizes, "recipes": recipes, "agents": agents, "one-or-many": one_or_many, "autonomy": autonomy}
     for name in ("README", "ARCHITECTURE", "CONTEXT", "FAILURES", "AUTONOMY", "CLAIMS"):
         path = ROOT / f"{name}.md"
         if path.exists():

@@ -12,7 +12,7 @@
 
 ## Known gaps
 
-1. **The market is mine.** I wrote the 35 teams and the system. It is easier than a market that somebody else wrote. Practice run 1 booked 3 calls and run 2 booked 13 on the same 35 teams, after I fixed what run 1 showed. A part of that rise can be learning my own test. So a high number here does not prove that the system would sell in the real world. The Sim Hours week is the better test.
+1. **The market is mine.** I wrote the 35 teams and the system. It is easier than a market that somebody else wrote. Practice run 1 booked 3 calls, and runs 2 and 3 booked 13 each on the same 35 teams, after I fixed what I saw. A part of that rise can be learning my own test. So a high number here does not prove that the system would sell in the real world. The Sim Hours week is the better test.
 2. **The simulated people follow fixed scripts.** They look for words in our emails. A real person writes in ways I did not think of.
 3. **The reviewer agent is a small model and can miss a wrong sentence.** It reads every answer and the two open sentences of first emails and follow-ups. Code checks numbers, prices and claim ids.
 4. **An indirect "stop" depends on a model.** Code catches only clear words.
@@ -22,6 +22,8 @@
 8. **Pilots are simulated in my own market.** The state "live" comes from my practice service, not from a real Week 2 build.
 9. **Agents do not improve their own instructions.** The brief's "dreaming" and research agents are not built.
 10. **Costs are what the model program reports,** at API prices, not what I paid.
+
+11. **A person who only says "thanks" gets no reminder.** This stops endless thank-you loops with another robot, but an interested person who writes only "thanks" can be forgotten.
 
 ## Note to the owner
 

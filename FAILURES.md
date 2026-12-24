@@ -69,6 +69,26 @@ What was right: no email twice, none after a stop, no price without a yes, only 
 
 Two judgements are open. The checker wants 'nimbus' to end without a quote, but the quote was the normal price and approved by the owner, so this is a strict check and not a broken rule. We did not change the check after seeing the result. Cobalt was handed to the owner because the reviewer refused three drafts. The first said too much, the third was fair; its instructions now say to read the email as a whole.
 
+## What practice run 3 taught us
+
+Practice run 3 (25 December, same models) booked 13 calls on 13 different hours, and 34 of 35 teams ended right. We read the emails again. The files are in the branch `run-practice-3`.
+
+Repaired since run 2: the owner was asked about Beacon's failed pilot on the same day, all 12 follow-ups are questions without an offer, and our notes name who decides for all 13 calls.
+
+Still wrong:
+
+- **Kestrel was forgotten.** The customer was interested but busy. Our agent wrote nothing back, and the old reminder stopped because the customer had replied. Now a reminder is set.
+- **"He" for the owner,** in three emails to Harbor. The reviewer caught it once and missed it three times. Now code looks for it.
+- **"In some runs" without the word "simulated"** in answers to Cobalt and Grove. The word was missing in our own claim, so we repaired the claim.
+- **"The pilot is live. Bisrat will confirm the start."** Two updates said this and it makes no sense. No rule is broken. It is not repaired.
+
+The second reader for outreach made 41 extra calls to the small model for 0.018 USD, and it sent back 1 email.
+
+We stop here with this market. Our score is close to its ceiling, so a fourth run would mostly show that we know our own test. The case `fresh-wordings` has 20 replies that were written after the last change, and we do not tune on them.
+
+<!-- auto:after-practice-three -->
+<!-- /auto -->
+
 ## Failures we found while building
 
 | What went wrong | How we saw it | What changed | Case |
