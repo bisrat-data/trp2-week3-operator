@@ -9,7 +9,7 @@ delivers:
   fit_needs: [test_existing_desk]
   unfit_needs: [mobile_app, data_platform, website]
 offer:
-  price: 120        # DRAFT price, not decided by Bisrat yet
+  price: 120        # confirmed by Bisrat on 24 December 2026
   currency: USD
   unit: one report on one desk
   pilot_terms: One desk, one set of written rules, one report. The owner does the work by hand with the check tools.
@@ -29,4 +29,4 @@ objections:
   - {asks_about: how_it_works, answer: "We plant known bugs and run hidden cases.", claims: [K01]}
   - {asks_about: who_reviews, answer: "The owner runs the checks and reads the report.", claims: [K02]}
 lineage:
-  - {at: "2026-12-24", who: claude, why: "second product, to show that a new product is a new entry; the price is a draft"}
+  - {at: "2026-12-24", who: claude, why: "second product, to show that a new product is a new entry; Bisrat confirmed the price of 120 USD the same day"}

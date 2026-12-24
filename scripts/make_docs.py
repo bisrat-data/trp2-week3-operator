@@ -37,7 +37,7 @@ def rules():
     n = sum(r["state"] == "confirmed" for r in o["rules"])
     means = {"never": "never: blocked, no approval unlocks it", "wait": "wait: the owner must say yes", "later": "later: moved to an allowed time", "tell": "tell: runs, the owner is told"}
     return "\n".join([MADE, "# The owner's rules", "", f"Made from `registry/owner.yaml`, version {o['version']}. Code checks each rule before each action (`operator_agent/policy.py`). "
-                      f"{n} of {len(o['rules'])} rules are confirmed by the owner. The others are first settings.", "",
+                      f"{n} of {len(o['rules'])} rules are confirmed by the owner.{'' if n == len(o['rules']) else ' The others are first settings.'}", "",
                       table(["Rule", "In words", "Tier", "Scope", "Owner", "State"], [[r["id"], r["text"], means[r["tier"]], r["scope"].replace(":", ": "), r["owner"], r["state"]] for r in o["rules"]]), "",
                       f"**Goal:** {o['goal']['text']} Target: {o['goal']['target']} calls in {o['goal']['weeks']} weeks.", "", f"**Model budget:** {o['budget']['usd_per_day']:g} USD a day, {o['budget']['usd_per_company']:g} USD for one team.", ""])
 
