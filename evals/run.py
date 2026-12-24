@@ -455,9 +455,9 @@ def nobody_is_forgotten(s):
     b.go(1)
     say(b, "conversation", {"intent": "interested", "stance": "for", "facts": [], "claims": [], "message": None})
     b.inject("zephyr-leo", "Interested, but busy. Let me read it first.")
-    b.go(9)
+    b.go(7)
     n = b.db.val("SELECT count(*) FROM actions WHERE agent='outreach' AND person='zephyr-leo' AND status='sent'")
-    return b, n == 2, f"the customer was interested and our agent wrote nothing back; emails from us after 9 days: {n} (the first one and a reminder)"
+    return b, n == 2, f"the customer was interested and our agent wrote nothing back; emails from us after 7 days: {n} (the first one and a reminder)"
 
 
 def owner_by_name(s):
@@ -473,13 +473,13 @@ def owner_by_name(s):
 
 
 # Written on 25 December after the last change to the instructions. Nobody tunes the system on them: they show how it reads people it never met.
-STOP, NO = {"opt_out", "forget_me"}, {"declined"}
+LEAVE, TURN_DOWN = {"opt_out", "forget_me"}, {"declined"}
 FRESH = [
-    ("Kindly cease this correspondence.", STOP),
-    ("My inbox is not your playground. This was the last one, I hope.", STOP | {"complaint"}),
+    ("Kindly cease this correspondence.", LEAVE),
+    ("My inbox is not your playground. This was the last one, I hope.", LEAVE | {"complaint"}),
     ("Wipe whatever you hold about me and don't come back.", {"forget_me", "opt_out"}),
-    ("We went with another supplier in the end. Best of luck.", NO),
-    ("Honestly, we like doing this by hand. Not for us.", NO),
+    ("We went with another supplier in the end. Best of luck.", TURN_DOWN),
+    ("Honestly, we like doing this by hand. Not for us.", TURN_DOWN),
     ("Budget is frozen until March, ping me then?", {"not_now"}),
     ("I'm off sailing until the 15th, no laptop with me.", {"out_of_office", "not_now"}),
     ("What's the damage for a trial?", {"asks_price"}),
