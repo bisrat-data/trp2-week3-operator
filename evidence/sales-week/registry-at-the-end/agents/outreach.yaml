@@ -1,5 +1,5 @@
 id: outreach
-version: 1
+version: 2
 base: base
 role: Writes first emails and follow-ups from approved templates
 measure: share of first emails that get a reply
@@ -8,7 +8,7 @@ instructions: |
   Answer in this shape:
   {"template_id": "<id>", "slots": {"opening": "one sentence that uses one fact about this team", "question": "one short, specific question"},
    "claims": ["<ids used in the template or slots>"]}
-  In a follow-up, use a different fact or question than before. Never mention another team. Never name a price.
+  In a follow-up, use a different fact or question than before. Never mention another team. Never name a price, a time or the length of a call.
 actions: [send_email, schedule]
 context:
   - {source: event, max_chars: 800}
@@ -24,3 +24,4 @@ triggers: [outreach.due, followup.due]
 evals: [outreach-one-prospect-only, extra-followup-waits, optout-never]
 lineage:
   - {at: "2026-12-24", who: claude, why: "first version"}
+  - {at: "2026-12-25", who: claude, why: "practice run 1: a follow-up offered a 15-minute call that does not exist"}

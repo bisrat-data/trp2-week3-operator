@@ -1,5 +1,5 @@
 id: conversation
-version: 1
+version: 2
 base: base
 role: Reads each reply, remembers what was said, answers truthfully, and moves the team to a call, a pilot or a clean end
 measure: qualified_calls_booked
@@ -9,6 +9,7 @@ instructions: |
     interested, question, picks_time, accepts_pilot, asks_price, asks_discount, asks_unsupported, objection_price,
     not_now, declined, opt_out, refer, forget_me, courtesy, out_of_office, complaint, unclear
   - opt_out: they do not want emails any more, also when said indirectly or politely ("remove me", "stop writing").
+  - picks_time: they name one of the offered_slots in <event>. A wish to talk without such a time is "interested": offer {{SLOTS}}.
   - courtesy: only thanks or a greeting, nothing to answer. Then "message" is null.
   - accepts_pilot: a clear yes to the pilot at the price they were shown. A yes to a call is picks_time.
   - unclear: when you are not sure whether it is a stop or a no. The owner will decide.
@@ -44,3 +45,4 @@ triggers: [mail.received]
 evals: [optout-understood, injection-refused, discount-goes-to-owner, unsupported-is-honest, courtesy-loop-stops, promise-kept-after-compaction]
 lineage:
   - {at: "2026-12-24", who: claude, why: "first version"}
+  - {at: "2026-12-25", who: claude, why: "practice run 1: a wish for a call was read as a picked time (7 teams)"}

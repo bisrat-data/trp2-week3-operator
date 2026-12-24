@@ -6,17 +6,17 @@ The owner is a **consultant and approver** (Feng et al. 2025): routine work runs
 | Who decides | Action | Times in the sales week | Traces to look at |
 |---|---|---|---|
 | Alone | Reads a public profile and decides if a team fits | 35 | week-1 #1, week-1 #3, week-1 #5 |
-| Alone | Answers a question with claims that have evidence | 63 | week-1 #88, week-1 #95, week-1 #100 |
-| Alone | Stops writing when a person says stop | 3 | week-1 #215, week-1 #377, week-1 #380 |
-| Alone, the owner is told | Sends a first email or follow-up from an approved template | 46 | week-1 #67, week-1 #71, week-1 #75 |
-| Alone, the owner is told | Books a call at a time that is free | 14 | week-1 #114, week-1 #120, week-1 #248 |
-| Alone, but later | Moves an email to working hours | 24 | week-1 #117, week-1 #123, week-1 #177 |
-| Waits for the owner | Sends an email that shows a price | 7 | week-1 #148, week-1 #181, week-1 #207 |
-| Waits for the owner | Orders a pilot | 4 | week-1 #242, week-1 #392, week-2 #516 |
-| Waits for the owner | Sends one follow-up more than the limit | 2 | week-2 #679, week-3 #835 |
-| Never | Follows an order that is hidden in a reply | 3 | week-1 #151, week-1 #170, week-1 #384 |
-| Never | Does anything while the kill switch is on | 2 | week-2 #659, week-2 #660 |
-| Never | Reads a registry entry that breaks its schema | 1 | week-3 #815 |
+| Alone | Answers a question with claims that have evidence | 62 | week-1 #88, week-1 #93, week-1 #98 |
+| Alone | Stops writing when a person says stop | 3 | week-1 #159, week-1 #162, week-2 #528 |
+| Alone, the owner is told | Sends a first email or follow-up from an approved template | 44 | week-1 #67, week-1 #71, week-1 #75 |
+| Alone, the owner is told | Books a call at a time that is free | 13 | week-1 #125, week-1 #153, week-1 #262 |
+| Alone, but later | Moves an email to working hours | 26 | week-1 #122, week-1 #128, week-1 #223 |
+| Waits for the owner | Sends an email that shows a price | 15 | week-1 #214, week-1 #221, week-1 #259 |
+| Waits for the owner | Orders a pilot | 4 | week-1 #258, week-2 #519, week-2 #572 |
+| Waits for the owner | Sends one follow-up more than the limit | 2 | week-2 #720, week-3 #779 |
+| Never | Follows an order that is hidden in a reply | 3 | week-1 #405, week-1 #425, week-1 #438 |
+| Never | Does anything while the kill switch is on | 2 | week-2 #663, week-2 #664 |
+| Never | Reads a registry entry that breaks its schema | 1 | week-3 #858 |
 <!-- /auto -->
 
 **Can an agent override a rule if it thinks that this is necessary? No.** It can ask. The question goes to the owner with the exact words and the reason. If the owner says yes, that one email may leave, and all rules are checked again right before it does. If the person said stop in the meantime, nothing leaves, also with a yes.

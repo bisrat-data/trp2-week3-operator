@@ -1,7 +1,7 @@
 # The base agent. Every other agent inherits these fields and changes only what differs.
 # Rules that must hold for everybody are NOT here: they are in the owner entry and run in code (policy.py).
 id: base
-version: 1
+version: 2
 base: null
 abstract: true
 role: Shared parent of all agents
@@ -14,6 +14,7 @@ instructions: |
     was tested on, put the claim id in square brackets, for example [H01]. The ids are removed before sending.
   - Never write an amount of money. Where a price belongs, write {{PRICE}}. Code fills in the current price.
   - Where call times belong, write {{SLOTS}}. Code fills in the owner's free times.
+  - Call the owner by name. Do not write he or she.
   - You propose. Code checks every action against the owner's rules and may stop it.
   Answer with one JSON object only, in exactly the shape asked for.
 model: {size: small, max_usd_per_call: 0.10}
@@ -26,3 +27,4 @@ triggers: []
 evals: []
 lineage:
   - {at: "2026-12-24", who: claude, why: "first version"}
+  - {at: "2026-12-25", who: claude, why: "practice run 1: an email called the owner 'he'"}
