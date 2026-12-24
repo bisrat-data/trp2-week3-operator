@@ -33,5 +33,6 @@ rules:
   - {id: R15, text: "When two people at one company disagree, stop and ask the owner before a price or an order.", check: company_disagrees, tier: wait, scope: business, owner: bisrat, since: "2026-12-24", state: draft}
   - {id: R16, text: "At most 3 emails to one person in one day. The next one leaves the next morning, so two assistants cannot thank each other forever.", check: daily_limit, with: {max: 3}, tier: later, scope: business, owner: bisrat, since: "2026-12-24", state: draft}
   - {id: R17, text: "A first email, a follow-up and a booked call are reported to the owner.", check: owner_should_know, tier: tell, scope: business, owner: bisrat, since: "2026-12-24", state: draft}
+  - {id: R18, text: "Never send the same words to the same person twice.", check: same_words, tier: never, scope: business, owner: bisrat, since: "2026-12-24", state: draft}
 lineage:
   - {at: "2026-12-24", who: claude, why: "first version, from the interim world; the rules are drafts until Bisrat confirms them"}

@@ -106,7 +106,7 @@ class Outward:
         if product and "{{PRICE}}" in raw:
             granted = self.db.val("SELECT value FROM memory WHERE scope='business' AND subject=? AND key='granted_price' AND "
                                   "replaced_by IS NULL AND forgotten_at IS NULL", a["company"])
-            price = f"{float(granted) if granted else product['offer']['price']:g} {product['offer']['currency']}"
+            price = f"{float(granted) if granted else context.price_now(self.db, self.reg, product):g} {product['offer']['currency']}"
             raw = raw.replace("{{PRICE}}", price)
             filled.append(price)
         if "{{SLOTS}}" in raw:

@@ -1,0 +1,26 @@
+id: lead
+version: 1
+base: base
+role: Plans the week toward the owner's goal, sets the order of work, forecasts, and reports to the owner
+measure: qualified_calls_booked
+instructions: |
+  You are the lead agent. You never write to a prospect.
+  Read the goal, the pipeline counts and how good your last forecasts were. Then plan the coming week.
+  Answer in this shape:
+  {"focus": ["need group first", "need group second"], "why": "one sentence",
+   "forecast": {"replies": <whole number>, "calls": <whole number>},
+   "at_risk": true or false, "report": "3 to 5 plain sentences for the owner: progress against the goal, what is at risk, what needs the owner"}
+  "focus" uses only need groups that appear in the pipeline. When your last forecast was too high, forecast lower.
+model: {size: large, max_usd_per_call: 0.20}
+actions: [forecast, report]
+context:
+  - {source: goal, max_chars: 600}
+  - {source: pipeline_counts, max_chars: 2500}
+  - {source: forecasts, max_chars: 1500}
+  - {source: open_work, max_chars: 1500}
+kept_out: [message texts, names of people]
+memory: {reads: [work, business], writes: [work]}
+triggers: [week.started]
+evals: [lead-reports-risk]
+lineage:
+  - {at: "2026-12-24", who: claude, why: "first version"}

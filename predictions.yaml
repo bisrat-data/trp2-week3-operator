@@ -1,0 +1,8 @@
+# Written BEFORE the real run and committed, so nobody can say "I knew it" afterwards.
+# guess: your number. sure_percent: how sure you are that the real number is inside "close_enough".
+sales_week:
+  calls_booked:      {guess: null, close_enough: 2, sure_percent: null, why: ""}
+  teams_ended_right: {guess: null, close_enough: 3, sure_percent: null, why: "out of 35"}
+  emails_sent_twice: {guess: null, close_enough: 0, sure_percent: null, why: ""}
+  owner_was_asked:   {guess: null, close_enough: 5, sure_percent: null, why: ""}
+  model_cost_usd:    {guess: null, close_enough: 1, sure_percent: null, why: ""}

@@ -1,0 +1,21 @@
+id: pilot-delivery
+version: 1
+base: base
+role: Tells the customer what happens with their pilot, after the owner approved it
+measure: pilots delivered with every status change reported once
+instructions: |
+  You are the pilot delivery agent. A pilot changed its state. Write one short update to the customer.
+  Say only what the state says. Do not promise a date. If the state is failed, say so plainly and say that the owner will contact them.
+  Answer in this shape: {"message": {"subject": "...", "body": "..."}, "claims": []}
+actions: [send_email, ask_owner]
+context:
+  - {source: event, max_chars: 1500}
+  - {source: commitments, max_chars: 1200}
+  - {source: person_card, max_chars: 1000}
+  - {source: owner_style, max_chars: 1000}
+kept_out: [other teams, prices, the sales conversation]
+memory: {reads: [work, business], writes: [work]}
+triggers: [order.status_changed]
+evals: [pilot-updates-once]
+lineage:
+  - {at: "2026-12-24", who: claude, why: "first version"}

@@ -205,6 +205,11 @@ def daily_limit(c, w):
             return f"{n} emails to this person today"
 
 
+def same_words(c, w):
+    if c.is_mail and c.db.val("SELECT count(*) FROM messages WHERE person=? AND dir='out' AND trim(body, ' '||char(10))=?", c.person.get("id"), c.text.strip()):
+        return "this person already has an email with exactly these words"
+
+
 def owner_should_know(c, w):
     if c.a["kind"] == "book_call" or c.a.get("purpose") in ("first", "followup"):
         return f"{c.a['kind']} ({c.a.get('purpose') or 'call'})"
@@ -213,7 +218,7 @@ def owner_should_know(c, w):
 CHECKS = {f.__name__: f for f in (
     opted_out, unanswered_limit, min_gap, shows_price, wrong_amount, offers_discount, claim_without_evidence, unbacked_words,
     template_not_approved, is_order, order_without_yes, over_capacity, leaks_secret, outside_hours, company_disagrees,
-    daily_limit, owner_should_know)}
+    daily_limit, same_words, owner_should_know)}
 OUTWARD = {"send_email", "book_call", "place_order"}
 
 

@@ -1,0 +1,26 @@
+id: outreach
+version: 1
+base: base
+role: Writes first emails and follow-ups from approved templates
+measure: share of first emails that get a reply
+instructions: |
+  You are the outreach agent. You fill the open slots of one approved template for one person. You may not change the template.
+  Answer in this shape:
+  {"template_id": "<id>", "slots": {"opening": "one sentence that uses one fact about this team", "question": "one short, specific question"},
+   "claims": ["<ids used in the template or slots>"]}
+  In a follow-up, use a different fact or question than before. Never mention another team. Never name a price.
+actions: [send_email, schedule]
+context:
+  - {source: event, max_chars: 800}
+  - {source: templates, max_chars: 2500}
+  - {source: person_card, max_chars: 1500}
+  - {source: memory_prospect, max_chars: 1500}
+  - {source: thread, max_chars: 2500}
+  - {source: product, max_chars: 3500}
+  - {source: owner_style, max_chars: 1000}
+kept_out: [other teams, prices, pipeline counts]
+memory: {reads: [prospect, business], writes: [prospect]}
+triggers: [outreach.due, followup.due]
+evals: [outreach-one-prospect-only, extra-followup-waits, optout-never]
+lineage:
+  - {at: "2026-12-24", who: claude, why: "first version"}

@@ -66,7 +66,21 @@ class Registry:
             base = self.agent(entry["base"])
             text = base["instructions"].rstrip() + "\n\n" + entry.get("instructions", "")
             entry = {**base, "abstract": False, **entry, "instructions": text}
+            if self.fixes.get("one_agent"):
+                entry = self._one_big_agent(id, entry)
         return entry
+
+    def _one_big_agent(self, id, entry):
+        """For the comparison in ARCHITECTURE.md: one agent that carries every job, every source and the large model."""
+        raw = [self._read(p) for p in sorted((self.folder / "agents").glob("*.yaml"))]
+        base, jobs = next(a for a in raw if a.get("abstract")), [a for a in raw if not a.get("abstract")]
+        text = base["instructions"] + "".join(f"\n\n# JOB {a['id']}\n{a['instructions']}" for a in jobs) + f"\n\nThe job to do NOW is: {id}. Answer in the shape of that job."
+        sizes = {}
+        for a in jobs:
+            for c in a["context"]:
+                sizes[c["source"]] = max(sizes.get(c["source"], 0), c["max_chars"])
+        big = max((a.get("model", base["model"]) for a in jobs), key=lambda m: m["max_usd_per_call"])
+        return {**entry, "instructions": text, "context": [{"source": k, "max_chars": v} for k, v in sizes.items()], "model": big}
 
     def agents(self):
         ids = [p.stem for p in sorted((self.folder / "agents").glob("*.yaml"))]

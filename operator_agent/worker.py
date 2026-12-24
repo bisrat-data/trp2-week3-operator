@@ -64,12 +64,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
     ap.add_argument("--days", type=int, default=28)
+    ap.add_argument("--until-day", type=int, help="stop after this simulated day (the next start goes on from there)")
     ap.add_argument("--system", default="v2")
     args = ap.parse_args()
     engine, market = open_office(args.folder, args.system)
     alarms(engine, args.days)
-    until = add(START[:10] + "T23:59:00", days=args.days - 1)
+    until = add(START[:10] + "T23:59:00", days=(args.until_day or args.days) - 1)
     run(engine, market, until)
+    if until[:10] >= add(START, days=args.days - 1)[:10]:
+        engine.score_forecasts(args.days // 7 + 1)                # the last week is scored too
     print("finished at", engine.now, dt.datetime.now().isoformat(timespec="seconds"))
     return 0
 

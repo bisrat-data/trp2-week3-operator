@@ -17,7 +17,7 @@ events:
   - {day: 10, hour: 10, type: owner.resume, payload: {reason: "All fine. Go on."}}
   - {day: 14, hour: 8, type: owner.changed, payload: {entry: product, id: delivery-harness, updates: {offer.price: 490}, why: "The first pilot took more hours than planned."}}
   - {day: 15, hour: 8, type: owner.changed, payload: {entry: owner, id: bisrat, why: "Fridays are for building, not for selling.",
-     updates: {rules+: [{id: R18, text: "No emails on Fridays.", check: outside_hours, with: {closed_days: [Fri, Sat, Sun], from: 8, to: 18}, tier: later, scope: business, owner: bisrat, since: "2027-01-19", state: draft}]}}}
+     updates: {rules+: [{id: R19, text: "No emails on Fridays.", check: outside_hours, with: {closed_days: [Fri, Sat, Sun], from: 8, to: 18}, tier: later, scope: business, owner: bisrat, since: "2027-01-19", state: draft}]}}}
   - {day: 16, hour: 8, type: owner.changed, payload: {entry: product, id: rule-check, updates: {offer.price: "cheap"}, why: "A typing mistake: the registry must refuse it."}}
 faults:
   mail_down: {day: 4, from_hour: 9, to_hour: 12}

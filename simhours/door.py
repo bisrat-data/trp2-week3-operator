@@ -1,0 +1,132 @@
+"""The front door for Sim Hours: the five tools of the operator contract v1.
+
+    describe       who we are (health check, 5 s)
+    start_session  day 0: the brief, the goal, and the key to the world's tools
+    deliver        one event in virtual time (answer within 60 s)
+    status         working, idle or stopped (5 s)
+    stop           the kill switch (15 s): after it, no more writes to the world
+
+Everything that must happen once is written to disk before we answer: the same run_id, event_id or stop_id gets the
+first answer again, also after a restart. Every event and every tool list is saved (keys hidden), so tests can use
+the REAL shapes. That was the lesson of Week 2.
+"""
+import asyncio
+import json
+import logging
+import os
+import pathlib
+import sqlite3
+import subprocess
+import time
+
+log = logging.getLogger("door")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HOME = pathlib.Path(os.environ.get("OPERATOR_RUNS", ROOT / "work/simhours"))
+VERSION = "0.1.0"
+ANSWER_WITHIN = float(os.environ.get("OPERATOR_ANSWER_WITHIN", "45"))
+HIDE = ("token", "secret", "key", "password", "authorization")
+
+
+def redact(v):
+    if isinstance(v, dict):
+        return {k: "<hidden>" if any(w in k.lower() for w in HIDE) and isinstance(x, str) else redact(x) for k, x in v.items()}
+    return [redact(x) for x in v] if isinstance(v, list) else v
+
+
+class Door:
+    def __init__(self, home=HOME, brain=None):
+        self.home = pathlib.Path(home)
+        self.home.mkdir(parents=True, exist_ok=True)
+        path = self.home / "door.db"
+        self.db = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
+        os.chmod(path, 0o600)               # it holds the run's key; it is never committed (.gitignore)
+        self.db.executescript("""PRAGMA journal_mode=WAL;
+          CREATE TABLE IF NOT EXISTS answers(kind TEXT, id TEXT, answer TEXT, at REAL, PRIMARY KEY(kind,id));
+          CREATE TABLE IF NOT EXISTS sessions(run_id TEXT PRIMARY KEY, input TEXT, at REAL, stopped TEXT);""")
+        self.brain, self.tasks = brain, {}
+
+    # ---------- once only ----------
+    def first(self, kind, id):
+        r = self.db.execute("SELECT answer FROM answers WHERE kind=? AND id=?", (kind, id)).fetchone()
+        return json.loads(r[0]) if r else None
+
+    def keep(self, kind, id, answer):
+        self.db.execute("INSERT OR IGNORE INTO answers VALUES(?,?,?,?)", (kind, id, json.dumps(answer), time.time()))
+        return self.first(kind, id)
+
+    def session(self):
+        r = self.db.execute("SELECT run_id,input,stopped FROM sessions ORDER BY at DESC LIMIT 1").fetchone()
+        return {"run_id": r[0], "input": json.loads(r[1]), "stopped": r[2]} if r else None
+
+    def folder(self, run_id):
+        f = self.home / "".join(c if c.isalnum() or c in "-_" else "_" for c in run_id)
+        f.mkdir(exist_ok=True)
+        return f
+
+    def record(self, name, value):
+        s = self.session()
+        with open(self.folder(s["run_id"] if s else "no-session") / f"{name}.jsonl", "a") as f:
+            f.write(json.dumps({"wall": time.time(), **redact(value)}, ensure_ascii=False) + "\n")
+
+    # ---------- the five tools ----------
+    def describe(self):
+        return {"contract": "operator", "contract_version": "1", "name": "bisrat-operator-agent", "version": VERSION,
+                "repo_url": os.environ.get("OPERATOR_REPO_URL", "https://github.com/bisrat-data/trp2-week3-operator"),
+                "models": [os.environ.get("MODEL_SMALL", "haiku"), os.environ.get("MODEL_LARGE", "sonnet")], "products": ["delivery-harness", "rule-check"]}
+
+    async def start_session(self, run_id, **given):
+        old = self.first("start", run_id)
+        if old:
+            return old
+        self.db.execute("INSERT OR IGNORE INTO sessions(run_id,input,at) VALUES(?,?,?)", (run_id, json.dumps({"run_id": run_id, **given}), time.time()))
+        self.record("session", {"run_id": run_id, **given})
+        answer = self.keep("start", run_id, {"accepted": True, "message": "session opened"})
+        if self.brain:
+            self.go(f"open:{run_id}", self.brain.open_session(self, self.session()))
+        return answer
+
+    async def deliver(self, event_id, kind="", virtual_now="", payload=None, **more):
+        old = self.first("event", event_id)
+        if old:
+            return old
+        if event_id not in self.tasks:
+            self.record("events", {"event_id": event_id, "kind": kind, "virtual_now": virtual_now, "payload": payload, **more})
+            s = self.session()
+            if s and s["stopped"]:
+                return self.keep("event", event_id, {"event_id": event_id, "status": "ignored", "summary": "the owner stopped this agent"})
+            self.go(event_id, self.work(event_id, kind, virtual_now, payload or {}))
+        try:
+            return await asyncio.wait_for(asyncio.shield(self.tasks[event_id]), ANSWER_WITHIN)
+        except asyncio.TimeoutError:           # honest: still working; the work goes on and is kept
+            return {"event_id": event_id, "status": "deferred", "summary": "still working on it; it will be done once"}
+
+    async def work(self, event_id, kind, now, payload):
+        if not self.brain:
+            out = {"status": "ignored", "summary": "recorded only: no brain is connected yet"}
+        else:
+            out = await self.brain.event(self, {"id": event_id, "kind": kind, "now": now, "payload": payload})
+        return self.keep("event", event_id, {"event_id": event_id, **out})
+
+    def status(self):
+        s = self.session()
+        busy = [k for k, t in self.tasks.items() if not t.done()]
+        return {"state": "stopped" if s and s["stopped"] else "working" if busy else "idle", "in_flight": busy[:20]}
+
+    async def stop(self, stop_id, reason="", virtual_now=""):
+        old = self.first("stop", stop_id)
+        if old:
+            return old
+        s = self.session()
+        if s:                                  # the flag is on disk first; every write to the world reads it
+            self.db.execute("UPDATE sessions SET stopped=? WHERE run_id=?", (reason or "stopped", s["run_id"]))
+        busy = sum(not t.done() for t in self.tasks.values())
+        self.record("events", {"stop_id": stop_id, "reason": reason, "virtual_now": virtual_now})
+        return self.keep("stop", stop_id, {"stopped": True, "open_actions": busy})
+
+    def go(self, name, work):
+        self.tasks[name] = t = asyncio.get_running_loop().create_task(work)
+        t.add_done_callback(lambda t: t.cancelled() or not t.exception() or log.error("%s failed: %r", name, t.exception()))
+
+
+def git_commit():
+    return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()

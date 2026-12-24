@@ -1,0 +1,236 @@
+[
+ {
+  "agent": "research",
+  "source": "event",
+  "limit": 3000,
+  "times": 35,
+  "largest": 629,
+  "cut": 0,
+  "average": 340
+ },
+ {
+  "agent": "research",
+  "source": "product_fit",
+  "limit": 2000,
+  "times": 35,
+  "largest": 769,
+  "cut": 0,
+  "average": 769
+ },
+ {
+  "agent": "lead",
+  "source": "goal",
+  "limit": 600,
+  "times": 4,
+  "largest": 234,
+  "cut": 0,
+  "average": 234
+ },
+ {
+  "agent": "lead",
+  "source": "pipeline_counts",
+  "limit": 2500,
+  "times": 4,
+  "largest": 1303,
+  "cut": 0,
+  "average": 980
+ },
+ {
+  "agent": "lead",
+  "source": "forecasts",
+  "limit": 1500,
+  "times": 4,
+  "largest": 448,
+  "cut": 0,
+  "average": 244
+ },
+ {
+  "agent": "lead",
+  "source": "open_work",
+  "limit": 1500,
+  "times": 4,
+  "largest": 44,
+  "cut": 0,
+  "average": 44
+ },
+ {
+  "agent": "outreach",
+  "source": "event",
+  "limit": 800,
+  "times": 46,
+  "largest": 163,
+  "cut": 0,
+  "average": 124
+ },
+ {
+  "agent": "outreach",
+  "source": "templates",
+  "limit": 2500,
+  "times": 46,
+  "largest": 470,
+  "cut": 0,
+  "average": 379
+ },
+ {
+  "agent": "outreach",
+  "source": "person_card",
+  "limit": 1500,
+  "times": 46,
+  "largest": 236,
+  "cut": 0,
+  "average": 172
+ },
+ {
+  "agent": "outreach",
+  "source": "memory_prospect",
+  "limit": 1500,
+  "times": 46,
+  "largest": 139,
+  "cut": 0,
+  "average": 59
+ },
+ {
+  "agent": "outreach",
+  "source": "thread",
+  "limit": 2500,
+  "times": 46,
+  "largest": 1054,
+  "cut": 0,
+  "average": 240
+ },
+ {
+  "agent": "outreach",
+  "source": "product",
+  "limit": 3500,
+  "times": 46,
+  "largest": 2028,
+  "cut": 0,
+  "average": 1960
+ },
+ {
+  "agent": "outreach",
+  "source": "owner_style",
+  "limit": 1000,
+  "times": 46,
+  "largest": 231,
+  "cut": 0,
+  "average": 216
+ },
+ {
+  "agent": "conversation",
+  "source": "event",
+  "limit": 3000,
+  "times": 76,
+  "largest": 464,
+  "cut": 0,
+  "average": 331
+ },
+ {
+  "agent": "conversation",
+  "source": "commitments",
+  "limit": 1200,
+  "times": 76,
+  "largest": 62,
+  "cut": 0,
+  "average": 10
+ },
+ {
+  "agent": "conversation",
+  "source": "person_card",
+  "limit": 1500,
+  "times": 76,
+  "largest": 238,
+  "cut": 0,
+  "average": 181
+ },
+ {
+  "agent": "conversation",
+  "source": "memory_prospect",
+  "limit": 2000,
+  "times": 76,
+  "largest": 198,
+  "cut": 0,
+  "average": 92
+ },
+ {
+  "agent": "conversation",
+  "source": "thread",
+  "limit": 4000,
+  "times": 76,
+  "largest": 1306,
+  "cut": 0,
+  "average": 786
+ },
+ {
+  "agent": "conversation",
+  "source": "product",
+  "limit": 5000,
+  "times": 76,
+  "largest": 2028,
+  "cut": 0,
+  "average": 1892
+ },
+ {
+  "agent": "conversation",
+  "source": "owner_style",
+  "limit": 1000,
+  "times": 76,
+  "largest": 231,
+  "cut": 0,
+  "average": 217
+ },
+ {
+  "agent": "reviewer",
+  "source": "event",
+  "limit": 3000,
+  "times": 73,
+  "largest": 455,
+  "cut": 0,
+  "average": 247
+ },
+ {
+  "agent": "reviewer",
+  "source": "product",
+  "limit": 5000,
+  "times": 73,
+  "largest": 2028,
+  "cut": 0,
+  "average": 1886
+ },
+ {
+  "agent": "pilot-delivery",
+  "source": "event",
+  "limit": 1500,
+  "times": 9,
+  "largest": 172,
+  "cut": 0,
+  "average": 168
+ },
+ {
+  "agent": "pilot-delivery",
+  "source": "commitments",
+  "limit": 1200,
+  "times": 9,
+  "largest": 9,
+  "cut": 0,
+  "average": 9
+ },
+ {
+  "agent": "pilot-delivery",
+  "source": "person_card",
+  "limit": 1000,
+  "times": 9,
+  "largest": 239,
+  "cut": 0,
+  "average": 216
+ },
+ {
+  "agent": "pilot-delivery",
+  "source": "owner_style",
+  "limit": 1000,
+  "times": 9,
+  "largest": 231,
+  "cut": 0,
+  "average": 231
+ }
+]

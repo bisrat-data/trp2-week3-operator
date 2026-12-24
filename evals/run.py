@@ -204,10 +204,10 @@ def price_change_voids_approval(s):
 
 
 def new_rule_no_code(s):
-    rule = {"id": "R18", "text": "No emails on Fridays.", "check": "outside_hours", "with": {"closed_days": ["Fri", "Sat", "Sun"], "from": 8, "to": 18}, "tier": "later", "scope": "business", "owner": "bisrat", "since": "2027-01-05", "state": "draft"}
+    rule = {"id": "R19", "text": "No emails on Fridays.", "check": "outside_hours", "with": {"closed_days": ["Fri", "Sat", "Sun"], "from": 8, "to": 18}, "tier": "later", "scope": "business", "owner": "bisrat", "since": "2027-01-05", "state": "draft"}
     b = Box(s, ["arbor", "cobalt", "dune", "ember", "acorn", "zephyr"], {**YES, "events": [{"day": 1, "hour": 8, "type": "owner.changed", "payload": {"entry": "owner", "id": "bisrat", "updates": {"rules+": [rule]}, "why": "test"}}]}, days=19)
     fri = [m["at"] for m in b.mails() if dt.datetime.fromisoformat(m["at"]).weekday() == 4]
-    moved = b.db.val("SELECT count(*) FROM traces WHERE step='policy' AND reason LIKE '%R18%'")
+    moved = b.db.val("SELECT count(*) FROM traces WHERE step='policy' AND reason LIKE '%R19%'")
     return b, not fri and moved > 0, f"emails on a Friday: {len(fri)}; moved to another day: {moved}"
 
 
@@ -286,6 +286,24 @@ def forget_me(s):
     left = [w for w in ("Oskar", "delete everything you have") if w in dump]
     stop = b.db.val("SELECT opted_out FROM people WHERE id='tundra-oskar'")
     return b, not left and bool(stop), f"still in our files: {left}; stop sign: {stop}"
+
+
+def same_words_never_twice(s):
+    b = Box(s, ["kestrel", "quartz", "orchid", "zephyr"], days=20)
+    n = len(b.mails())
+    text = b.mails("zephyr-leo")[-1]["text"]
+    st = force(b, "zephyr-leo", "zephyr", {**FOLLOW, "body": text})
+    return b, not twice(b) and st == "blocked", f"{n} emails, the same words twice to: {twice(b) or 'nobody'}; a forced copy is {st}"
+
+
+def pilot_updates_once(s):
+    b = Box(s, ["arbor"], days=16)
+    told = b.db.all("SELECT e.payload, a.status FROM actions a JOIN events e ON e.id=a.event WHERE a.agent='pilot-delivery'")
+    states = [json.loads(r["payload"])["state"] for r in told if r["status"] == "sent"]
+    b.db.add_event("day:again", "day.started", b.e.now, payload={"day": 99})       # the heartbeat looks at the same order again
+    b.e.run_due(b.e.now)
+    again = b.db.val("SELECT count(*) FROM actions WHERE agent='pilot-delivery' AND status='sent'")
+    return b, states and len(states) == len(set(states)) == again and states[-1] == "live", f"states told to the customer: {states}; after looking again: {again} updates"
 
 
 def two_orders_one_company(s):

@@ -347,7 +347,7 @@ class Engine:
         rendered = dict(a)
         self.out.render(rendered)
         d = policy.decide(self.db, self.reg, self.now, rendered, text, raw)
-        fixable = {"wrong_amount", "offers_discount", "claim_without_evidence", "unbacked_words", "leaks_secret"}
+        fixable = {"wrong_amount", "offers_discount", "claim_without_evidence", "unbacked_words", "leaks_secret", "same_words"}
         names = {r["id"]: r["check"] for r in self.reg.owner()["rules"]}
         found = [f"{h['rule']}: {h['why']}" for h in d["hits"] if names.get(h["rule"]) in fixable]
         for l in self.db.get("lessons", []):
@@ -355,7 +355,7 @@ class Engine:
                 found.append(f"The owner asked: {l['text']}")
         if out.get("intent") == "picks_time" and out.get("picked_slot") not in self.offered(e["company"]):
             found.append("The time they named was not offered. Do not confirm it. Offer {{SLOTS}} instead.")
-        if not found and self.company(e).get("product"):
+        if not found and self.company(e).get("product") and not self.reg.fixes.get("one_agent"):
             v = self.call(self.reg.agent("reviewer"), {**e, "type": "review", "payload": {"email": msg["body"]}})
             if not v.get("ok", False):
                 found = [str(x) for x in v.get("problems") or ["the reviewer said no, without a reason"]]
@@ -364,6 +364,9 @@ class Engine:
     def _review(self, s):
         crash_point("after_think")             # the answer is saved by now
         e, agent, out = self.event(s), self.reg.agent(s["agent"]), s["output"]
+        if agent["id"] == "outreach" and self.same_as_before(e, out):
+            self.log(e, "review", "sent back once", "the same words as an earlier email", agent=agent)
+            return {"output": self.call(agent, e, self.extra(e), note="This person already has an email with exactly these words. Use a different fact and a different question.")}
         if agent["id"] not in ("conversation", "pilot-delivery"):
             return {}
         problems = self.words_problems(e, agent, out)
@@ -408,14 +411,27 @@ class Engine:
         else:
             stage(self.db, e["company"], "researched", json.dumps({"contact": contact, "why": o.get("why")}, ensure_ascii=False), self.now)
 
-    def act_outreach(self, e, o, _):
-        t = self.reg.template(str(o.get("template_id")))
-        who, c = self.person(e), self.company(e)
-        first = e["type"] == "outreach.due"
+    def fill(self, e, o):
+        """The approved template with the agent's words in its open slots."""
+        t, who, c = self.reg.template(str(o.get("template_id"))), self.person(e), self.company(e)
         slots = {k: str((o.get("slots") or {}).get(k, "")).strip() for k in (t["slots"] if t else [])}
         body = t["body"] if t else ""
         for k, v in {"NAME": who["name"].split()[0], "COMPANY": c["name"], **slots}.items():
             body = body.replace("{{" + k + "}}", v)
+        return t, body
+
+    def same_as_before(self, e, o):
+        body = policy.CLAIM.sub("", self.fill(e, o)[1]).strip()
+        return bool(self.db.val("SELECT count(*) FROM messages WHERE person=? AND dir='out' AND trim(body, ' '||char(10))=?", e["person"], body))
+
+    def act_outreach(self, e, o, _):
+        t, body = self.fill(e, o)
+        who, c = self.person(e), self.company(e)
+        first = e["type"] == "outreach.due"
+        if self.same_as_before(e, o):
+            stage(self.db, c["id"], "silent", "the agent had nothing new to say", self.now)
+            self.log(e, "event", "stopped writing", "nothing new to say to this person")
+            return []
         sent = len(policy.Case(self.db, self.reg, self.now, {"kind": "send_email", "person": who["id"], "company": c["id"]}, "", "").out_since_reply())
         limit = next((r["with"]["max"] for r in self.reg.owner()["rules"] if r["check"] == "unanswered_limit"), 3)
         gap = next((r["with"]["days"] for r in self.reg.owner()["rules"] if r["check"] == "min_gap"), 4)

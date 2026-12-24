@@ -46,6 +46,17 @@ def compact(messages, facts_by_source):
     return lines, new
 
 
+def price_now(db, reg, product):
+    """v2 reads the registry each time. v1 is the interim fault: the first price it saw is saved and never read again."""
+    if reg.fixes["price_filled_at_send"]:
+        return product["offer"]["price"]
+    copies = db.get("price_copy", {})
+    if product["id"] not in copies:
+        copies[product["id"]] = product["offer"]["price"]
+        db.put("price_copy", copies)
+    return copies[product["id"]]
+
+
 def build(db, reg, now, agent, event, extra=None):
     mem, pack = Memory(db), Pack()
     person = db.one("SELECT * FROM people WHERE id=?", event.get("person"))
@@ -57,10 +68,7 @@ def build(db, reg, now, agent, event, extra=None):
     def show_price():
         if reg.fixes["price_filled_at_send"]:
             return "{{PRICE}}"
-        copies = db.get("price_copy", {})          # v1 fault: a saved copy that is not read again
-        copies.setdefault(product["id"], product["offer"]["price"])
-        db.put("price_copy", copies)
-        return f"{copies[product['id']]:g} {product['offer']['currency']}"
+        return f"{price_now(db, reg, product):g} {product['offer']['currency']}"
 
     for item in agent["context"]:
         src, limit = item["source"], item["max_chars"]

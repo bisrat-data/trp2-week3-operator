@@ -56,8 +56,12 @@ def as_outreach(d, note):
     fact = d["person_card"]["public_profile"].split(". ")[-1].rstrip(".")
     slots = {"opening": f"I read this about {d['person_card']['company']}: {fact}.", "question": "Which desk in your backlog do you need most?"}
     if n:
-        slots = {"opening": ["I wrote to you a few days ago and I do not want to be a bother.", "One last question from my side."][min(n - 1, 1)],
-                 "question": ["Is a waiting backlog still a problem for you?", "Who decides about tools at your company?"][min(n - 1, 1)]}
+        tries = [("I wrote to you a few days ago and I do not want to be a bother.", "Is a waiting backlog still a problem for you?"),
+                 ("One last question from my side.", "Who decides about tools at your company?"),
+                 ("I keep this very short.", "Would another month be better?"), ("This is my last email for now.", "Shall I close your file?")]
+        before = " ".join(m["body"] for m in d["thread"] if m["dir"] == "out")
+        opening, question = next((x for x in tries if x[1] not in before), tries[-1])
+        slots = {"opening": opening, "question": question}
     return {"template_id": t["id"], "slots": slots, "claims": []}
 
 

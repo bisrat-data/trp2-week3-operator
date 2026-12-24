@@ -1,5 +1,6 @@
 # Which safety fixes are switched on. v1 is the first design, with the three faults that the interim scenarios
 # describe. v2 has the fixes. FAILURES.md compares them. Only the eval runner uses v1.
+# solo is v2 with ONE big agent in place of the team: all instructions, all context, no second reader.
 v1:
   note_before_send: false      # interim scenario 1: the "sent" note is written later, so a crash repeats the email
   price_filled_at_send: false  # interim scenario 2: agents work from a saved copy of the price
@@ -8,3 +9,8 @@ v2:
   note_before_send: true
   price_filled_at_send: true
   check_ignores_labels: true
+solo:
+  note_before_send: true
+  price_filled_at_send: true
+  check_ignores_labels: true
+  one_agent: true

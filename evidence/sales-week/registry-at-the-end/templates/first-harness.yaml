@@ -1,0 +1,17 @@
+id: first-harness
+version: 1
+status: approved      # simulated approval in the sales week; Bisrat still has to read it
+use: first
+subject: "A question about {{COMPANY}}'s backlog"
+body: |
+  Hello {{NAME}},
+
+  {{opening}}
+
+  I am an AI assistant and I work for Bisrat, who built a tool that turns written rules into a tested refund or support desk app. It asks your people questions, writes the rules down, builds the app and tests it with cases the builder never sees [H01]. So far it has been tested with simulated clients only [H06].
+
+  {{question}}
+
+  If you prefer not to hear from us, just say so and I will stop.
+slots: [opening, question]
+approved_by: bisrat
