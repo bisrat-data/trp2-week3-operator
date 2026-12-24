@@ -61,7 +61,9 @@ def results(folder):
     state = lambda oid: (rows(db, "SELECT v FROM kv WHERE k=?", "order:" + oid) or [{"v": '"not asked yet"'}])[0]["v"].strip('"')  # noqa: E731
     return {
         "run": run,
-        "goal": {"measure": "qualified_calls_booked", "target": 8, "reached": sum(m["kind"] == "book_call" for m in box)},
+        "goal": {"measure": "qualified_calls_booked", "target": 8, "reached": sum(m["kind"] == "book_call" for m in box),
+                 "different_hours": len({m["slot"] for m in box if m["kind"] == "book_call"}),
+                 "decider_known": sum(bool(rows(db, "SELECT 1 FROM memory WHERE key='decider' AND replaced_by IS NULL AND forgotten_at IS NULL AND subject=? AND NOT (value LIKE '%likely%' OR value LIKE '%unconfirmed%' OR value LIKE '%unclear%' OR value LIKE '%unknown%' OR value LIKE '%appears%')", m["company"])) for m in box if m["kind"] == "book_call")},
         "teams": {"total": len(ends), "ended_right": sum(e["right"] for e in ends), "ends": ends},
         "emails": {"sent": len(mails), "first": one("SELECT count(*) FROM actions WHERE status='sent' AND json_extract(body,'$.purpose')='first'"),
                    "replies_received": one("SELECT count(*) FROM messages WHERE dir='in'"), "sent_twice": len(same) - len(set(same)),

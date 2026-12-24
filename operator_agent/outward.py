@@ -154,6 +154,11 @@ class Outward:
                 self.set(s["key"], "later")
                 self.db.add_event(f"retry:{s['key']}:{due}", "action.retry", due, row["person"], row["company"], {"key": s["key"]})
                 return {"next": "stop"}
+        if a.get("slots"):                               # written yesterday, leaves today: is each time still free, and not in the next hours?
+            soon = (dt.datetime.fromisoformat(self.now) + dt.timedelta(hours=12)).isoformat()
+            if any(x < soon or x in context.booked_slots(self.db, row["company"]) for x in a["slots"]):
+                a["slots"] = context.free_slots(self.db, self.reg, self.now, company=row["company"])
+                self.db.run("UPDATE actions SET body=json_set(body,'$.slots',json(?)) WHERE key=?", json.dumps(a["slots"]), s["key"])
         subject, text, raw, versions = self.render(a)
         fp = self.fingerprint(subject, text)
         d = policy.decide(self.db, self.reg, self.now, a, text, raw, approved=bool(self.approval_for(s["key"], fp)))

@@ -156,6 +156,10 @@ class Engine:
         if who["opted_out"] or c["stage"] in DONE_SELLING or (replied and not p.get("resume")):
             self.log(e, "event", "no follow-up needed", f"stage {c['stage']}, replied: {bool(replied)}, opted out: {bool(who['opted_out'])}")
             return "skipped"
+        newer = self.db.val("SELECT count(*) FROM messages WHERE person=? AND dir='out' AND seq>(SELECT seq FROM messages WHERE id=?)", e["person"], p.get("after"))
+        if newer and not p.get("resume"):
+            self.log(e, "event", "no follow-up needed", "a newer email left after this one; it has its own reminder")
+            return "skipped"
         n = len(policy.Case(self.db, self.reg, self.now, {"kind": "send_email", "person": e["person"], "company": e["company"]}, "", "").out_since_reply())
         limit = next((r["with"]["max"] for r in self.reg.owner()["rules"] if r["check"] == "unanswered_limit"), 3)
         if n >= limit:
@@ -220,7 +224,8 @@ class Engine:
         if p.get("no_reply"):
             return p["decision"]
         wrote = row["person"] and self.db.val("SELECT count(*) FROM messages WHERE person=? AND dir='in'", row["person"])
-        if (row["kind"] == "question" and wrote) or (row["kind"] == "action" and not yes and not extra):
+        talk = row["kind"] == "action" and json.loads(act["body"]).get("purpose") in ("answer", "quote")
+        if (row["kind"] == "question" and wrote) or (talk and not yes and not extra):
             self.db.add_event(f"answered:{row['id']}", "owner.answered", self.now, row["person"], row["company"],
                               {"question": row["shown"][:600], "owner_said": p.get("note") or p["decision"], "decision": p["decision"]})
         return p["decision"]
@@ -272,6 +277,8 @@ class Engine:
         new = {"live": "pilot_live", "failed": "pilot_failed"}.get(p["state"])
         if new:
             stage(self.db, e["company"], new, f"order is {p['state']}", self.now)
+        if new == "pilot_failed":        # the customer hears "the owner will contact you", so the owner must know it today
+            self.ask_owner(e, f"The pilot for {self.company(e)['name']} failed. The customer is told that it failed and that you will contact them. What do you want to offer?", "pilot_failed")
         return True
 
     def on_day_started(self, e, p):
@@ -358,7 +365,7 @@ class Engine:
             if l.get("product") in (None, self.company(e).get("product")) and l.get("must_say") and l.get("when", "") in msg["body"] and l["must_say"].lower() not in msg["body"].lower():
                 found.append(f"The owner asked: {l['text']}")
         if out.get("no_free_time_named") and "{{SLOTS}}" not in msg["body"]:
-            found.append("They want a call, but they did not name one of our offered times. Do not confirm a time. Offer {{SLOTS}}.")
+            found.append("They want a call, but we have no free time that they named (not offered, already taken or already past). Do not confirm a time. Offer {{SLOTS}}.")
         if not found and self.company(e).get("product") and not self.reg.fixes.get("one_agent"):
             v = self.call(self.reg.agent("reviewer"), {**e, "type": "review", "payload": {"email": msg["body"]}})
             if not v.get("ok", False):
@@ -372,7 +379,12 @@ class Engine:
         if t and "{{" in body:
             found.append("Do not use {{SLOTS}} or {{PRICE}} here. Do not offer a time or a price. Ask one question.")
         a = {"kind": "send_email", "agent": "outreach", "person": e["person"], "company": e["company"], "template": o.get("template_id"), "body": body, "purpose": "followup"}
-        return found + self.fixable(policy.decide(self.db, self.reg, self.now, a, policy.CLAIM.sub("", body), body))
+        found += self.fixable(policy.decide(self.db, self.reg, self.now, a, policy.CLAIM.sub("", body), body))
+        if not found and self.company(e).get("product") and not self.reg.fixes.get("one_agent"):
+            words = "\n".join(str((o.get("slots") or {}).get(k, "")) for k in t["slots"]) if t else ""
+            v = self.call(self.reg.agent("reviewer"), {**e, "type": "review", "payload": {"email": words}})
+            found = [] if v.get("ok", False) else [str(x) for x in v.get("problems") or ["the reviewer said no, without a reason"]]
+        return found
 
     def fixable(self, d):
         names = {r["id"]: r["check"] for r in self.reg.owner()["rules"]}
@@ -392,7 +404,8 @@ class Engine:
             return {"output": out, "problems": problems}
         if agent["id"] not in ("conversation", "pilot-delivery"):
             return {}
-        if out.get("intent") == "picks_time" and out.get("picked_slot") not in self.offered(e["company"]):
+        slot = out.get("picked_slot")
+        if out.get("intent") == "picks_time" and (slot not in self.offered(e["company"]) or slot in context.booked_slots(self.db, e["company"]) or slot <= self.now):
             out = {**out, "intent": "interested", "picked_slot": None, "no_free_time_named": True}     # "yes, let us talk" is a wish, not a time
         problems = self.words_problems(e, agent, out)
         for _ in range(REWRITES):
@@ -477,6 +490,7 @@ class Engine:
             return []
         a = self.email(e, "pilot-delivery", o)
         a.update(purpose="pilot_update", follow_up_days=None, stage_after=None)
+        self.replace_unsent(e, "pilot-delivery", "newer news about the same pilot")
         return [self.plan(e, 0, "send_email", "pilot-delivery", a)]
 
     def email(self, e, agent, o):
@@ -484,7 +498,7 @@ class Engine:
         body = str(m["body"])
         return {"kind": "send_email", "agent": agent, "person": e["person"], "company": e["company"], "subject": str(m.get("subject") or "Re:"), "body": body,
                 "claims": sorted(set(policy.CLAIM.findall(body)) | {c for c in o.get("claims") or [] if re.fullmatch(r"[A-Z]\d{2}", str(c))}),
-                "purpose": "quote" if "{{PRICE}}" in body or policy.money_in(body) else "answer", "slots": context.free_slots(self.db, self.reg, self.now) if "{{SLOTS}}" in body else None,
+                "purpose": "quote" if "{{PRICE}}" in body or policy.money_in(body) else "answer", "slots": context.free_slots(self.db, self.reg, self.now, company=e["company"]) if "{{SLOTS}}" in body else None,
                 "source": e["payload"].get("source"), "promises": [str(x) for x in o.get("promises") or []]}
 
     def act_conversation(self, e, o, problems):
@@ -492,6 +506,8 @@ class Engine:
         intent, note = o.get("intent") or "unclear", o.get("instruction_in_reply")
         first = who["name"].split()[0]
         answering_owner = e["type"] == "owner.answered"
+        if answering_owner:              # the customer wrote nothing new: no "no", no yes and no stop may be read into this
+            intent = "question"
         src = e["payload"].get("message_id") or e["id"]
         if not answering_owner:
             self.db.run("UPDATE messages SET meta=json_set(meta,'$.intent',?) WHERE id=?", intent, src)
@@ -577,6 +593,8 @@ class Engine:
             a = self.email(e, "conversation", o)
             waiting = intent in ("not_now", "out_of_office")
             a["closes_promises"] = int(answering_owner)
+            if answering_owner:
+                self.replace_unsent(e, "conversation", "the owner's answer is here now")
             unfit = c["need"] and c["product"] and c["need"] in self.reg.product(c["product"])["delivers"]["unfit_needs"]
             a["stage_after"] = {"quote": "pilot_quoted"}.get(a["purpose"], "not_a_fit" if intent == "asks_unsupported" and (unfit or o.get("not_a_fit")) else None if waiting else "talking")
             if a["stage_after"] != "not_a_fit" and not waiting and intent not in ("picks_time", "accepts_pilot", "refer"):
@@ -592,6 +610,13 @@ class Engine:
         body = {k: v for k, v in body.items() if k not in ("kind", "agent", "person", "company")}
         self.out.plan(key, kind, agent, e["id"], body, e["person"], e["company"])
         return key
+
+    def replace_unsent(self, e, agent, why):
+        """A newer email says it better. The older one is still on our desk, so it never leaves."""
+        for a in self.db.all("SELECT key FROM actions WHERE person=? AND agent=? AND kind='send_email' AND status IN ('planned','waiting','later','ready') AND event<>?", e["person"], agent, e["id"]):
+            self.db.run("UPDATE actions SET status='cancelled', done_at=? WHERE key=?", self.now, a["key"])
+            self.db.run("UPDATE approvals SET status='void' WHERE action_key=? AND status IN ('open','approved')", a["key"])
+            self.log(e, "event", "older unsent email dropped", why)
 
     def ask_owner(self, e, question, kind):
         id = f"q:{e['id']}:{kind}"

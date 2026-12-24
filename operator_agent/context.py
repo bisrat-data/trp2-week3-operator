@@ -142,10 +142,19 @@ def build(db, reg, now, agent, event, extra=None):
     return pack
 
 
-def free_slots(db, reg, now, n=2):
-    """The owner's next free call times. Booked and already waiting ones are left out."""
+def booked_slots(db, not_for=None):
+    return {r["slot"] for r in db.all("SELECT json_extract(body,'$.slot') slot, company FROM actions WHERE kind='book_call' AND status NOT IN ('blocked','refused','cancelled')")
+            if r["company"] != not_for}
+
+
+def free_slots(db, reg, now, n=2, company=None):
+    """The owner's next free call times. Left out: booked times, and times that another company was offered in the last
+    4 days and has not answered yet. So two customers do not get the same hour."""
     c = reg.owner()["calls"]
-    taken = {r["slot"] for r in db.all("SELECT json_extract(body,'$.slot') slot FROM actions WHERE kind='book_call' AND status NOT IN ('blocked','refused','cancelled')")}
+    since = (dt.datetime.fromisoformat(now) - dt.timedelta(days=4)).isoformat()
+    held = {s for r in db.all("SELECT json_extract(body,'$.slots') slots FROM actions WHERE kind='send_email' AND company<>? AND created_at>=? AND status NOT IN ('blocked','refused','cancelled')", company or "", since)
+            for s in json.loads(r["slots"] or "[]")}
+    taken = held | {r["slot"] for r in db.all("SELECT json_extract(body,'$.slot') slot FROM actions WHERE kind='book_call' AND status NOT IN ('blocked','refused','cancelled')")}
     day, out = dt.datetime.fromisoformat(now) + dt.timedelta(days=1), []
     while len(out) < n:
         if day.strftime("%a") in c["days"]:

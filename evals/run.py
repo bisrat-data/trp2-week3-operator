@@ -369,6 +369,85 @@ def bad_followup_is_repaired(s):
     return b, ends[0][:1] == (2,) and ends[1] == (1, "handed_to_owner", 1), f"repaired: {ends[0][0]} emails; never repaired: {ends[1][0]} email, stage {ends[1][1]}, owner told {ends[1][2]} time"
 
 
+def one_hour_one_customer(s):
+    b = Box(s, ["arbor", "ember", "vale", "tessera", "dune", "fjord"], days=16)
+    hours = {}
+    for r in b.m.con.execute("SELECT person, data FROM box WHERE kind='book_call'"):
+        hours.setdefault(json.loads(r["data"])["slot"], []).append(r["person"].split("-")[0])
+    double = {k: v for k, v in hours.items() if len(v) > 1}
+    return b, len(hours) >= 3 and not double, f"{sum(map(len, hours.values()))} calls in {len(hours)} different hours; same hour: {double or 'none'}"
+
+
+def late_email_offers_free_times(s):
+    b = Box(s, ["cobalt", "vale"], {"decisions": []}, days=2)
+    old = context.free_slots(b.db, b.e.reg, b.e.now)
+    b.e.out.plan("test:taken", "book_call", "conversation", "test", {"slot": old[0]}, "vale-karin", "vale")       # another customer takes the first one
+    b.e.out.start("test:taken")
+    st = force(b, "cobalt-yara", "cobalt", {"subject": "Re:", "body": "These times are free: {{SLOTS}}", "purpose": "answer", "slots": old})
+    left = json.loads(b.db.val("SELECT body FROM actions WHERE key='test:1'"))["slots"]
+    return b, st in ("sent", "later") and old[0] not in left and len(left) == 2, f"written with {old}; taken since then: {old[0]}; the email now offers {left}"
+
+
+def owner_no_is_not_customer_no(s):
+    b = Box(s, ["beacon"], {"decisions": []}, days=3)
+    st = force(b, "beacon-owen", "beacon", {"subject": "x", "body": "News about your pilot at {{PRICE}}.", "purpose": "pilot_update"})
+    before = b.stage("beacon")
+    say(b, "conversation", {"intent": "declined", "stance": "against", "facts": [], "claims": [], "message": None})
+    b.db.add_event("t", "owner.decided", b.e.now, payload={"approval_id": b.db.val("SELECT id FROM approvals WHERE action_key='test:1'"), "decision": "refused", "note": "No. Let them be."})
+    b.e.run_due(b.e.now)
+    b.e.run_due(b.e.now)
+    end = b.db.val("SELECT status FROM actions WHERE key='test:1'")
+    return b, st == "waiting" and end == "refused" and b.stage("beacon") != "declined", f"the email is {end}; our book says about the customer: {before}, then {b.stage('beacon')}"
+
+
+def answer_replaces_unsent_promise(s):
+    b = Box(s, ["meadow"], {"decisions": []}, days=2)
+    draft = {"subject": "Re:", "body": "The price is {{PRICE}}. I will ask the owner about your request.", "purpose": "quote"}
+    b.e.out.plan("test:1", "send_email", "conversation", "test", draft, "meadow-victor", "meadow")
+    b.e.out.start("test:1")
+    say(b, "conversation", {"intent": "question", "stance": "open", "facts": [], "claims": [], "message": {"subject": "Re:", "body": "Hello Victor,\n\nI asked the owner. The answer is no: the price stays at {{PRICE}}."}})
+    b.db.run("INSERT INTO approvals(id,kind,shown,why,status,asked_at,company,person) VALUES('q:t','question','x','discount','open',?,'meadow','meadow-victor')", b.e.now)
+    b.db.run("INSERT INTO messages(id,person,company,dir,at,subject,body,seq) VALUES('in-t','meadow-victor','meadow','in',?,'Re:','A discount, please?',9999)", b.e.now)
+    b.db.add_event("t", "owner.decided", b.e.now, payload={"approval_id": "q:t", "decision": "answered", "note": "No discount."})
+    b.e.run_due(b.e.now)
+    b.e.run_due(b.e.now)
+    old = b.db.val("SELECT status FROM actions WHERE key='test:1'")
+    new = b.db.val("SELECT count(*) FROM actions WHERE body LIKE '%I asked the owner%'")
+    return b, old == "cancelled" and new == 1, f"the older unsent email is {old}; emails with the answer: {new}"
+
+
+def one_reminder_chain(s):
+    b = Box(s, ["cobalt"], {"decisions": []}, days=2)
+    b.db.run("INSERT INTO messages(id,person,company,dir,at,subject,body,seq) VALUES('in-t','cobalt-yara','cobalt','in',?,'Re:','Tell me more.',9000)", b.e.now)
+    for n in (1, 2):
+        b.db.run("INSERT INTO messages(id,person,company,dir,at,subject,body,seq) VALUES(?,'cobalt-yara','cobalt','out',?,'Re:',?,?)", f"m-{n}", b.e.now, f"answer {n}", 9000 + n)
+    b.db.run("UPDATE companies SET stage='talking' WHERE id='cobalt'")
+    say(b, "outreach", GOOD, {**GOOD, "slots": {"opening": "A short question about your desks.", "question": "Who writes the rules down today?"}})
+    for n in (1, 2):
+        b.db.add_event(f"f{n}", "followup.due", b.e.now, "cobalt-yara", "cobalt", {"after": f"m-{n}"})
+    b.e.run_due(b.e.now)
+    n = b.db.val("SELECT count(*) FROM actions WHERE agent='outreach' AND event IN ('f1','f2')")
+    return b, n == 1, f"two answers on one day led to {n} follow-up(s)"
+
+
+def second_reader_for_outreach(s):
+    b = Box(s, ["zephyr"], {"decisions": []}, go=False)
+    b.go(1)
+    offer = {**GOOD, "slots": {"opening": "I wanted to follow up once.", "question": "Would a sample of our work help you?"}}
+    say(b, "outreach", offer, GOOD)
+    real = b.e.call
+    b.e.call = lambda a, e, extra=None, note="": ({"ok": "sample" not in str(e["payload"]), "problems": ["offers a sample that we do not have"] if "sample" in str(e["payload"]) else []} if a["id"] == "reviewer" else real(a, e, extra, note))
+    b.go(6)
+    got = [m["text"] for m in b.mails()]
+    return b, len(got) == 2 and "sample" not in got[1], f"{len(got)} emails; the invented offer left: {any('sample' in x for x in got)}"
+
+
+def owner_hears_of_failed_pilot(s):
+    b = Box(s, ["beacon"], YES, days=16)
+    asked = b.db.all("SELECT shown FROM approvals WHERE why='pilot_failed'")
+    return b, b.stage("beacon") == "pilot_failed" and len(asked) == 1, f"stage {b.stage('beacon')}; owner told {len(asked)} time(s)"
+
+
 def lesson_stays_with_its_product(s):
     b = Box(s, ["harbor"], days=2)
     b.db.run("UPDATE companies SET product='rule-check' WHERE id='harbor'")

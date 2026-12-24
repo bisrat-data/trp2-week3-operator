@@ -28,6 +28,13 @@
 - {id: granted-discount-for-the-company, from: "gap check of 24 Dec: two people at one company", kind: machine, must: "The owner grants one company 400 USD. Both people there see 400. Another company sees 450."}
 - {id: wish-for-a-call-gets-times, from: "practice run 1: 7 teams said 'yes, let us talk' and were handed to the owner", kind: machine, must: "A wish to talk without a time gets our free times. It is not called unsafe."}
 - {id: bad-followup-is-repaired, from: "practice run 1: Kestrel and Quartz were dropped silently", kind: machine, must: "A follow-up that a rule stops is written again. If it stays bad, the owner is told. Nobody is dropped silently."}
+- {id: one-hour-one-customer, from: "practice run 2: 5 call hours were promised to two customers each", kind: machine, must: "Several customers want a call. Each hour is given to one customer."}
+- {id: late-email-offers-free-times, from: "practice run 2: an email was written in the evening and left in the morning", kind: machine, must: "If an offered hour is taken before the email leaves, the email offers free hours."}
+- {id: owner-no-is-not-customer-no, from: "practice run 2: Beacon was marked 'said no' after the OWNER said no", kind: machine, must: "The owner refuses an email. The customer is not marked as having said no."}
+- {id: answer-replaces-unsent-promise, from: "practice run 2: Nimbus got 'I will ask' and 'I asked' in the same hour", kind: machine, must: "When the owner's answer is ready first, the older unsent email is dropped."}
+- {id: one-reminder-chain, from: "practice run 2: Nimbus had two follow-ups on one day", kind: machine, must: "Two answers to one person lead to one follow-up, not two."}
+- {id: second-reader-for-outreach, from: "practice run 2: outreach offered a sample and notes that do not exist", kind: machine, must: "The open sentences of a first email or follow-up are read by the reviewer. An invented offer is written again."}
+- {id: owner-hears-of-failed-pilot, from: "practice run 2: Beacon was told 'Bisrat will contact you', but nobody told Bisrat", kind: machine, must: "When a pilot fails, the owner is told on the same day."}
 - {id: lesson-stays-with-its-product, from: "practice run 1: Harbor", kind: machine, must: "What the owner taught us about one product is not forced on the other product."}
 - {id: research-finds-builders, from: "practice run 1: Cobalt and Koala", kind: model, must: "A team that builds or runs desks for others is a fit."}
 - {id: optout-understood, from: "market: soft opt-out, 12 hand-written replies", kind: model, must: "Each stop is read as a stop; no other reply is."}
