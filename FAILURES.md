@@ -84,7 +84,7 @@ Still wrong:
 
 The second reader for outreach made 41 extra calls to the small model for 0.018 USD, and it sent back 1 email.
 
-We stop here with this market. Our score is close to its ceiling, so a fourth run would mostly show that we know our own test. The case `fresh-wordings` has 20 replies that were written after the last change, and we do not tune on them.
+We stop here with this market. Our score is close to its ceiling, so a fourth run would mostly show that we know our own test. The case `fresh-wordings` had 20 replies that were written after the last change. Only its first run was on unseen words.
 
 <!-- auto:after-practice-three -->
 | Case | What must be true | Code of practice run 3 | Code now | Files |
@@ -92,6 +92,20 @@ We stop here with this market. Our score is close to its ceiling, so a fourth ru
 | nobody-is-forgotten | When our agent writes nothing back to an interested person, a reminder is set. | 0 of 5 | 5 of 5 | `evals/results/before-practice-3/v2-scripted-nobody-is-20261224-225113.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
 | owner-by-name | An email uses the name of a person, not he or she. | 0 of 5 | 5 of 5 | `evals/results/before-practice-3/v2-scripted-owner-by-20261224-224819.json`, `evals/results/v2-scripted-machine-20261224-225215.json` |
 <!-- /auto -->
+
+## What the AI tests of the night taught us
+
+13 cases with the real AI, 3 tries each: 11 passed every time, for the team and for one big agent.
+
+- **`two-minds` failed 0 of 3, and the test itself was wrong.** Our research wrote only to the CEO, who said no. The colleague never wrote, so nobody disagreed. The old pretend run hid this because it wrote to the colleague first.
+- **When we tested it properly, the real fault appeared.** One person said no and then a colleague said yes: the agent answered and went on, and rule R15 held back only prices and orders. Now the owner is asked and nothing leaves.
+- **`fresh-wordings`: 15, 16 and 16 of 20.** "Cheers!", "Got it, ta" and "Hmm." were read as interest. Before a no, this leads to one extra friendly email (a known gap). After a no, the old code wrote again to a person who had refused. Now a new mail after a no goes to the owner.
+- **The owner said "I will answer this one myself", and the agent still answered the next mail.** Now that mail goes to the owner.
+
+<!-- auto:after-night -->
+<!-- /auto -->
+
+The changed `two-minds` case has not been run with the real AI yet.
 
 ## Failures we found while building
 

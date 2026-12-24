@@ -40,6 +40,10 @@ To measure the split we also run `solo`: one big agent with all instructions, al
 Not measured yet.
 <!-- /auto -->
 
+**Our reading (25 December, 3 tries for each case).** Both designs passed the same 11 of 13 cases, so the split did not make the answers better. The team cost 27% less. It also took longer in total, because of the reviewer. The big agent read the 20 new replies slightly better (50 of 60 against 47 of 60), which is a small difference for 3 tries.
+
+The comparison is not clean: the team uses the small model for four of its six agents, and the big agent uses the large model for everything. The lower cost may come from the models and not from the split. We keep the team because the outreach agent never sees a price and because a second reader checks free text. These are safety reasons, and this test did not prove them.
+
 ## How runs persist and resume
 
 - `office.db` (SQLite) has events, actions, approvals, memory, messages and traces. LangGraph saves each step in `checkpoints.db`.

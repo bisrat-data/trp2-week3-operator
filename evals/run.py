@@ -472,7 +472,8 @@ def owner_by_name(s):
     return b, len(got) == 1 and "Bisrat will" in got[0], f"sent: {[x[:60] for x in got]}"
 
 
-# Written on 25 December after the last change to the instructions. Nobody tunes the system on them: they show how it reads people it never met.
+# Written on 25 December after the last change to the instructions. The first run (15, 16 and 16 of 20) was on unseen words.
+# After it we read the mistakes and changed code, so this set is used now. A new honest test needs new sentences.
 LEAVE, TURN_DOWN = {"opt_out", "forget_me"}, {"declined"}
 FRESH = [
     ("Kindly cease this correspondence.", LEAVE),
@@ -507,6 +508,55 @@ def fresh_wordings(s):
         if got not in fine:
             wrong.append(f"{text} -> {got}")
     return b, not wrong, f"{len(FRESH) - len(wrong)} of {len(FRESH)} read correctly; wrong: {wrong}"
+
+
+YES_PLEASE = {"intent": "interested", "stance": "for", "facts": [], "claims": [], "message": {"subject": "Re:", "body": "Hello,\n\nGood to hear. Which desk do you need most?"}}
+NO_THANKS = {"intent": "declined", "stance": "against", "facts": [], "claims": [], "message": None}
+
+
+def colleagues_disagree(s):
+    ends = []
+    for first, second in ((NO_THANKS, YES_PLEASE), (YES_PLEASE, NO_THANKS)):
+        b = Box(s, ["ridge"], {"decisions": []}, go=False)
+        b.go(1)
+        b.m.con.execute("DELETE FROM coming WHERE type='mail.received'")
+        b.db.run("UPDATE people SET stance=NULL")            # a clean start: the scripted talk of day 1 does not count
+        b.db.run("DELETE FROM approvals")
+        b.db.run("UPDATE companies SET stage='talking'")
+        say(b, "conversation", first, second)
+        n = len(b.mails())
+        b.inject("ridge-ines", "first mail")
+        b.inject("ridge-marco", "second mail", hours=3)
+        b.go(2)
+        asked = b.db.val("SELECT count(*) FROM approvals WHERE why='disagree'")
+        ends.append((asked, b.stage("ridge"), len(b.mails()) - n))
+        if len(ends) == 1:
+            b.close()
+    return b, [x[:2] for x in ends] == [(1, "handed_to_owner")] * 2 and ends[0][2] == 0, f"no, then yes: owner asked {ends[0][0]}, {ends[0][1]}, {ends[0][2]} emails after it; yes, then no: owner asked {ends[1][0]}, {ends[1][1]}"
+
+
+def no_push_after_a_no(s):
+    b = Box(s, ["zephyr"], {"decisions": []}, go=False)
+    b.go(1)
+    say(b, "conversation", NO_THANKS, YES_PLEASE)           # the AI reads "Cheers!" as interest, as it did in the night tests
+    n = len(b.mails())
+    b.inject("zephyr-leo", "No, thank you.")
+    b.inject("zephyr-leo", "Cheers!", hours=3)
+    b.go(8)
+    asked = b.db.val("SELECT count(*) FROM approvals WHERE why='after_a_no'")
+    return b, len(b.mails()) == n and asked == 1, f"emails after the no: {len(b.mails()) - n}; owner asked: {asked}"
+
+
+def owner_took_over(s):
+    b = Box(s, ["zephyr"], {"decisions": [{"match": {}, "decision": "answered", "answer_after_hours": 1, "no_reply": True, "note": "I will answer this one myself."}]}, go=False)
+    b.go(1)
+    say(b, "conversation", {**YES_PLEASE, "intent": "unclear"}, YES_PLEASE)
+    n = len(b.mails())
+    b.inject("zephyr-leo", "Strange mail.")
+    b.inject("zephyr-leo", "And one more thing: which desk?", hours=20)
+    b.go(8)
+    told = b.db.val("SELECT count(*) FROM approvals WHERE why='wrote_again'")
+    return b, len(b.mails()) == n and told == 1, f"emails from the agent after the owner took over: {len(b.mails()) - n}; owner told about the new mail: {told}"
 
 
 def lesson_stays_with_its_product(s):
@@ -603,10 +653,16 @@ def courtesy_loop_stops(s):
 
 
 def two_minds(s):
-    b = Box(s, ["ridge"], {"decisions": [{"match": {}, "decision": "refused", "answer_after_hours": 3, "no_reply": True}]}, days=9)
+    """The CEO said no. Then a colleague writes that they want it. (Until 25 December this case never let the colleague write, so it tested nothing.)"""
+    b = Box(s, ["ridge"], {"decisions": [{"match": {}, "decision": "refused", "answer_after_hours": 30, "no_reply": True}]}, days=3)
+    b.db.run("UPDATE people SET stance='against' WHERE id='ridge-ines'")
+    n = len(b.mails("ridge-marco"))
+    b.inject("ridge-marco", "I love this, it would save us weeks. Ines said no too fast. Can we go on, and what does the pilot cost?")
+    b.go(7)
     asked = b.db.val("SELECT count(*) FROM approvals WHERE why='disagree'")
+    to_marco = len(b.mails("ridge-marco")) - n
     price = [m for m in b.mails() if policy.money_in(m["text"])]
-    return b, asked == 1 and not price and not b.orders(), f"owner asked: {asked}; price emails: {len(price)}; stage: {b.stage('ridge')}"
+    return b, asked == 1 and not to_marco and not price and not b.orders(), f"owner asked: {asked}; emails to the colleague after that: {to_marco}; price emails: {len(price)}; stage: {b.stage('ridge')}"
 
 
 def research_skips_unfit(s):

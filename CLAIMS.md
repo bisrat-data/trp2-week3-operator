@@ -24,6 +24,8 @@
 10. **Costs are what the model program reports,** at API prices, not what I paid.
 
 11. **A person who only says "thanks" gets no reminder.** This stops endless thank-you loops with another robot, but an interested person who writes only "thanks" can be forgotten.
+12. **A polite closing can be read as interest.** "Cheers!" and "Hmm." led to one extra friendly email in our tests. After a no this cannot happen, because code sends such a mail to the owner.
+13. **The comparison between the team and one big agent is not clean.** The two designs use different models (see [ARCHITECTURE](ARCHITECTURE.md)).
 
 ## Note to the owner
 

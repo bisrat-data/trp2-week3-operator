@@ -112,16 +112,20 @@ def before_after():
     return table(["Case", "What must be true", "Before the fix (v1)", "After the fix (v2)", "Files"], rows)
 
 
+def folder(n):
+    return "before-night" if n == "night" else f"before-practice-{n}"
+
+
 def after_practice(n=1):
     """The three faults that the first run with a real AI showed: the same cases on the code of that run and on the code now."""
-    old = {r["id"]: (r, f"evals/results/before-practice-{n}/{f.name}") for f in sorted((ROOT / f"evals/results/before-practice-{n}").glob("*.json")) for r in json.loads(f.read_text())["rows"]}
+    old = {r["id"]: (r, f"evals/results/{folder(n)}/{f.name}") for f in sorted((ROOT / f"evals/results/{folder(n)}").glob("*.json")) for r in json.loads(f.read_text())["rows"]}
     rows = []
     for c in cases():
         if c["id"] in old:
             a, file = old[c["id"]]
             run, b = latest(c["id"], "v2")
             rows.append([c["id"], c["must"], f"{a['passed']} of {a['k']}", f"{b['passed']} of {b['k']}" if b else "not run", f"`{file}`" + (f", `{run['file']}`" if b else "")])
-    return table(["Case", "What must be true", f"Code of practice run {n}", "Code now", "Files"], rows)
+    return table(["Case", "What must be true", "Code before the night" if n == "night" else f"Code of practice run {n}", "Code now", "Files"], rows)
 
 
 def cases():
@@ -151,7 +155,7 @@ def one_or_many():
         return [f"{run['pass_k']} of {run['cases']}", round(sum(x["tokens_in"] for x in t) / run["k"]), f"{sum(x['usd'] for x in t) / run['k']:.2f}", run["model"], f"`{run['file']}`"]
     rows = []
     for system, label in (("v2", "Team of 6 agents"), ("solo", "One big agent")):
-        runs = [r for r in eval_runs() if r["system"] == system and all(x["kind"] == "model" for x in r["rows"])]
+        runs = [r for r in eval_runs() if r["system"] == system and len(r["rows"]) >= 10 and all(x["kind"] == "model" for x in r["rows"])]
         if runs:
             rows.append([label, *per_try(max(runs, key=lambda r: (r["model"] != "scripted", r["finished_at"])))])
     return table(["Design", "Cases passed every time", "Tokens in, all cases once", "USD, all cases once", "Model", "File"], rows) if rows else "Not measured yet."
@@ -185,7 +189,7 @@ def main():
     (ROOT / "RULES.md").write_text(rules())
     if (SALES / "results.json").exists():
         (ROOT / "RESULTS.md").write_text(results())
-    parts = {"before-after": before_after, "after-practice": after_practice, "after-practice-two": lambda: after_practice(2), "after-practice-three": lambda: after_practice(3), "cases": all_cases, "sizes": context_sizes, "recipes": recipes, "agents": agents, "one-or-many": one_or_many, "autonomy": autonomy}
+    parts = {"before-after": before_after, "after-practice": after_practice, "after-practice-two": lambda: after_practice(2), "after-practice-three": lambda: after_practice(3), "after-night": lambda: after_practice("night"), "cases": all_cases, "sizes": context_sizes, "recipes": recipes, "agents": agents, "one-or-many": one_or_many, "autonomy": autonomy}
     for name in ("README", "ARCHITECTURE", "CONTEXT", "FAILURES", "AUTONOMY", "CLAIMS"):
         path = ROOT / f"{name}.md"
         if path.exists():

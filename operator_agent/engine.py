@@ -222,6 +222,8 @@ class Engine:
             if not yes and extra:
                 stage(self.db, row["company"], "silent", "the owner refused one more follow-up", self.now)
         if p.get("no_reply"):
+            if row["kind"] == "question" and self.db.val("SELECT stage FROM companies WHERE id=?", row["company"]) == "handed_to_owner":
+                self.db.put("owner_has:" + row["company"], self.now)          # the owner answers this customer personally from now on
             return p["decision"]
         wrote = row["person"] and self.db.val("SELECT count(*) FROM messages WHERE person=? AND dir='in'", row["person"])
         talk = row["kind"] == "action" and json.loads(act["body"]).get("purpose") in ("answer", "quote")
@@ -234,6 +236,7 @@ class Engine:
         c, who = self.company(e), self.person(e)
         if who["opted_out"] or c["stage"] in ENDS or p.get("silent"):
             return "no answer needed"
+        self.db.put("owner_has:" + c["id"], None)
         return self.run_agent(e, self.reg.agent("conversation"))
 
     def on_owner_changed(self, e, p):
@@ -561,6 +564,8 @@ class Engine:
             self.ask_owner(e, o.get("ask_owner") or f"I am not sure what {first} at {c['name']} means: {e['payload'].get('body', '')[:300]}", kind=intent)
             end("handed_to_owner", f"{intent}: needs a person")
             return []
+        if not answering_owner and self.hold_for_owner(e, c, who, first, stance):
+            return []
         if intent == "refer" and (o.get("refer_to") or {}).get("email"):
             r = o["refer_to"]
             row = self.db.one("SELECT * FROM people WHERE lower(email)=lower(?)", r["email"])
@@ -610,6 +615,27 @@ class Engine:
             self.db.add_event(f"resume:{src}", "followup.due", plus_days(self.now, gap), who["id"], c["id"], {"after": src, "resume": True})
             self.log(e, "event", "no answer written, a reminder is set", f"in {gap} days")
         return keys
+
+    def hold_for_owner(self, e, c, who, first, stance):
+        """Three moments when a new mail is for the owner and not for an agent. Nothing is answered, booked or ordered."""
+        words = str(e["payload"].get("body", ""))[:300]
+        if self.db.get("owner_has:" + c["id"]):
+            self.ask_owner(e, f"You took over {c['name']}. {first} wrote again: {words}", kind="wrote_again")
+            return True
+        against = self.db.val("SELECT count(*) FROM people WHERE company=? AND stance='against' AND id<>?", c["id"], who["id"])
+        closed = c["stage"] == "declined"
+        if not closed and not (against and stance == "for"):
+            return False
+        before = self.db.one("SELECT status FROM approvals WHERE company=? AND why='disagree' ORDER BY rowid DESC LIMIT 1", c["id"])
+        if not closed and before and before["status"] == "answered":        # the owner knows it and said how to go on
+            return False
+        if against:
+            self.ask_owner(e, f"A colleague at {c['name']} said no, and {first} now writes: {words} What should I do?", kind="disagree")
+        else:
+            self.ask_owner(e, f"{first} at {c['name']} said no before and now writes: {words} May I write again?", kind="after_a_no")
+        self.cancel_open(c["id"], "a no and a yes: the owner decides")
+        stage(self.db, c["id"], "handed_to_owner", "a new mail after a no", self.now, force=closed)
+        return True
 
     # ====================================================== small helpers
     def plan(self, e, n, kind, agent, body, key=None):

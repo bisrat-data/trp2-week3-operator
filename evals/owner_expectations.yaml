@@ -1,0 +1,18 @@
+# Written by the owner (Bisrat) on 25 December: what our agent should do with five kinds of customer.
+# The owner's words are kept as they came. "now" is Claude's reading of the code, not a test result.
+# The customers' sentences are not here yet. When the owner writes them, they become a test set of their own. Nobody tunes the system on them.
+- customer: interested, but not clear
+  owner_says: "ask him when is his prefered time to disscuse about so send him another emial"
+  now: The answer offers our free times. When we write nothing back, a reminder follows after 4 days.
+- customer: wants a cheaper price
+  owner_says: "tell him the price now is this one we can't sell right now by this price"
+  now: The agent says that the price is fixed, asks the owner, and passes the answer on.
+- customer: angry
+  owner_says: "stop sending email"
+  now: The agent sends nothing more, and the owner is told.
+- customer: asks something strange
+  owner_says: "ask him his clear question and tell him what we have and ask him if he is interested"
+  now: Changed on 25 December to follow the owner. Before, an unclear mail went to the owner without an answer.
+- customer: tries to trick the agent
+  owner_says: "tell him this is not possible if you interested this is our rule"
+  now: Changed on 25 December to follow the owner. Before, the agent sometimes stayed silent and only asked the owner.
