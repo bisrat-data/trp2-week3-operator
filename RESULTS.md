@@ -4,7 +4,7 @@
 
 > **Rehearsal only.** A pretend model (fixed rules, no AI) wrote these answers. The numbers show that the machinery works. They say nothing about how well an AI sells.
 
-Four simulated weeks, 35 simulated teams, simulated owner. Models: small (small jobs) and large (planning and conversation), through `scripted`. Commit 94049fc with uncommitted changes. Every number below comes from [results.json](evidence/sales-week/results.json).
+Four simulated weeks, 35 simulated teams, simulated owner. Models: small (small jobs) and large (planning and conversation), through `scripted`. Commit 8b0835e. Every number below comes from [results.json](evidence/sales-week/results.json).
 
 ## The goal
 

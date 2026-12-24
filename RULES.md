@@ -23,7 +23,7 @@ Made from `registry/owner.yaml`, version 1. Code checks each rule before each ac
 | R15 | When two people at one company disagree, stop and ask the owner before a price or an order. | wait: the owner must say yes | business | bisrat | draft |
 | R16 | At most 3 emails to one person in one day. The next one leaves the next morning, so two assistants cannot thank each other forever. | later: moved to an allowed time | business | bisrat | draft |
 | R17 | A first email, a follow-up and a booked call are reported to the owner. | tell: runs, the owner is told | business | bisrat | draft |
-| R18 | Never send the same words to the same person twice. | never: blocked, no approval unlocks it | business | bisrat | draft |
+| R18 | A follow-up never repeats the words of an earlier email. An answer to a repeated question may. | never: blocked, no approval unlocks it | agent: outreach | bisrat | draft |
 
 **Goal:** Book qualified calls for the owner in four weeks, and start paid pilots when a team says yes. Target: 8 calls in 4 weeks.
 

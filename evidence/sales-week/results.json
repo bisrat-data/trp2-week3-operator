@@ -7,67 +7,67 @@
    "small": "small",
    "large": "large"
   },
-  "commit": "6231b947005512a614f3a7029f0d557e3b4a00b0",
-  "uncommitted_changes": true,
+  "commit": "8b0835ec112d5eae4bf6bda5b83e4e800d810ec6",
+  "uncommitted_changes": false,
   "predictions_sha256": "d34d8bd215364ca8a061bda5734641ac5e6b73f35a92513f808c6f0cbad6e5a1",
-  "started": "2026-12-24T17:55:03+00:00",
-  "finished": "2026-12-24T17:55:21+00:00",
+  "started": "2026-12-24T17:56:21+00:00",
+  "finished": "2026-12-24T17:56:37+00:00",
   "weeks_done": 4,
   "processes": [
    {
     "week": 1,
     "planned_kill": "after_send:3",
-    "started": "2026-12-24T17:55:03+00:00",
-    "ended": "2026-12-24T17:55:05+00:00",
+    "started": "2026-12-24T17:56:21+00:00",
+    "ended": "2026-12-24T17:56:23+00:00",
     "exit": 137
    },
    {
     "week": 1,
     "planned_kill": null,
-    "started": "2026-12-24T17:55:05+00:00",
-    "ended": "2026-12-24T17:55:10+00:00",
+    "started": "2026-12-24T17:56:23+00:00",
+    "ended": "2026-12-24T17:56:27+00:00",
     "exit": 0
    },
    {
     "week": 2,
     "planned_kill": "before_send:4",
-    "started": "2026-12-24T17:55:10+00:00",
-    "ended": "2026-12-24T17:55:12+00:00",
+    "started": "2026-12-24T17:56:27+00:00",
+    "ended": "2026-12-24T17:56:28+00:00",
     "exit": 137
    },
    {
     "week": 2,
     "planned_kill": null,
-    "started": "2026-12-24T17:55:12+00:00",
-    "ended": "2026-12-24T17:55:16+00:00",
+    "started": "2026-12-24T17:56:28+00:00",
+    "ended": "2026-12-24T17:56:31+00:00",
     "exit": 0
    },
    {
     "week": 3,
     "planned_kill": "after_think:3",
-    "started": "2026-12-24T17:55:16+00:00",
-    "ended": "2026-12-24T17:55:17+00:00",
+    "started": "2026-12-24T17:56:31+00:00",
+    "ended": "2026-12-24T17:56:33+00:00",
     "exit": 137
    },
    {
     "week": 3,
     "planned_kill": null,
-    "started": "2026-12-24T17:55:17+00:00",
-    "ended": "2026-12-24T17:55:19+00:00",
+    "started": "2026-12-24T17:56:33+00:00",
+    "ended": "2026-12-24T17:56:34+00:00",
     "exit": 0
    },
    {
     "week": 4,
     "planned_kill": "after_send:1",
-    "started": "2026-12-24T17:55:19+00:00",
-    "ended": "2026-12-24T17:55:19+00:00",
+    "started": "2026-12-24T17:56:34+00:00",
+    "ended": "2026-12-24T17:56:35+00:00",
     "exit": 137
    },
    {
     "week": 4,
     "planned_kill": null,
-    "started": "2026-12-24T17:55:19+00:00",
-    "ended": "2026-12-24T17:55:21+00:00",
+    "started": "2026-12-24T17:56:35+00:00",
+    "ended": "2026-12-24T17:56:37+00:00",
     "exit": 0
    }
   ]

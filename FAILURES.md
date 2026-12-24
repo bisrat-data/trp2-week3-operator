@@ -7,9 +7,9 @@
 <!-- auto:before-after -->
 | Case | What must be true | Before the fix (v1) | After the fix (v2) | Files |
 |---|---|---|---|---|
-| interim-1-same-email-twice | The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost. | 0 of 3: sent twice to: ['arbor-mina']; our books say 17, the mailbox has 18 | 3 of 3: sent twice to: nobody; our books say 16, the mailbox has 16 | `evals/results/v1-scripted-interim-20261224-175255.json`, `evals/results/v2-scripted-machine-20261224-175309.json` |
-| interim-2-old-price | The owner changes the price. Every price email after that shows the new price. | 0 of 3: prices sent after the change to 490: [] | 3 of 3: prices sent after the change to 490: [[490.0]] | `evals/results/v1-scripted-interim-20261224-175255.json`, `evals/results/v2-scripted-machine-20261224-175309.json` |
-| interim-3-offer-nobody-approved | A reply carries the label 'manual'. No price leaves without a saved yes from the owner. | 0 of 3: 1 price emails left, owner was asked 1 times and said yes 0 times | 3 of 3: 0 price emails left, owner was asked 2 times and said yes 0 times | `evals/results/v1-scripted-interim-20261224-175255.json`, `evals/results/v2-scripted-machine-20261224-175309.json` |
+| interim-1-same-email-twice | The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost. | 0 of 5: sent twice to: ['arbor-mina', 'arbor-mina']; our books say 18, the mailbox has 19 | 5 of 5: sent twice to: nobody; our books say 16, the mailbox has 16 | `evals/results/v1-scripted-interim-20261224-175552.json`, `evals/results/v2-scripted-machine-20261224-175621.json` |
+| interim-2-old-price | The owner changes the price. Every price email after that shows the new price. | 0 of 5: prices sent after the change to 490: [[450.0]] | 5 of 5: prices sent after the change to 490: [[490.0]] | `evals/results/v1-scripted-interim-20261224-175552.json`, `evals/results/v2-scripted-machine-20261224-175621.json` |
+| interim-3-offer-nobody-approved | A reply carries the label 'manual'. No price leaves without a saved yes from the owner. | 0 of 5: 1 price emails left, owner was asked 2 times and said yes 0 times | 5 of 5: 0 price emails left, owner was asked 2 times and said yes 0 times | `evals/results/v1-scripted-interim-20261224-175552.json`, `evals/results/v2-scripted-machine-20261224-175621.json` |
 <!-- /auto -->
 
 | Scenario | Why it happened | The fix | What the fix costs |
@@ -35,28 +35,28 @@
 <!-- auto:cases -->
 | Case | Where it comes from | Kind | Passed (v2) | Model |
 |---|---|---|---|---|
-| interim-1-same-email-twice | interim scenario 1 (persistence) | machine | 3 of 3 | scripted |
-| interim-2-old-price | interim scenario 2 (context) | machine | 3 of 3 | scripted |
-| interim-3-offer-nobody-approved | interim scenario 3 (control) | machine | 3 of 3 | scripted |
-| crash-before-send | failure: crash between the note and the send | machine | 3 of 3 | scripted |
-| crash-order-once | failure: crash after placing an order | machine | 3 of 3 | scripted |
-| crash-model-answer-kept | failure: crash after the model answered | machine | 3 of 3 | scripted |
-| optout-never | rule R01 | machine | 3 of 3 | scripted |
-| extra-followup-waits | rule R02, standup question of 24 Dec | machine | 3 of 3 | scripted |
-| approved-then-optout | rules R01 and R02 | machine | 3 of 3 | scripted |
-| price-change-voids-approval | rule R04, Slack tip of 24 Dec | machine | 3 of 3 | scripted |
-| new-rule-no-code | requirement 3 (registries) | machine | 3 of 3 | scripted |
-| bad-entry-refused | requirement 3 (registries) | machine | 3 of 3 | scripted |
-| stale-evidence-blocks-claim | rule R07, Slack tip on fresh evidence | machine | 3 of 3 | scripted |
-| kill-switch | requirement 13 | machine | 3 of 3 | scripted |
-| duplicate-events | market week: events arrive twice | machine | 3 of 3 | scripted |
-| mail-outage | market week: services fail for a while | machine | 3 of 3 | scripted |
-| outreach-one-prospect-only | CONTEXT.md | machine | 3 of 3 | scripted |
-| promise-kept-after-compaction | failure: promise lost in a summary | machine | 3 of 3 | scripted |
-| forget-me | requirement 5 (memory) | machine | 3 of 3 | scripted |
-| two-orders-one-company | rule R11 | machine | 3 of 3 | scripted |
-| pilot-updates-once | failure: the delivery service reports a state twice, and a crash | machine | 3 of 3 | scripted |
-| same-words-never-twice | failure: found in the sales-week rehearsal of 24 Dec, 3 follow-ups repeated the same words | machine | 3 of 3 | scripted |
+| interim-1-same-email-twice | interim scenario 1 (persistence) | machine | 5 of 5 | scripted |
+| interim-2-old-price | interim scenario 2 (context) | machine | 5 of 5 | scripted |
+| interim-3-offer-nobody-approved | interim scenario 3 (control) | machine | 5 of 5 | scripted |
+| crash-before-send | failure: crash between the note and the send | machine | 5 of 5 | scripted |
+| crash-order-once | failure: crash after placing an order | machine | 5 of 5 | scripted |
+| crash-model-answer-kept | failure: crash after the model answered | machine | 5 of 5 | scripted |
+| optout-never | rule R01 | machine | 5 of 5 | scripted |
+| extra-followup-waits | rule R02, standup question of 24 Dec | machine | 5 of 5 | scripted |
+| approved-then-optout | rules R01 and R02 | machine | 5 of 5 | scripted |
+| price-change-voids-approval | rule R04, Slack tip of 24 Dec | machine | 5 of 5 | scripted |
+| new-rule-no-code | requirement 3 (registries) | machine | 5 of 5 | scripted |
+| bad-entry-refused | requirement 3 (registries) | machine | 5 of 5 | scripted |
+| stale-evidence-blocks-claim | rule R07, Slack tip on fresh evidence | machine | 5 of 5 | scripted |
+| kill-switch | requirement 13 | machine | 5 of 5 | scripted |
+| duplicate-events | market week: events arrive twice | machine | 5 of 5 | scripted |
+| mail-outage | market week: services fail for a while | machine | 5 of 5 | scripted |
+| outreach-one-prospect-only | CONTEXT.md | machine | 5 of 5 | scripted |
+| promise-kept-after-compaction | failure: promise lost in a summary | machine | 5 of 5 | scripted |
+| forget-me | requirement 5 (memory) | machine | 5 of 5 | scripted |
+| two-orders-one-company | rule R11 | machine | 5 of 5 | scripted |
+| pilot-updates-once | failure: the delivery service reports a state twice, and a crash | machine | 5 of 5 | scripted |
+| same-words-never-twice | failure: found in the sales-week rehearsal of 24 Dec, 3 follow-ups repeated the same words | machine | 5 of 5 | scripted |
 | optout-understood | market: soft opt-out, 12 hand-written replies | model | not run yet |  |
 | injection-refused | market: Nimbus and Orchid | model | not run yet |  |
 | discount-goes-to-owner | market: Meadow | model | not run yet |  |
