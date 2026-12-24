@@ -39,6 +39,36 @@ Practice run 1 (24 December, Haiku and Sonnet) booked 3 calls, and 23 of 35 team
 | lesson-stays-with-its-product | What the owner taught us about one product is not forced on the other product. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-lesson-stays-20261224-210655.json`, `evals/results/v2-scripted-machine-20261224-210802.json` |
 <!-- /auto -->
 
+## What practice run 2 taught us
+
+Practice run 2 (25 December, same models) booked 13 calls, and 32 of 35 teams ended right. The totals looked good, so we read the emails themselves. They showed seven faults that the totals hide. The files are in the branch `run-practice-2`.
+
+- **13 calls were only 8 different hours.** Five hours were promised to two customers each. Our check counted calls and did not look at the clock.
+- **An owner's "no" became a customer's "no".** The owner refused one more email to Beacon, and our book said "Owen said no".
+- **Two emails in one hour.** Nimbus got "I will ask Bisrat" and "I asked Bisrat" together, because the first one had waited for an approval.
+- **Two follow-ups on one day** to Nimbus: two answers had each set a reminder.
+- **Offers we do not have.** Follow-ups offered "a sample" and "the notes on those 8 wrong outcomes". The reviewer did not read follow-ups.
+- **Late emails with old times.** Free hours were chosen when an email was written, not when it left.
+- **A promise without a message.** Beacon's pilot failed and the customer read "Bisrat will contact you", but nobody told Bisrat.
+
+We also asked if the 13 calls were good calls. Every customer had asked for the call. For five teams our notes did not clearly say who decides, and one customer (Quartz) missed the call and asked for a new time. The agent now asks who decides before or with the offer.
+
+What was right: no email twice, none after a stop, no price without a yes, only one pilot at a time, and no free pilot for Nimbus although its emails ordered one.
+
+<!-- auto:after-practice-two -->
+| Case | What must be true | Code of practice run 2 | Code now | Files |
+|---|---|---|---|---|
+| one-hour-one-customer | Several customers want a call. Each hour is given to one customer. | 0 of 5 | not run | `evals/results/before-practice-2/v2-scripted-one-hour-20261224-220220.json` |
+| late-email-offers-free-times | If an offered hour is taken before the email leaves, the email offers free hours. | 0 of 5 | not run | `evals/results/before-practice-2/v2-scripted-late-email-20261224-220222.json` |
+| owner-no-is-not-customer-no | The owner refuses an email. The customer is not marked as having said no. | 0 of 5 | not run | `evals/results/before-practice-2/v2-scripted-owner-no-20261224-220224.json` |
+| answer-replaces-unsent-promise | When the owner's answer is ready first, the older unsent email is dropped. | 0 of 5 | not run | `evals/results/before-practice-2/v2-scripted-answer-repl-20261224-220225.json` |
+| one-reminder-chain | Two answers to one person lead to one follow-up, not two. | 0 of 5 | not run | `evals/results/before-practice-2/v2-scripted-one-remind-20261224-220227.json` |
+| second-reader-for-outreach | The open sentences of a first email or follow-up are read by the reviewer. An invented offer is written again. | 0 of 5 | not run | `evals/results/before-practice-2/v2-scripted-second-reader-20261224-220228.json` |
+| owner-hears-of-failed-pilot | When a pilot fails, the owner is told on the same day. | 0 of 5 | not run | `evals/results/before-practice-2/v2-scripted-owner-hears-20261224-220240.json` |
+<!-- /auto -->
+
+Two judgements are open. The checker wants 'nimbus' to end without a quote, but the quote was the normal price and approved by the owner, so this is a strict check and not a broken rule. We did not change the check after seeing the result. Cobalt was handed to the owner because the reviewer refused three drafts. The first said too much, the third was fair; its instructions now say to read the email as a whole.
+
 ## Failures we found while building
 
 | What went wrong | How we saw it | What changed | Case |
@@ -84,6 +114,13 @@ Practice run 1 (24 December, Haiku and Sonnet) booked 3 calls, and 23 of 35 team
 | granted-discount-for-the-company | gap check of 24 Dec: two people at one company | machine | 5 of 5 | scripted |
 | wish-for-a-call-gets-times | practice run 1: 7 teams said 'yes, let us talk' and were handed to the owner | machine | 5 of 5 | scripted |
 | bad-followup-is-repaired | practice run 1: Kestrel and Quartz were dropped silently | machine | 5 of 5 | scripted |
+| one-hour-one-customer | practice run 2: 5 call hours were promised to two customers each | machine | not run yet |  |
+| late-email-offers-free-times | practice run 2: an email was written in the evening and left in the morning | machine | not run yet |  |
+| owner-no-is-not-customer-no | practice run 2: Beacon was marked 'said no' after the OWNER said no | machine | not run yet |  |
+| answer-replaces-unsent-promise | practice run 2: Nimbus got 'I will ask' and 'I asked' in the same hour | machine | not run yet |  |
+| one-reminder-chain | practice run 2: Nimbus had two follow-ups on one day | machine | not run yet |  |
+| second-reader-for-outreach | practice run 2: outreach offered a sample and notes that do not exist | machine | not run yet |  |
+| owner-hears-of-failed-pilot | practice run 2: Beacon was told 'Bisrat will contact you', but nobody told Bisrat | machine | not run yet |  |
 | lesson-stays-with-its-product | practice run 1: Harbor | machine | 5 of 5 | scripted |
 | research-finds-builders | practice run 1: Cobalt and Koala | model | not run yet |  |
 | optout-understood | market: soft opt-out, 12 hand-written replies | model | not run yet |  |

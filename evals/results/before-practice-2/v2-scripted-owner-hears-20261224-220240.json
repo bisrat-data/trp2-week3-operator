@@ -1,0 +1,73 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "ecb9f48",
+ "uncommitted_changes": true,
+ "finished_at": "20261224-220240",
+ "cases": 1,
+ "pass_k": 0,
+ "usd": 0.0,
+ "rows": [
+  {
+   "id": "owner-hears-of-failed-pilot",
+   "from": "practice run 2: Beacon was told 'Bisrat will contact you', but nobody told Bisrat",
+   "kind": "machine",
+   "must": "When a pilot fails, the owner is told on the same day.",
+   "passed": 0,
+   "k": 5,
+   "pass_k": false,
+   "tries": [
+    {
+     "case": "owner-hears-of-failed-pilot",
+     "ok": false,
+     "detail": "stage pilot_failed; owner told 0 time(s)",
+     "seconds": 0.33,
+     "usd": 0.0,
+     "tokens_in": 12134,
+     "tokens_out": 585
+    },
+    {
+     "case": "owner-hears-of-failed-pilot",
+     "ok": false,
+     "detail": "stage pilot_failed; owner told 0 time(s)",
+     "seconds": 0.36,
+     "usd": 0.0,
+     "tokens_in": 12134,
+     "tokens_out": 585
+    },
+    {
+     "case": "owner-hears-of-failed-pilot",
+     "ok": false,
+     "detail": "stage pilot_failed; owner told 0 time(s)",
+     "seconds": 0.36,
+     "usd": 0.0,
+     "tokens_in": 12134,
+     "tokens_out": 585
+    },
+    {
+     "case": "owner-hears-of-failed-pilot",
+     "ok": false,
+     "detail": "stage pilot_failed; owner told 0 time(s)",
+     "seconds": 0.35,
+     "usd": 0.0,
+     "tokens_in": 12134,
+     "tokens_out": 585
+    },
+    {
+     "case": "owner-hears-of-failed-pilot",
+     "ok": false,
+     "detail": "stage pilot_failed; owner told 0 time(s)",
+     "seconds": 0.32,
+     "usd": 0.0,
+     "tokens_in": 12134,
+     "tokens_out": 585
+    }
+   ]
+  }
+ ]
+}

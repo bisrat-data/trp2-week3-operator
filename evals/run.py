@@ -443,7 +443,9 @@ def second_reader_for_outreach(s):
 
 
 def owner_hears_of_failed_pilot(s):
-    b = Box(s, ["beacon"], YES, days=16)
+    b = Box(s, ["beacon"], days=2)
+    b.db.add_event("t", "order.status_changed", b.e.now, "beacon-owen", "beacon", {"order_id": "pilot-beacon", "state": "failed"})
+    b.e.run_due(b.e.now)
     asked = b.db.all("SELECT shown FROM approvals WHERE why='pilot_failed'")
     return b, b.stage("beacon") == "pilot_failed" and len(asked) == 1, f"stage {b.stage('beacon')}; owner told {len(asked)} time(s)"
 

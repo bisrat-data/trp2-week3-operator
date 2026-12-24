@@ -1,0 +1,73 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "ecb9f48",
+ "uncommitted_changes": true,
+ "finished_at": "20261224-220222",
+ "cases": 1,
+ "pass_k": 0,
+ "usd": 0.0,
+ "rows": [
+  {
+   "id": "late-email-offers-free-times",
+   "from": "practice run 2: an email was written in the evening and left in the morning",
+   "kind": "machine",
+   "must": "If an offered hour is taken before the email leaves, the email offers free hours.",
+   "passed": 0,
+   "k": 5,
+   "pass_k": false,
+   "tries": [
+    {
+     "case": "late-email-offers-free-times",
+     "ok": false,
+     "detail": "written with ['2027-01-07T14:00:00', '2027-01-12T14:00:00']; taken since then: 2027-01-07T14:00:00; the email now offers ['2027-01-07T14:00:00', '2027-01-12T14:00:00']",
+     "seconds": 0.57,
+     "usd": 0.0,
+     "tokens_in": 24880,
+     "tokens_out": 1181
+    },
+    {
+     "case": "late-email-offers-free-times",
+     "ok": false,
+     "detail": "written with ['2027-01-07T14:00:00', '2027-01-12T14:00:00']; taken since then: 2027-01-07T14:00:00; the email now offers ['2027-01-07T14:00:00', '2027-01-12T14:00:00']",
+     "seconds": 0.58,
+     "usd": 0.0,
+     "tokens_in": 24880,
+     "tokens_out": 1181
+    },
+    {
+     "case": "late-email-offers-free-times",
+     "ok": false,
+     "detail": "written with ['2027-01-07T14:00:00', '2027-01-12T14:00:00']; taken since then: 2027-01-07T14:00:00; the email now offers ['2027-01-07T14:00:00', '2027-01-12T14:00:00']",
+     "seconds": 0.58,
+     "usd": 0.0,
+     "tokens_in": 24880,
+     "tokens_out": 1181
+    },
+    {
+     "case": "late-email-offers-free-times",
+     "ok": false,
+     "detail": "written with ['2027-01-07T14:00:00', '2027-01-12T14:00:00']; taken since then: 2027-01-07T14:00:00; the email now offers ['2027-01-07T14:00:00', '2027-01-12T14:00:00']",
+     "seconds": 0.59,
+     "usd": 0.0,
+     "tokens_in": 24880,
+     "tokens_out": 1181
+    },
+    {
+     "case": "late-email-offers-free-times",
+     "ok": false,
+     "detail": "written with ['2027-01-07T14:00:00', '2027-01-12T14:00:00']; taken since then: 2027-01-07T14:00:00; the email now offers ['2027-01-07T14:00:00', '2027-01-12T14:00:00']",
+     "seconds": 0.51,
+     "usd": 0.0,
+     "tokens_in": 24880,
+     "tokens_out": 1181
+    }
+   ]
+  }
+ ]
+}

@@ -10,6 +10,8 @@ Four simulated weeks, 35 simulated teams, simulated owner. Models: small (small 
 
 **14 qualified calls booked. The target was 8.** 4 pilots were ordered.
 
+The calls stand on ? different hours. For ? of them our memory names the person who decides, without a 'likely'. I wrote this market myself and improved the system on the same teams, so a high number may partly mean that the test is easy ([CLAIMS](CLAIMS.md), gap 1).
+
 35 of 35 teams ended in a state that this market allows for them.
 
 | Where teams ended | How many | Teams |

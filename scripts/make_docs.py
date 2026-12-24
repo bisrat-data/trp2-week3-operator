@@ -59,6 +59,8 @@ def results():
     out += [f"Four simulated weeks, {d['teams']['total']} simulated teams, simulated owner. Models: {r['models']['small']} (small jobs) and {r['models']['large']} (planning and conversation), through `{r['model']}`. "
             f"Commit {r['commit'][:7]}{' with uncommitted changes' if r['uncommitted_changes'] else ''}. Every number below comes from [results.json](evidence/sales-week/results.json).", "",
             "## The goal", "", f"**{d['goal']['reached']} qualified calls booked. The target was {d['goal']['target']}.** {len(d['pilots'])} pilots were ordered.", "",
+            f"The calls stand on {d['goal'].get('different_hours', '?')} different hours. For {d['goal'].get('decider_known', '?')} of them our memory names the person who decides, without a 'likely'. "
+            "I wrote this market myself and improved the system on the same teams, so a high number may partly mean that the test is easy ([CLAIMS](CLAIMS.md), gap 1).", "",
             f"{d['teams']['ended_right']} of {d['teams']['total']} teams ended in a state that this market allows for them.", "",
             table(["Where teams ended", "How many", "Teams"], [[k, len(v), ", ".join(v)] for k, v in sorted(ends.items(), key=lambda x: -len(x[1]))]), ""]
     wrong = [t for t in d["teams"]["ends"] if not t["right"]]

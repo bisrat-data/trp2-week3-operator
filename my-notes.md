@@ -1,5 +1,10 @@
 # My notes
 
+## 25 December
+- **What:** two practice weeks with the real AI, then a check of every kind of email it sent.
+- **Why:** a good total can hide a bad detail. 13 calls looked great, but some customers got the same hour.
+- **One real number:** 13 booked calls were only 8 different hours (`FAILURES.md`, practice run 2).
+
 ## 24 December
 - **What:** the first full version of the sales team: 6 agents, 18 owner rules in code, 35 pretend customers.
 - **Why:** the agents may think, but code decides what leaves the office. So a clever agent cannot break a rule.

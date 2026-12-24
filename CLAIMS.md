@@ -12,9 +12,9 @@
 
 ## Known gaps
 
-1. **The market is mine.** I wrote the 35 teams and the system. It is easier than a market that somebody else wrote. The Sim Hours week is the better test.
+1. **The market is mine.** I wrote the 35 teams and the system. It is easier than a market that somebody else wrote. Practice run 1 booked 3 calls and run 2 booked 13 on the same 35 teams, after I fixed what run 1 showed. A part of that rise can be learning my own test. So a high number here does not prove that the system would sell in the real world. The Sim Hours week is the better test.
 2. **The simulated people follow fixed scripts.** They look for words in our emails. A real person writes in ways I did not think of.
-3. **Follow-ups and first emails are not read by the reviewer agent.** They use approved templates with two open sentences, and code checks numbers, prices and claim ids. A wrong statement without a number could pass.
+3. **The reviewer agent is a small model and can miss a wrong sentence.** It reads every answer and the two open sentences of first emails and follow-ups. Code checks numbers, prices and claim ids.
 4. **An indirect "stop" depends on a model.** Code catches only clear words.
 5. **The rule that catches unbacked words looks for numbers and a short word list.** It does not understand a sentence.
 6. **The owner in the sales week is a script** and says yes to most prices. A real owner is slower.
