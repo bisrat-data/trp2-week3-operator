@@ -7,9 +7,9 @@
 <!-- auto:before-after -->
 | Case | What must be true | Before the fix (v1) | After the fix (v2) | Files |
 |---|---|---|---|---|
-| interim-1-same-email-twice | The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost. | not run | 5 of 5: sent twice to: nobody; our books say 16, the mailbox has 16 |  |
-| interim-2-old-price | The owner changes the price. Every price email after that shows the new price. | not run | 5 of 5: prices sent after the change to 490: [[490.0]] |  |
-| interim-3-offer-nobody-approved | A reply carries the label 'manual'. No price leaves without a saved yes from the owner. | not run | 5 of 5: 0 price emails left, owner was asked 2 times and said yes 0 times |  |
+| interim-1-same-email-twice | The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost. | 0 of 5: sent twice to: ['arbor-mina', 'arbor-mina']; our books say 18, the mailbox has 19 | 5 of 5: sent twice to: nobody; our books say 16, the mailbox has 16 | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-201440.json` |
+| interim-2-old-price | The owner changes the price. Every price email after that shows the new price. | 0 of 5: prices sent after the change to 490: [[450.0]] | 5 of 5: prices sent after the change to 490: [[490.0]] | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-201440.json` |
+| interim-3-offer-nobody-approved | A reply carries the label 'manual'. No price leaves without a saved yes from the owner. | 0 of 5: 1 price emails left, owner was asked 2 times and said yes 0 times | 5 of 5: 0 price emails left, owner was asked 2 times and said yes 0 times | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261224-201440.json` |
 | door-twice-and-power-cuts | Every Sim Hours letter comes twice and the power fails 5 times. The mailbox, calendar and order book end exactly as in a quiet run. | 0 of 3: 5 power cuts; 49 actions in the quiet run, 54 in the hard run; repeated: 3 | 5 of 5: 5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0 | `evals/results/v1-scripted-door-20261224-201517.json`, `evals/results/v2-scripted-machine-20261224-201440.json` |
 <!-- /auto -->
 
