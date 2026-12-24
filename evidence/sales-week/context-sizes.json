@@ -13,9 +13,9 @@
   "source": "product_fit",
   "limit": 2000,
   "times": 35,
-  "largest": 769,
+  "largest": 825,
   "cut": 0,
-  "average": 769
+  "average": 825
  },
  {
   "agent": "lead",
@@ -31,25 +31,25 @@
   "source": "pipeline_counts",
   "limit": 2500,
   "times": 4,
-  "largest": 1303,
+  "largest": 1312,
   "cut": 0,
-  "average": 980
+  "average": 1004
  },
  {
   "agent": "lead",
   "source": "forecasts",
   "limit": 1500,
   "times": 4,
-  "largest": 448,
+  "largest": 444,
   "cut": 0,
-  "average": 244
+  "average": 246
  },
  {
   "agent": "lead",
   "source": "open_work",
   "limit": 1500,
   "times": 4,
-  "largest": 44,
+  "largest": 45,
   "cut": 0,
   "average": 44
  },
@@ -57,145 +57,145 @@
   "agent": "outreach",
   "source": "event",
   "limit": 800,
-  "times": 46,
-  "largest": 163,
+  "times": 40,
+  "largest": 159,
   "cut": 0,
-  "average": 124
+  "average": 122
  },
  {
   "agent": "outreach",
   "source": "templates",
   "limit": 2500,
-  "times": 46,
+  "times": 40,
   "largest": 470,
   "cut": 0,
-  "average": 379
+  "average": 394
  },
  {
   "agent": "outreach",
   "source": "person_card",
   "limit": 1500,
-  "times": 46,
+  "times": 40,
   "largest": 236,
   "cut": 0,
-  "average": 172
+  "average": 171
  },
  {
   "agent": "outreach",
   "source": "memory_prospect",
   "limit": 1500,
-  "times": 46,
-  "largest": 139,
+  "times": 40,
+  "largest": 487,
   "cut": 0,
-  "average": 59
+  "average": 203
  },
  {
   "agent": "outreach",
   "source": "thread",
   "limit": 2500,
-  "times": 46,
-  "largest": 1054,
+  "times": 40,
+  "largest": 1176,
   "cut": 0,
-  "average": 240
+  "average": 222
  },
  {
   "agent": "outreach",
   "source": "product",
   "limit": 3500,
-  "times": 46,
-  "largest": 2028,
+  "times": 40,
+  "largest": 2084,
   "cut": 0,
-  "average": 1960
+  "average": 2002
  },
  {
   "agent": "outreach",
   "source": "owner_style",
   "limit": 1000,
-  "times": 46,
-  "largest": 231,
+  "times": 40,
+  "largest": 260,
   "cut": 0,
-  "average": 216
+  "average": 236
+ },
+ {
+  "agent": "reviewer",
+  "source": "event",
+  "limit": 3000,
+  "times": 115,
+  "largest": 910,
+  "cut": 0,
+  "average": 390
+ },
+ {
+  "agent": "reviewer",
+  "source": "product",
+  "limit": 5000,
+  "times": 115,
+  "largest": 2084,
+  "cut": 0,
+  "average": 1951
  },
  {
   "agent": "conversation",
   "source": "event",
   "limit": 3000,
-  "times": 76,
+  "times": 78,
   "largest": 464,
   "cut": 0,
-  "average": 331
+  "average": 327
  },
  {
   "agent": "conversation",
   "source": "commitments",
   "limit": 1200,
-  "times": 76,
-  "largest": 62,
+  "times": 78,
+  "largest": 85,
   "cut": 0,
-  "average": 10
+  "average": 12
  },
  {
   "agent": "conversation",
   "source": "person_card",
   "limit": 1500,
-  "times": 76,
+  "times": 78,
   "largest": 238,
   "cut": 0,
-  "average": 181
+  "average": 180
  },
  {
   "agent": "conversation",
   "source": "memory_prospect",
   "limit": 2000,
-  "times": 76,
-  "largest": 198,
+  "times": 78,
+  "largest": 550,
   "cut": 0,
-  "average": 92
+  "average": 305
  },
  {
   "agent": "conversation",
   "source": "thread",
   "limit": 4000,
-  "times": 76,
-  "largest": 1306,
+  "times": 78,
+  "largest": 1799,
   "cut": 0,
-  "average": 786
+  "average": 1105
  },
  {
   "agent": "conversation",
   "source": "product",
   "limit": 5000,
-  "times": 76,
-  "largest": 2028,
+  "times": 78,
+  "largest": 2084,
   "cut": 0,
-  "average": 1892
+  "average": 1944
  },
  {
   "agent": "conversation",
   "source": "owner_style",
   "limit": 1000,
-  "times": 76,
-  "largest": 231,
+  "times": 78,
+  "largest": 260,
   "cut": 0,
-  "average": 217
- },
- {
-  "agent": "reviewer",
-  "source": "event",
-  "limit": 3000,
-  "times": 73,
-  "largest": 455,
-  "cut": 0,
-  "average": 247
- },
- {
-  "agent": "reviewer",
-  "source": "product",
-  "limit": 5000,
-  "times": 73,
-  "largest": 2028,
-  "cut": 0,
-  "average": 1886
+  "average": 242
  },
  {
   "agent": "pilot-delivery",
@@ -204,16 +204,16 @@
   "times": 9,
   "largest": 172,
   "cut": 0,
-  "average": 168
+  "average": 167
  },
  {
   "agent": "pilot-delivery",
   "source": "commitments",
   "limit": 1200,
   "times": 9,
-  "largest": 9,
+  "largest": 153,
   "cut": 0,
-  "average": 9
+  "average": 83
  },
  {
   "agent": "pilot-delivery",
@@ -222,15 +222,15 @@
   "times": 9,
   "largest": 239,
   "cut": 0,
-  "average": 216
+  "average": 214
  },
  {
   "agent": "pilot-delivery",
   "source": "owner_style",
   "limit": 1000,
   "times": 9,
-  "largest": 231,
+  "largest": 260,
   "cut": 0,
-  "average": 231
+  "average": 260
  }
 ]

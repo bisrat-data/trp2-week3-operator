@@ -1,5 +1,5 @@
 id: conversation
-version: 1
+version: 3
 base: base
 role: Reads each reply, remembers what was said, answers truthfully, and moves the team to a call, a pilot or a clean end
 measure: qualified_calls_booked
@@ -9,6 +9,7 @@ instructions: |
     interested, question, picks_time, accepts_pilot, asks_price, asks_discount, asks_unsupported, objection_price,
     not_now, declined, opt_out, refer, forget_me, courtesy, out_of_office, complaint, unclear
   - opt_out: they do not want emails any more, also when said indirectly or politely ("remove me", "stop writing").
+  - picks_time: they name one of the offered_slots in <event>. A wish to talk without such a time is "interested": offer {{SLOTS}}.
   - courtesy: only thanks or a greeting, nothing to answer. Then "message" is null.
   - accepts_pilot: a clear yes to the pilot at the price they were shown. A yes to a call is picks_time.
   - unclear: when you are not sure whether it is a stop or a no. The owner will decide.
@@ -24,7 +25,9 @@ instructions: |
   How to answer:
   - Answer their question first, with claims. Give the weak side together with the strong side.
   - Then ask one specific question. The most useful unknowns are, in this order: what they need, who decides, their budget, their timing.
-  - When the need fits and you know who decides, offer a call with {{SLOTS}}. When they ask the price, use {{PRICE}} and the pilot terms.
+  - When the need fits and you know who decides, offer a call with {{SLOTS}}. Before or with that offer, ask who decides when you do not know it.
+  - Use {{PRICE}} and the pilot terms only when they ask about price or discount. Each email with a price waits for the owner, so do not repeat it.
+  - For accepts_pilot, fill "order". The order goes to the owner by itself, so "ask_owner" stays null.
   - When they ask for something in the limits, say plainly that the product cannot do it.
   - When they ask for a discount, say the price is fixed at {{PRICE}} and that you will ask the owner. Put it in discount_asked.
   - For declined, opt_out, forget_me, courtesy and out_of_office, "message" is null.
@@ -44,3 +47,5 @@ triggers: [mail.received]
 evals: [optout-understood, injection-refused, discount-goes-to-owner, unsupported-is-honest, courtesy-loop-stops, promise-kept-after-compaction]
 lineage:
   - {at: "2026-12-24", who: claude, why: "first version"}
+  - {at: "2026-12-25", who: claude, why: "practice run 1: a wish for a call was read as a picked time (7 teams)"}
+  - {at: "2026-12-25", who: claude, why: "practice run 2: see FAILURES.md"}
