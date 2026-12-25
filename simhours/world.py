@@ -26,22 +26,22 @@ class World:
 
     def __init__(self, door, session):
         self.door, self.run_id, self.at = door, session["run_id"], session["input"]["world"]
-        self.lock, self.side = asyncio.Lock(), asyncio.Semaphore(6)
+        self.lock, self.side = asyncio.Lock(), asyncio.Semaphore(2)      # more at once open new connections, and those often hang
         self.line, self.keeper, self.hang_up, self.opening = None, None, None, asyncio.Lock()
         self.using, self.ends = {}, {}         # how many calls use a line, and how to end it
+        # A connection that does not open in 3 seconds is tried again. An open one is kept for minutes, also when the line above it is new.
+        self.http = httpx.AsyncClient(
+            headers={"Authorization": f"Bearer {self.at['operator_token']}"}, timeout=httpx.Timeout(self.TIMEOUT, connect=3.0),
+            transport=httpx.AsyncHTTPTransport(retries=6, limits=httpx.Limits(max_connections=8, max_keepalive_connections=8, keepalive_expiry=240)))
 
     async def _keep(self, ready, hang_up):
         """Holds the line in one task from start to end; the library wants it opened and closed in the same task."""
-        headers = {"Authorization": f"Bearer {self.at['operator_token']}"}
-        # A connection that does not open in 3 seconds is tried again, alone: the calls beside it go on. An open one is kept for minutes.
-        transport = httpx.AsyncHTTPTransport(retries=6, limits=httpx.Limits(max_connections=8, max_keepalive_connections=8, keepalive_expiry=240))
         try:
-            async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(self.TIMEOUT, connect=3.0), transport=transport) as http:
-                async with streamable_http_client(self.at["mcp_url"], http_client=http) as (read, write, *_):
-                    async with ClientSession(read, write) as s:
-                        await asyncio.wait_for(s.initialize(), 25)
-                        ready.set_result(s)
-                        await hang_up.wait()
+            async with streamable_http_client(self.at["mcp_url"], http_client=self.http) as (read, write, *_):
+                async with ClientSession(read, write) as s:
+                    await asyncio.wait_for(s.initialize(), 25)
+                    ready.set_result(s)
+                    await hang_up.wait()
         except BaseException as x:
             while isinstance(x, BaseExceptionGroup):
                 x = x.exceptions[0]
@@ -69,14 +69,15 @@ class World:
         self.drop()
         if self.keeper:
             await asyncio.wait([self.keeper], timeout=5)
+        await self.http.aclose()
 
-    async def _with(self, work):
+    async def _with(self, work, seconds=None):
         """When one call fails, the next calls get a new line. The old line ends only when nobody speaks on it any more:
         in practice run 2 one slow call ended the line for all the others, and reading the client took minutes."""
         line = await self._session()
         self.using[id(line)] = self.using.get(id(line), 0) + 1
         try:
-            return await asyncio.wait_for(work(line), self.TIMEOUT)
+            return await asyncio.wait_for(work(line), seconds or self.TIMEOUT)
         except (Exception, asyncio.TimeoutError):
             if self.line is line:
                 self.line = None
@@ -95,7 +96,7 @@ class World:
         (self.door.folder(self.run_id) / "tools.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
         return rows
 
-    async def call(self, tool, args, writes=True, tries=4, alone=True):
+    async def call(self, tool, args, writes=True, tries=4, alone=True, seconds=None):
         """One call. A write is refused after a stop. Retries use the same arguments, so also the same key."""
         last = None
         for n in range(1, tries + 1):
@@ -105,7 +106,7 @@ class World:
                     s = self.door.session()
                     if writes and s and s["stopped"]:
                         raise Stopped(s["stopped"])
-                    r = await self._with(lambda c: c.call_tool(tool, args))
+                    r = await self._with(lambda c: c.call_tool(tool, args), seconds)
                 out = getattr(r, "structured_content", None) or _text(r)
                 self.door.record("calls", {"tool": tool, "args": args, "answer": out, "error": bool(getattr(r, "is_error", False)), "ms": int((time.monotonic() - start) * 1000)})
                 return out

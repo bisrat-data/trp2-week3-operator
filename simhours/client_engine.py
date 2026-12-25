@@ -157,6 +157,9 @@ class ClientEngine(Engine):
     def write_from_template(self, e, id, purpose):
         if purpose == "followup" and self.colleague_stopped(e):
             return "a colleague asked us to stop: no reminder"
+        if self.db.val("SELECT count(*) FROM events WHERE type='mail.received' AND status<>'done' AND company=?", e["company"]):
+            self.log(e, "event", "skipped", "they wrote to us, and that letter is not answered yet")      # it may be a stop
+            return "skipped"
         o = {"template_id": id, "slots": {}}
         if self.same_as_before(e, o):
             stage(self.db, e["company"], "silent", "a reminder was already sent", self.now)      # quiet is not lost: the CRM keeps the stage

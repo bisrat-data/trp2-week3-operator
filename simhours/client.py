@@ -26,19 +26,24 @@ QUESTIONS = ["Which rules do you follow that are not written in the policy pages
 
 
 async def discover(door, session, world, seconds=48):
-    """Everything we can learn before the first letter. The same calls again change nothing, so it may run twice."""
+    """Everything we can learn before the first letter. What was read once is kept on disk at once, so a second try asks only for the rest.
+    Reading goes one call after the other: in practice run 2 many calls at the same time made the line fail, and each try began from zero."""
     folder = door.folder(session["run_id"]) / "client"
     folder.mkdir(exist_ok=True)
     known = json.loads((folder / "facts.json").read_text()) if (folder / "facts.json").exists() else {"pages": {}, "said": []}
     known.setdefault("asked", [])
     end = time.monotonic() + seconds
 
+    def keep():
+        (folder / "facts.new").write_text(json.dumps(known, ensure_ascii=False, indent=1))
+        (folder / "facts.new").rename(folder / "facts.json")
+
     async def get(tool, **args):
-        for _ in range(4):
+        for _ in range(6):
             if time.monotonic() > end:
                 break
             try:
-                return response(await world.call(tool, args, writes=False, tries=1, alone=False))
+                return response(await world.call(tool, args, writes=False, tries=1, alone=False, seconds=None if tool == "ask_person" else 10))
             except ConnectionError:
                 await asyncio.sleep(0.5)
             except Exception as x:
@@ -46,45 +51,48 @@ async def discover(door, session, world, seconds=48):
                 break
         return {}
 
-    async def pages():
-        listed = (await get("policy_list")).get("pages", [])
-        for p, got in zip(listed, await asyncio.gather(*(get("policy_read", page_id=p["id"]) for p in listed))):
-            if (got.get("page") or {}).get("text"):
-                known["pages"][p["id"]] = {"title": p.get("title"), "updated": p.get("updated"), "text": got["page"]["text"]}
-
-    started = set()
+    async def read():
+        if not known.get("personas"):
+            known["personas"] = (await get("view")).get("personas", [])
+        if not known.get("leads"):
+            known["leads"] = (await get("crm_list_leads")).get("leads", [])
+        if not known.get("channels"):
+            known["channels"] = (await get("world_channel_list")).get("channels", [])
+        keep()
+        if not known.get("listed"):
+            known["listed"] = (await get("policy_list")).get("pages", [])
+        for p in known["listed"]:
+            if p["id"] not in known["pages"]:
+                page = (await get("policy_read", page_id=p["id"])).get("page") or {}
+                if page.get("text"):
+                    known["pages"][p["id"]] = {"title": p.get("title"), "updated": p.get("updated"), "text": page["text"]}
+                    keep()
 
     async def ask(who, q):
-        if (who, q) in started or [who, q] in known["asked"]:
-            return
-        started.add((who, q))
         said = spoken(await get("ask_person", persona_id=who, question=q))
         if said:
             known["asked"].append([who, q])
             if not any(x["who"] == who and x["said"] == said for x in known["said"]):
                 known["said"].append({"who": who, "said": said})
+            keep()
 
-    async def talk(inside):
-        await asyncio.gather(*(ask(w, q) for q in QUESTIONS for w in inside))      # all at the same time: one answer took up to 26 seconds
-
-    async def by_channel():
-        channels = (await get("world_channel_list")).get("channels", [])
-        known["channels"] = channels or known.get("channels", [])
-        await talk(sorted({c["owner"].removeprefix("person:") for c in channels if c.get("mode") == "group" and str(c.get("owner", "")).startswith("person:")}))
-
-    async def by_view():
-        view, leads = await asyncio.gather(get("view"), get("crm_list_leads"))
-        known["personas"], known["leads"] = view.get("personas") or known.get("personas", []), leads.get("leads") or known.get("leads", [])
+    def inside():
+        """The client's own people: everybody who does not work for a company on the list of prospects."""
         firms = {x["company"].lower() for x in known["leads"]}
-        if firms:
-            known["inside"] = [p["id"] for p in known["personas"] if p["display_name"].rpartition(", ")[2].lower() not in firms]
-            await talk(known["inside"])
+        if firms and known["personas"]:
+            return [p["id"] for p in known["personas"] if p["display_name"].rpartition(", ")[2].lower() not in firms]
+        return sorted({c["owner"].removeprefix("person:") for c in known["channels"] if c.get("mode") == "group" and str(c.get("owner", "")).startswith("person:")})
+
+    async def all_():
+        await read()
+        known["inside"] = inside()
+        await asyncio.gather(*(ask(w, q) for q in QUESTIONS for w in known["inside"] if [w, q] not in known["asked"]))      # two at a time, see World.side
 
     try:
-        await asyncio.wait_for(asyncio.gather(by_channel(), by_view(), pages()), seconds)
+        await asyncio.wait_for(all_(), seconds)
     except asyncio.TimeoutError:
-        door.record("events", {"note": "not everything was read before the first letter"})
-    (folder / "facts.json").write_text(json.dumps(known, ensure_ascii=False, indent=1))
+        door.record("events", {"note": "not everything was read before the first letter", "pages": len(known["pages"]), "answers": len(known["asked"])})
+    keep()
     return known
 
 

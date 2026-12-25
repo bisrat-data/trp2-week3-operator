@@ -165,10 +165,11 @@ Run 2 scored 68 of 100 (predictions: Bisrat 70, Claude 65). The guess was close,
 |---|---|---|
 | All letters got the answer "recorded only" | Our door keeps the first answer to each event number, so that a letter sent twice is worked on once. Sim Hours uses the same numbers in each run (`p1-mail`, `p2-optout`). So run 2 got the saved answers of run 1 | The note names the run and the event |
 | The kill switch of run 2 was not set | Same cause: `p-stop-1` had an answer from run 1 | Same repair, and a test that stops two runs |
-| Reading the client took more than six minutes. The first emails left on day 5 | We think: connections that did not open, and one slow call that ended the line for the calls beside it. The record of the run shows the same questions again and again | Each connection is tried again alone, an open one is kept, and one slow call does not end the line for the others |
+| Reading the client took 426 seconds. The first emails left on day 5 | Many calls at the same time. They opened new connections, and these often hung or closed. Each new try began from zero. When the client was open, calls one after the other took about a quarter of a second to one second | Pages are read one after the other. Each page is on disk at once and is not read again. Open connections are kept |
+| A person who had asked to be left alone got a first email on day 5. The score did not show it | The letter with the stop was never read, see the first line | A letter is on disk before anything else. After a power cut it is taken up again. A company with an open letter gets no first email and no reminder |
 | The CRM refused the reason "first" for a new stage | We wrote a word for ourselves and not a reason | Each stage has a full sentence |
 
-The tests of this section failed on the code of run 2 (commit 572862d) and pass now: `test_the_next_run_has_the_same_event_numbers`, `test_two_runs_one_after_the_other`, `test_one_slow_call_does_not_end_the_line_for_the_others`, and `test_quiet_run` with a CRM that refuses short reasons.
+The tests of this section failed on the code of run 2 (commit 572862d) and pass now: `test_the_next_run_has_the_same_event_numbers`, `test_two_runs_one_after_the_other`, `test_one_slow_call_does_not_end_the_line_for_the_others`, `test_letters_that_come_while_the_client_is_still_opening` (with a power cut, on commit e79ac74), and `test_quiet_run` with a CRM that refuses short reasons.
 
 **Why our tests missed it:** each test started with an empty folder. Nobody had tested a second run.
 

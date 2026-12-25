@@ -5,6 +5,7 @@ of the WRITING tools are our guess: that run did not write. The people and the l
 It keeps a list of everything that was written; the test looks only at that list.
 """
 import asyncio
+import functools
 import json
 
 from mcp.server import MCPServer
@@ -27,6 +28,7 @@ class PracticeWorld:
         self.stage = {i: "new" for i in LEADS}
         self.stopped_people, self.bookings, self.calendar_down, self.discounts, self.halted = set(), {}, calendar_down, set(discounts), False
         self.order_state, self.slow = "accepted", None
+        self.bad_line = 0                      # so many reading calls fail, like in practice run 2
         self.price, self.start_says, self.people_down = 300000, start_says, people_down
         self.server = self._server()
 
@@ -54,8 +56,17 @@ class PracticeWorld:
         ok, no, w = self.ok, self.no, self
 
         def tool(f):
-            s.tool(name=f.__name__)(f)
-            return f
+            if f.__name__ not in ("policy_list", "policy_read", "crm_list_leads", "world_channel_list", "view"):
+                return s.tool(name=f.__name__)(f)
+
+            @functools.wraps(f)
+            def shaky(*a, **k):
+                if w.bad_line > 0:
+                    w.bad_line -= 1
+                    raise RuntimeError("the line is bad")
+                w.reads.append(f.__name__)
+                return f(*a, **k)
+            return s.tool(name=f.__name__)(shaky)
 
         @tool
         def policy_list() -> dict:

@@ -78,6 +78,7 @@ class ClientOffice(Office):
         s = door.session()
         if s and not s["stopped"]:
             self.reset(s["run_id"])
+            door.again()
             if not (door.folder(s["run_id"]) / "registry").exists():
                 await self.before_accept(door, s)
             door.go(f"open:{s['run_id']}", self.open_session(door, s))
@@ -122,7 +123,7 @@ class ClientOffice(Office):
     def facts_of(self, folder, door, session):
         f = folder / "client" / "facts.json"
         facts = json.loads(f.read_text()) if f.exists() else {}
-        if not facts.get("pages") or not facts.get("personas") or not facts.get("leads"):
+        if not facts.get("pages") or len(facts["pages"]) < len(facts.get("listed", [])) or not facts.get("personas") or not facts.get("leads"):
             facts = self.line.later(client.discover(door, session, self.line.world, 90)).result(120)
         return facts
 

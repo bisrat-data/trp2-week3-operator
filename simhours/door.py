@@ -42,7 +42,8 @@ class Door:
         os.chmod(path, 0o600)               # it holds the run's key; it is never committed (.gitignore)
         self.db.executescript("""PRAGMA journal_mode=WAL;
           CREATE TABLE IF NOT EXISTS answers(kind TEXT, id TEXT, answer TEXT, at REAL, PRIMARY KEY(kind,id));
-          CREATE TABLE IF NOT EXISTS sessions(run_id TEXT PRIMARY KEY, input TEXT, at REAL, stopped TEXT);""")
+          CREATE TABLE IF NOT EXISTS sessions(run_id TEXT PRIMARY KEY, input TEXT, at REAL, stopped TEXT);
+          CREATE TABLE IF NOT EXISTS letters(note TEXT PRIMARY KEY, letter TEXT, at REAL, done INT DEFAULT 0);""")
         self.brain, self.tasks = brain, {}
 
     # ---------- once only ----------
@@ -107,6 +108,8 @@ class Door:
             s = self.session()
             if s and s["stopped"]:
                 return self.keep("event", note, {"event_id": event_id, "status": "ignored", "summary": "the owner stopped this agent"})
+            # On disk before anything else: a letter that comes while we still open the client is not lost when the power fails.
+            self.db.execute("INSERT OR IGNORE INTO letters(note,letter,at) VALUES(?,?,?)", (note, json.dumps([event_id, kind, virtual_now, payload or {}]), time.time()))
             self.go(note, self.work(note, event_id, kind, virtual_now, payload or {}))
         try:
             return await asyncio.wait_for(asyncio.shield(self.tasks[note]), ANSWER_WITHIN)
@@ -118,7 +121,15 @@ class Door:
             out = {"status": "ignored", "summary": "recorded only: no brain is connected yet"}
         else:
             out = await self.brain.event(self, {"id": event_id, "kind": kind, "now": now, "payload": payload})
+        self.db.execute("UPDATE letters SET done=1 WHERE note=?", (note,))
         return self.keep("event", note, {"event_id": event_id, **out})
+
+    def again(self):
+        """After a restart: letters of this run that nobody finished, oldest first."""
+        s = self.session()
+        for note, letter in self.db.execute("SELECT note, letter FROM letters WHERE done=0 AND note LIKE ? ORDER BY at", (f"{s['run_id']}/%",)).fetchall() if s and not s["stopped"] else []:
+            if note not in self.tasks:
+                self.go(note, self.work(note, *json.loads(letter)))
 
     def status(self):
         s = self.session()

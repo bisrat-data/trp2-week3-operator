@@ -242,3 +242,43 @@ def test_one_slow_call_does_not_end_the_line_for_the_others(tmp_path, monkeypatc
         return got, after
     got, after = asyncio.run(go())
     assert isinstance(got[0], ConnectionError) and all(isinstance(x, dict) for x in got[1:]) and after["ok"]
+
+
+@pytest.mark.parametrize("cut", [False, True])
+def test_letters_that_come_while_the_client_is_still_opening(tmp_path, monkeypatch, cut):
+    """The line is bad, and letters arrive meanwhile. With `cut` the power fails too, before the client was read. Nothing is lost, and nobody who said stop gets a first email."""
+    from simhours import client_office, door as d
+    monkeypatch.setattr(d, "ANSWER_WITHIN", 0.3)
+    w = PracticeWorld()
+    w.bad_line = 14
+    url = rehearse.serve(w)
+
+    async def go():
+        office = client_office.ClientOffice(read_for=1)
+        door = d.Door(tmp_path, office)
+        given = {"run_id": "r", "client_name": "Bridge Tools", "brief": "", "goal": {"text": "g", "measure": "m"}, "products": [], "virtual_now": rehearse.when(0),
+                 "world": {"mcp_url": url, "operator_token": "t", "expires_at": ""}}
+        await door.start_session(**given)
+        assert not office.ready.is_set(), "the test must deliver while the client is still opening"
+        first = [await door.deliver(f"L{n}", "mail.received", rehearse.when(day), p) for n, (day, _, p) in enumerate(rehearse.LETTERS[:5])]
+        assert {a["status"] for a in first} == {"deferred"}
+        if cut:
+            for x in [*door.tasks.values(), office.quiet_loop]:
+                x and x.cancel()
+            office = client_office.ClientOffice(read_for=1)
+            door = d.Door(tmp_path, office)
+            await office.resume(door)
+        for _ in range(300):
+            await asyncio.sleep(0.1)
+            if office.ready.is_set() and not door.db.execute("SELECT count(*) FROM letters WHERE done=0").fetchone()[0]:
+                break
+        await asyncio.sleep(2)          # time for the quiet work
+        await door.stop("s1", "over", rehearse.when(6))
+        w.halted = True
+    asyncio.run(go())
+    names = [(t, a.get("to") or a.get("person_id")) for t, a in w.writes]
+    assert ("crm_record_opt_out", "b1_ops") in names and ("world_channel_send", "b1_ops") not in names
+    assert not [m for m in w.mails() if m["payload"]["subject"].startswith("A question for")], "everybody wrote first, so nobody gets a cold email"
+    assert {m["to"] for m in w.mails()} == {"a1_cto", "d1_ceo", "b1_dev", "c1_sec"}
+    assert len(w.of("crm_submit_delivery_order")) == 1
+    assert w.reads.count("policy_list") <= 2, "a page that was read once is not read again"
