@@ -7,9 +7,9 @@ from simhours import client, rehearse
 from simhours.practice_world import PAGES, PracticeWorld
 
 
-def run(tmp_path, power_cut=None, **kw):
+def run(tmp_path, power_cut=None, letters=rehearse.LETTERS, **kw):
     w = PracticeWorld(**kw)
-    answers = asyncio.run(rehearse.play(tmp_path, w, rehearse.serve(w), gap=0.6, power_cut=power_cut))
+    answers = asyncio.run(rehearse.play(tmp_path, w, rehearse.serve(w), gap=0.6, power_cut=power_cut, letters=letters))
     return w, answers
 
 
@@ -282,3 +282,42 @@ def test_letters_that_come_while_the_client_is_still_opening(tmp_path, monkeypat
     assert {m["to"] for m in w.mails()} == {"a1_cto", "d1_ceo", "b1_dev", "c1_sec"}
     assert len(w.of("crm_submit_delivery_order")) == 1
     assert w.reads.count("policy_list") <= 2, "a page that was read once is not read again"
+
+
+def test_we_wait_for_a_slow_answer_and_the_order_is_placed(tmp_path):
+    """Practice run 3: the owner needs about 22 seconds for an answer. We hung up after 20, heard nothing, and the order was never placed."""
+    from simhours import client_office, door as d
+    w = PracticeWorld()
+    w.thinks = 22
+    url = rehearse.serve(w)
+
+    async def go():
+        office = client_office.ClientOffice(read_for=3)
+        door = d.Door(tmp_path, office)
+        await door.start_session("r", client_name="Bridge Tools", goal={"text": "g", "measure": "m"}, products=[], virtual_now=rehearse.when(0), world={"mcp_url": url, "operator_token": "t", "expires_at": ""})
+        day, _, p = rehearse.LETTERS[0]
+        first = await door.deliver("L0", "mail.received", rehearse.when(day), p)
+        for _ in range(140):
+            await asyncio.sleep(1)
+            if w.of("crm_submit_delivery_order") and len(set(w.asked)) >= 5 and office.engine.db.get("client_rules")[-1:]:
+                break
+        rules = office.engine.db.get("client_rules")
+        await door.stop("s1", "over", rehearse.when(2))
+        w.halted = True
+        return first, rules
+    asyncio.run(go())
+    assert len(w.of("crm_submit_delivery_order")) == 1
+    assert w.asked == list(dict.fromkeys(w.asked)), "a question whose answer we got is not asked again"
+
+
+def test_an_email_never_offers_a_time_that_is_over(tmp_path):
+    w, _ = run(tmp_path, letters=[(3.0, "mail", {"from_person": "a1_cto", "lead_id": "a1", "subject": "Hi", "body": "This sounds interesting. Tell me more."})])
+    text = w.mails("a1_cto")[-1]["payload"]["text"]
+    assert "day 5 at 14:00" in text and "day 1 " not in text and "day 3 " not in text, text
+
+
+def test_the_business_name_comes_from_the_pages():
+    pages = {k: {"title": v[0], "text": v[1]} for k, v in PAGES.items()}
+    plain = client.plain_reader(pages)
+    out, _ = client.checked({"business": "Checked Plans sales team (business name not stated on the pages)"}, plain, pages)
+    assert out["business"] == "Bridge Tools Ltd."

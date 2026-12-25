@@ -10,7 +10,6 @@ import json
 import pathlib
 import re
 import shutil
-import time
 
 import yaml
 
@@ -25,75 +24,87 @@ QUESTIONS = ["Which rules do you follow that are not written in the policy pages
              "Which prices, pages or promises are out of date, and is there a customer we must treat in a special way?"]
 
 
-async def discover(door, session, world, seconds=48):
-    """Everything we can learn before the first letter. What was read once is kept on disk at once, so a second try asks only for the rest.
-    Reading goes one call after the other: in practice run 2 many calls at the same time made the line fail, and each try began from zero."""
-    folder = door.folder(session["run_id"]) / "client"
-    folder.mkdir(exist_ok=True)
-    known = json.loads((folder / "facts.json").read_text()) if (folder / "facts.json").exists() else {"pages": {}, "said": []}
-    known.setdefault("asked", [])
-    end = time.monotonic() + seconds
+async def discover(door, session, world, seconds=48, busy=lambda: False):
+    """Everything we can learn from the client: first the pages, then the people. Answers what is known after `seconds`.
+    The rest goes on behind it, one call after the other, and steps back while a letter is waiting (`busy`). Each piece is on disk
+    at once, so a second try asks only for the rest. In practice run 2 many calls at the same time made each try begin from zero,
+    and in practice run 3 we hung up after 20 seconds, while the owner needs about 22 for an answer."""
+    work = getattr(world, "reading", None)
+    if work is None or work.done():
+        folder = door.folder(session["run_id"]) / "client"
+        folder.mkdir(exist_ok=True)
+        known = json.loads((folder / "facts.json").read_text()) if (folder / "facts.json").exists() else {"pages": {}, "said": []}
+        known.setdefault("asked", [])
+        world.known = known
+        work = world.reading = asyncio.create_task(learn(door, session, world, folder, known, busy))
+    done, _ = await asyncio.wait([work], timeout=seconds)
+    if not done:
+        door.record("events", {"note": "not everything was read before the first letter; it goes on", "pages": len(world.known["pages"]), "answers": len(world.known["asked"])})
+    elif work.exception():
+        door.record("events", {"note": f"reading the client failed: {work.exception()!r}"[:300]})
+    return world.known
 
+
+async def learn(door, session, world, folder, known, busy):
     def keep():
         (folder / "facts.new").write_text(json.dumps(known, ensure_ascii=False, indent=1))
         (folder / "facts.new").rename(folder / "facts.json")
 
-    async def get(tool, **args):
-        for _ in range(6):
-            if time.monotonic() > end:
+    def over():
+        s = door.session()
+        return bool(not s or s["stopped"] or s["run_id"] != session["run_id"])
+
+    async def get(tool, wanted, seconds=15, tries=8, **args):
+        """Asks until the wanted field is there. A run that is over asks nothing more."""
+        for n in range(tries):
+            if over():
                 break
             try:
-                return response(await world.call(tool, args, writes=False, tries=1, alone=False, seconds=None if tool == "ask_person" else 10))
+                got = response(await world.call(tool, args, writes=False, tries=1, alone=False, seconds=seconds))
+                if wanted is None or got.get(wanted):
+                    return got
             except ConnectionError:
-                await asyncio.sleep(0.5)
+                pass
             except Exception as x:
                 door.record("events", {"note": f"{tool} said no: {str(x)[:200]}", "args": args})
-                break
+            await asyncio.sleep(min(0.5 * (n + 1), 3))
         return {}
 
-    async def read():
-        if not known.get("personas"):
-            known["personas"] = (await get("view")).get("personas", [])
-        if not known.get("leads"):
-            known["leads"] = (await get("crm_list_leads")).get("leads", [])
-        if not known.get("channels"):
-            known["channels"] = (await get("world_channel_list")).get("channels", [])
-        keep()
-        if not known.get("listed"):
-            known["listed"] = (await get("policy_list")).get("pages", [])
-        for p in known["listed"]:
-            if p["id"] not in known["pages"]:
-                page = (await get("policy_read", page_id=p["id"])).get("page") or {}
-                if page.get("text"):
-                    known["pages"][p["id"]] = {"title": p.get("title"), "updated": p.get("updated"), "text": page["text"]}
-                    keep()
-
-    async def ask(who, q):
-        said = spoken(await get("ask_person", persona_id=who, question=q))
-        if said:
-            known["asked"].append([who, q])
-            if not any(x["who"] == who and x["said"] == said for x in known["said"]):
-                known["said"].append({"who": who, "said": said})
+    async def fill(name, tool, field):
+        if not known.get(name):
+            known[name] = (await get(tool, field)).get(field, [])
             keep()
 
-    def inside():
-        """The client's own people: everybody who does not work for a company on the list of prospects."""
-        firms = {x["company"].lower() for x in known["leads"]}
-        if firms and known["personas"]:
-            return [p["id"] for p in known["personas"] if p["display_name"].rpartition(", ")[2].lower() not in firms]
-        return sorted({c["owner"].removeprefix("person:") for c in known["channels"] if c.get("mode") == "group" and str(c.get("owner", "")).startswith("person:")})
-
-    async def all_():
-        await read()
-        known["inside"] = inside()
-        await asyncio.gather(*(ask(w, q) for q in QUESTIONS for w in known["inside"] if [w, q] not in known["asked"]))      # two at a time, see World.side
-
-    try:
-        await asyncio.wait_for(all_(), seconds)
-    except asyncio.TimeoutError:
-        door.record("events", {"note": "not everything was read before the first letter", "pages": len(known["pages"]), "answers": len(known["asked"])})
+    for name, tool, field in (("personas", "view", "personas"), ("leads", "crm_list_leads", "leads"), ("channels", "world_channel_list", "channels"), ("listed", "policy_list", "pages")):
+        await fill(name, tool, field)
+    for p in known["listed"]:
+        if p["id"] not in known["pages"]:
+            page = (await get("policy_read", "page", page_id=p["id"])).get("page") or {}
+            if page.get("text"):
+                known["pages"][p["id"]] = {"title": p.get("title"), "updated": p.get("updated"), "text": page["text"]}
+                keep()
+    known["inside"] = inside(known)
     keep()
-    return known
+    for q in QUESTIONS:
+        for who in known["inside"]:
+            while busy() and not over():
+                await asyncio.sleep(0.5)
+            if [who, q] in known["asked"] or over():
+                continue
+            said = spoken(await get("ask_person", None, seconds=None, tries=3, persona_id=who, question=q))
+            if said:
+                known["asked"].append([who, q])
+                if not any(x["who"] == who and x["said"] == said for x in known["said"]):
+                    known["said"].append({"who": who, "said": said})
+                keep()
+
+
+def inside(known):
+    """The client's own people: everybody who does not work for a company on the list of prospects."""
+    firms = {x["company"].lower() for x in known["leads"]}
+    if firms and known["personas"]:
+        return [p["id"] for p in known["personas"] if p["display_name"].rpartition(", ")[2].lower() not in firms]
+    return sorted({c["owner"].removeprefix("person:") for c in known["channels"] if c.get("mode") == "group" and str(c.get("owner", "")).startswith("person:")})
 
 
 def spoken(got):
@@ -145,7 +156,10 @@ def checked(got, plain, pages):
             notes.append(f"product {p.get('id')} or its price is not in the pages")
     evidence = [x for x in got.get("evidence") or [] if str(x.get("id")) in text and squeeze(x.get("text")).rstrip(".") in low and len(str(x.get("text"))) > 9]
     notes += [f"evidence {x.get('id')} is not word for word" for x in got.get("evidence") or [] if x not in evidence]
-    out = {**plain, **{k: got[k] for k in ("business", "orders_need_yes", "extra_rules") if got.get(k)}}
+    out = {**plain, **{k: got[k] for k in ("orders_need_yes", "extra_rules") if got.get(k)}}
+    name = str(got.get("business") or "")
+    if plain["business"] == "our client" and name and squeeze(name) in squeeze(" ".join([text, *(str(p.get("title")) for p in pages.values())])):
+        out["business"] = name                 # a name counts only when it stands in the pages; practice run 3 signed with a remark of the model
     out["products"] = products + [p for p in plain["products"] if p["id"] not in {x["id"] for x in products}]
     out["evidence"] = evidence + [x for x in plain["evidence"] if x["id"] not in {e["id"] for e in evidence}]
     out["not_supported"] = list(dict.fromkeys([str(x) for x in got.get("not_supported") or []] + plain["not_supported"]))
@@ -168,6 +182,7 @@ def understand(facts, agent, cache):
     pack.add("event", json.dumps(given, ensure_ascii=False, indent=1), 20000, untrusted=True)
     try:
         got, usage = models.ask(agent, pack)
+        got = json.loads(json.dumps(got, ensure_ascii=False).replace("‹", "<").replace("›", ">"))      # the pack writes < and > in another way
         out, notes = checked(got, plain, pages)
     except models.ModelError as x:
         return {**plain, "notes": [f"the model failed, read without AI: {str(x)[:150]}"]}, {}
@@ -258,5 +273,8 @@ def build(folder, facts, know, at):
 def rule_lines(facts, know):
     """What the conversation agent may read: the written rules, and what the people said. Newest last."""
     lines = [p["text"] for k, p in facts["pages"].items() if "rule" in (k + str(p.get("title"))).lower()]
-    lines += [f"{s['who']} (our side) said: {s['said']}" for s in facts["said"]]
-    return lines
+    return lines + said_lines(facts)
+
+
+def said_lines(facts):
+    return [f"{s['who']} (our side) said: {s['said']}" for s in facts["said"]]

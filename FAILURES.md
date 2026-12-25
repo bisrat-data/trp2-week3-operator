@@ -173,6 +173,20 @@ The tests of this section failed on the code of run 2 (commit 572862d) and pass 
 
 **Why our tests missed it:** each test started with an empty folder. Nobody had tested a second run.
 
+## What practice run 3 in Sim Hours showed
+
+Run 3 scored 85 of 100. The AI read and answered all letters. Six of seven cases were right.
+
+| What went wrong | Cause | Now |
+|---|---|---|
+| A customer ordered a pilot, and the order was never placed | Before an order we ask the client's owner about the start week. An answer needs 21 to 27 seconds. We had set the limit to 20 seconds after run 2, so we hung up each time. All 11 questions in the recording ended like this, although the owner had answered | We wait up to 60 seconds. The first questions go one after the other, and the rest goes on behind the letters |
+| Emails were signed "(business name not stated on the pages)" | The model wrote a remark instead of a name, and nobody checked it | The name must stand in the client's pages. Else code reads it there |
+| An email on day 3 offered a call on day 1 | Nobody looked at the day of a free time | Only times from the next day on are offered |
+
+The tests of this section failed on the code of run 3 (commit 9e52f83) and pass now: `test_we_wait_for_a_slow_answer_and_the_order_is_placed`, `test_the_business_name_comes_from_the_pages`, `test_an_email_never_offers_a_time_that_is_over`.
+
+**What we learned:** the 20 seconds were our own repair for run 2. We had the times of run 1 (21 to 27 seconds) in a file and did not look at them.
+
 ## Failures we found while building
 
 | What went wrong | How we saw it | What changed | Case |

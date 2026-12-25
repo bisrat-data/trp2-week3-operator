@@ -54,7 +54,22 @@ class ClientOffice(Office):
         """The client's people are asked BEFORE the first letter. In the first practice run we asked too late and lost half of that mark."""
         self.reset(session["run_id"])
         self.line = await asyncio.to_thread(self.line_of, door, session)
-        self.facts = await asyncio.wrap_future(self.line.later(client.discover(door, session, self.line.world, self.read_for)))
+        self.facts = await asyncio.wrap_future(self.line.later(client.discover(door, session, self.line.world, self.read_for, self.is_busy)))
+
+    def is_busy(self):
+        """A letter waits, and the client is open: then the questions to the client's people step back."""
+        return self.wanted > 0 and self.ready.is_set()
+
+    def hear(self, door, session):
+        """What the client's people said after the opening also counts from now on."""
+        f = door.folder(session["run_id"]) / "client" / "facts.json"
+        if not f.exists():
+            return
+        rules = self.engine.db.get("client_rules", [])
+        new = [x for x in client.said_lines(json.loads(f.read_text())) if x not in rules]
+        if new:
+            self.engine.db.put("client_rules", rules + new)
+            trace.write(self.engine.db, self.engine.now, "onboarding", action="heard more", reason="; ".join(new)[:500])
 
     def reset(self, run_id):
         if self.run_id != run_id:
@@ -124,7 +139,7 @@ class ClientOffice(Office):
         f = folder / "client" / "facts.json"
         facts = json.loads(f.read_text()) if f.exists() else {}
         if not facts.get("pages") or len(facts["pages"]) < len(facts.get("listed", [])) or not facts.get("personas") or not facts.get("leads"):
-            facts = self.line.later(client.discover(door, session, self.line.world, 90)).result(120)
+            facts = self.line.later(client.discover(door, session, self.line.world, 90, self.is_busy)).result(120)
         return facts
 
     # ---------- letters ----------
@@ -139,6 +154,7 @@ class ClientOffice(Office):
 
     def _event(self, door, e):
         eng = self.engine
+        self.hear(door, door.session())
         now = max(utc(e["now"]), eng.now)
         if e["kind"] == "tick":
             type, payload = "day.started", e["payload"]

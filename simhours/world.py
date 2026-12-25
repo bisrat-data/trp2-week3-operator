@@ -22,7 +22,7 @@ class World:
     """One line to the world that stays open. In the first practice run every call opened a new line, and about half of
     them needed 20 seconds more for it. Now a line that does not open in 5 seconds is tried again."""
 
-    TIMEOUT = 20
+    TIMEOUT = 60       # the client's people need about 22 seconds for an answer, and other calls wait in line behind them
 
     def __init__(self, door, session):
         self.door, self.run_id, self.at = door, session["run_id"], session["input"]["world"]

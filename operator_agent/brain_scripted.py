@@ -110,7 +110,7 @@ def as_client_conversation(d, note):
         out.update(wants_call=True, message=out["message"] or say("Thank you for your message."), intent=out["intent"] if out["order"] else "wants_call")
     if "price" in low or "cost" in low:
         out.update(intent="asks_price", message=say(f"The price is {{{{PRICE:{d['all_products'][0]['id']}}}}}."))
-    out["message"] = out["message"] or say(f"{claims[0]['text']} [{claims[0]['id']}]", "Would a short call help?")
+    out["message"] = out["message"] or say(f"{claims[0]['text']} [{claims[0]['id']}]", "Would {{SLOTS}} suit you for a short call?")
     return out
 
 

@@ -28,6 +28,7 @@ class PracticeWorld:
         self.stage = {i: "new" for i in LEADS}
         self.stopped_people, self.bookings, self.calendar_down, self.discounts, self.halted = set(), {}, calendar_down, set(discounts), False
         self.order_state, self.slow = "accepted", None
+        self.thinks, self.one_at_a_time = 0, asyncio.Lock()
         self.bad_line = 0                      # so many reading calls fail, like in practice run 2
         self.price, self.start_says, self.people_down = 300000, start_says, people_down
         self.server = self._server()
@@ -94,6 +95,9 @@ class PracticeWorld:
 
         @tool
         async def ask_person(persona_id: str, question: str) -> dict:
+            if w.thinks:                       # like the real owner: about 22 seconds, one question at a time
+                async with w.one_at_a_time:
+                    await asyncio.sleep(w.thinks)
             if w.slow:
                 await asyncio.sleep(5 if question == w.slow else 1.8 if "wait a little" in question else 0)
             w.asked.append((persona_id, question))

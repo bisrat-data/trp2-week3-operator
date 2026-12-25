@@ -26,6 +26,11 @@ def unsigned(body):
     return "\n\n".join(parts)
 
 
+def day_of(s):
+    m = re.search(r"\bd(\d+)\b", s.replace("-", " "))
+    return int(m.group(1)) if m else None
+
+
 def slot_name(s):
     """p-d3-1000 -> day 3 at 10:00. A real date is written as a date."""
     m = re.search(r"d(\d+)-(\d\d)(\d\d)$", s)
@@ -182,7 +187,7 @@ class ClientEngine(Engine):
     # ---------- letters ----------
     def extra(self, e):
         if e["type"] in ("mail.received", "mail.unanswered", "owner.answered"):
-            free = context.free_slots(self.db, self.reg, self.now, n=5, company=e["company"])
+            free = self.look_ahead(context.free_slots(self.db, self.reg, self.now, n=50, company=e["company"]))[:5]
             if self.call_of(e["company"]) or e["payload"].get("wants_call"):
                 return {"call": "Code books the call and adds the time to your email. Do not offer a time and do not ask about a time."}
             return {"free_call_times": {s: context.slot_words(self.db, s) for s in free}}
@@ -190,6 +195,10 @@ class ClientEngine(Engine):
 
     def call_of(self, company):
         return self.db.val("SELECT count(*) FROM actions WHERE kind='book_call' AND company=? AND status NOT IN ('blocked','cancelled')", company)
+
+    def look_ahead(self, free):
+        """Free times from today on; day numbers count from the first day. In practice run 3 an email on day 3 offered day 1."""
+        return [s for s in free if day_of(s) is None or day_of(s) > self.week_day()]
 
     def offered(self, company):
         return context.free_slots(self.db, self.reg, self.now, n=50)
@@ -217,12 +226,16 @@ class ClientEngine(Engine):
         """A number that our own people said (a week, a limit) may stand in the answer to that question."""
         weeks = re.findall(r"\bweek[- ]\d+", "\n".join(self.db.get("client_rules", [])), re.I)
         body, called = unsigned(str(o["message"]["body"])), o.get("wants_call") or self.call_of(e["company"])
-        if called:                             # an email never offers times next to "your call is booked"
+        ahead = self.look_ahead(context.free_slots(self.db, self.reg, self.now, n=50, company=e["company"]))[:2]
+        if called or not ahead:                # an email never offers times next to "your call is booked", and never a time that is over
             body = re.sub(r"[^.?!\n]*\{\{SLOTS\}\}[^.?!\n]*[.?!]?", "", body)
         for word, wanted in (("{{CALL}}", o.get("wants_call")), ("{{ORDER}}", self.valid_order(o))):
             body = body.replace(word, "").rstrip() + (f"\n\n{word}" if wanted else "")
         o = {**o, "message": {**o["message"], "body": body}}
-        return {**super().email(e, agent, o), "said": "\n".join([str(e["payload"].get("owner_said") or ""), *weeks])}
+        made = super().email(e, agent, o)
+        if made.get("slots") is not None:
+            made["slots"] = ahead
+        return {**made, "said": "\n".join([str(e["payload"].get("owner_said") or ""), *weeks])}
 
     def price_open(self, e, o):
         """The entry they want to order, when we told them a lower price before. They must agree to today's price first."""
@@ -344,10 +357,7 @@ class ClientEngine(Engine):
 
     def best_slot(self, free):
         """The first free time that is at least a day away; day numbers count from the first day of the run."""
-        today = self.week_day()
-        num = lambda s: int(m.group(1)) if (m := re.search(r"\bd(\d+)\b", s.replace("-", " "))) else None  # noqa: E731
-        later = [s for s in free if num(s) is None or num(s) > today]
-        return (later or free or [None])[0]
+        return (self.look_ahead(free) or free or [None])[0]
 
     def week_day(self):
         return (dt.date.fromisoformat(self.now[:10]) - dt.date.fromisoformat(self.db.get("started")[:10])).days

@@ -179,7 +179,7 @@ class MarketWorld:
         """The same question to everybody on the client's side, at the same time. Nobody there: an empty list. Nobody reached: ServiceDown."""
         def one(p):
             try:
-                r = self.call("ask_person", writes=True, alone=False, persona_id=p["id"], question=question[:500])
+                r = self.call("ask_person", writes=True, alone=False, tries=2, persona_id=p["id"], question=question[:500])
                 return f"{p['name']} ({p['role']}): {r.get('reply') or r}"
             except (ServiceDown, Refused) as x:
                 return x

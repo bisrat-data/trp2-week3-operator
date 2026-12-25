@@ -30,6 +30,8 @@
 16. **The relay stops a second copy only on the same computer.** It cannot see one that runs on another computer.
 17. **When the AI limit is reached, letters wait.** Clear stops and price changes still work, but nobody answers a question until the limit ends.
 18. **The steadier line to Sim Hours is tested only on our copy.** That many calls at the same time slowed practice run 2 is our reading of the record, not a proof ([FAILURES](FAILURES.md)).
+19. **When nobody on the client's side answers about a start week, the order is not placed.** After three tries it goes to the owner with the reason. A customer who ordered then waits.
+20. **Sim Hours also measures what our emails earn for their cost.** We do not reach that target. We do not know its exact rule, and we send no extra emails or public posts to improve it.
 
 ## Note to the owner
 
