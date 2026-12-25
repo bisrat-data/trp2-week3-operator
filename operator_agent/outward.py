@@ -41,6 +41,10 @@ class ServiceDown(Exception):
     """A service failed or gave no clear answer. The action may or may not have happened."""
 
 
+class Refused(Exception):
+    """A service understood us and said no. Asking the same thing again gives the same no."""
+
+
 class S(TypedDict, total=False):
     key: str
     next: str
@@ -235,6 +239,12 @@ class Outward:
                 receipt = self.world.do(row["kind"], use, a, subject, text, self.now)
         except ServiceDown as x:
             self.down(row, key, x)
+            return {}
+        except Refused as x:                                     # for example: the slot is taken, or the mail service knows a stop sign that we do not
+            with self.db.tx():
+                self.set(key, "blocked")
+                self.say(row, "policy", "the service refused it", str(x)[:300])
+                self.db.put("tell_owner", self.db.get("tell_owner", []) + [f"{self.now[:16]} {row['kind']} for {row['company']} was refused: {str(x)[:150]}"])
             return {}
         crash_point("after_send")
         with self.db.tx():
