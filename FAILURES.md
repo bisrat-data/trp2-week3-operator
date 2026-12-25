@@ -136,6 +136,8 @@ The first Sim Hours practice run was only for looking, and it scored 39 of 100. 
 
 **A rule of the client that we had read but not enforced.** Their brief says: check with the Ops Lead and the Finance Controller before a pilot start date is committed. We asked them a general question at the start, but nothing stopped an order for a week that they had not agreed. Test `start-week-checked`: 0 of 5 before (`evals/results/before-start-week/`), 5 of 5 now. The order now waits until our people were asked about that week. If they say no, nothing is ordered and the customer hears which week is possible. If nobody can say, the order goes out with a "requested" week, and the team is asked to confirm it.
 
+**Ctrl+C did not stop the relay.** On 25 December at 14:26 it said "line lost, calling again" and went on. An old relay could then answer Sim Hours in place of the new one. Now Ctrl+C ends it at once, and a second relay on the same computer refuses to start and shows how to stop the first (`tests/test_relay.py`). It cannot see a relay on another computer.
+
 Not proven yet: how the claude program names a cut-off answer in a real case. The code reads its `stop_reason`, and the check of the needed fields works without it.
 
 ## Failures we found while building

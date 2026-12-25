@@ -8,9 +8,12 @@ Run:  python -m simhours.relay            (SIMHOURS_OPERATOR_RELAY_KEY must be s
       python -m simhours.relay --check    (only tests the key)
 """
 import asyncio
+import fcntl
 import json
 import logging
 import os
+import pathlib
+import signal
 import sys
 import time
 
@@ -20,7 +23,7 @@ from mcp.client.streamable_http import streamable_http_client
 
 from operator_agent import models
 from simhours.backoff import HttpWatch, wait_seconds
-from simhours.door import Door
+from simhours.door import HOME, Door
 from simhours.client_office import ClientOffice
 from simhours.world import Recorder
 
@@ -168,7 +171,43 @@ async def check(key):
     print("key accepted" if r.status_code == 200 else f"HTTP {r.status_code}: key NOT accepted")
 
 
+def other_relays():
+    """Numbers of the relay programs that already run on this computer, also older versions of this file."""
+    found = []
+    for f in pathlib.Path("/proc").glob("[0-9]*/cmdline"):
+        try:
+            words = f.read_bytes().decode(errors="replace").split("\0")
+        except OSError:
+            continue
+        if int(f.parent.name) != os.getpid() and "simhours.relay" in words and "python" in words[0] and "--check" not in words:
+            found.append(int(f.parent.name))
+    return sorted(found)
+
+
+def only_one():
+    """Two relays on one key share the letters: an old one could answer in place of the new one. So the second does not start."""
+    others = other_relays()
+    if others:
+        raise SystemExit("Another relay is still running, so this one does not start.\nStop the old one with this command, then start again:\n\n    kill -9 " + " ".join(map(str, others)) + "\n")
+    HOME.mkdir(parents=True, exist_ok=True)
+    lock = open(HOME / "relay.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)       # for two that start in the same second; the computer frees it when we end
+    except OSError:
+        raise SystemExit("Another relay is just starting, so this one does not start.") from None
+    return lock
+
+
+def hang_up(name):
+    """Ctrl+C. The library turned a normal cancel into a lost line, and we called again. So we end at once: every step is
+    in the books before it is done, and after a new start the work goes on from there."""
+    print(f"\nRELAY STOPPED ({name}). No letter is answered now. If a run is open, start the relay again soon.", flush=True)
+    os._exit(0)
+
+
 async def main(key):
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        asyncio.get_running_loop().add_signal_handler(sig, hang_up, sig.name)
     if "--look-only" in sys.argv:
         return await Relay(Door(brain=Recorder())).run(key)
     if models.provider() == "scripted":
@@ -186,4 +225,8 @@ if __name__ == "__main__":
         raise SystemExit("SIMHOURS_OPERATOR_RELAY_KEY is not set")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx2").setLevel(logging.WARNING)
-    asyncio.run(check(key) if "--check" in sys.argv else main(key))
+    if "--check" in sys.argv:
+        asyncio.run(check(key))
+    else:
+        lock = only_one()
+        asyncio.run(main(key))
