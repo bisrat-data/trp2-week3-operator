@@ -33,7 +33,9 @@ class World:
 
     async def tools(self):
         got = await self._with(lambda s: s.list_tools())
-        rows = [{"name": t.name, "description": t.description, "input_schema": getattr(t, "input_schema", None) or getattr(t, "inputSchema", None)} for t in got.tools]
+        rows = [{"name": t.name, "description": t.description, "input_schema": getattr(t, "input_schema", None) or getattr(t, "inputSchema", None),
+                 "output_schema": getattr(t, "output_schema", None) or getattr(t, "outputSchema", None),
+                 "annotations": t.annotations.model_dump(exclude_none=True) if getattr(t, "annotations", None) else {}} for t in got.tools]
         (self.door.folder(self.run_id) / "tools.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
         return rows
 
@@ -69,8 +71,23 @@ def _text(r):
     return {}
 
 
+LOOKS = ("view", "get", "list", "read", "search", "find", "status", "show")
+NOT_A_LOOK = ("send", "ask", "post", "request", "place", "order_create", "book", "cancel", "reset", "mark", "report", "set", "update", "delete", "submit", "start", "stop")
+
+
+def only_looks(tool):
+    """True for a tool that reads, by its own label or by its name, and that needs no input. When in doubt: False."""
+    notes, words = tool.get("annotations") or {}, tool["name"].lower().split("_")
+    if (tool.get("input_schema") or {}).get("required"):
+        return False
+    hint = next((notes[k] for k in ("readOnlyHint", "read_only_hint") if k in notes), None)
+    if hint is not None:
+        return bool(hint)
+    return any(w in LOOKS for w in words) and not any(w in NOT_A_LOOK for w in words)
+
+
 class Recorder:
-    """The first brain: it only looks and writes down. It lists the tools and never writes to the world."""
+    """The first brain: it only looks and writes down. It lists the tools, opens the ones that only read, and never writes to the world."""
 
     async def open_session(self, door, session):
         world = World(door, session)
@@ -78,6 +95,11 @@ class Recorder:
             try:
                 tools = await world.tools()
                 door.record("events", {"note": "tools listed", "names": [t["name"] for t in tools]})
+                for t in filter(only_looks, tools):
+                    try:
+                        await world.call(t["name"], {}, writes=False, tries=2)        # the answer is saved in calls.jsonl
+                    except ConnectionError as x:
+                        door.record("events", {"note": f"looking at {t['name']} failed: {x}"})
                 return
             except Exception as x:
                 door.record("events", {"note": f"tools/list failed: {type(x).__name__}: {str(x)[:200]}", "try": n})

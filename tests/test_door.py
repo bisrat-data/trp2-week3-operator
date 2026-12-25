@@ -104,3 +104,51 @@ def test_relay_answers_a_letter_that_comes_twice_once(tmp_path):
         assert b.calls == 1 and sent[0]["output"] == sent[1]["output"] and sent[2]["output"]["contract"] == "operator"
         json.dumps(sent)
     asyncio.run(go())
+
+
+SERVER = """
+import sys
+from mcp.server import MCPServer
+s = MCPServer("world")
+@s.tool()
+def market_view() -> dict:
+    "Look at the market."
+    return {"teams": ["a"], "access_token": "swre" + "lay.v1.aa.bb", "note": "use swre" + "lay.v1.aa.bb"}
+@s.tool()
+def mail_send(to: str) -> dict:
+    "Send."
+    raise SystemExit("must never be called")
+@s.tool()
+def practice_reset() -> dict:
+    "Start again."
+    raise SystemExit("must never be called")
+s.run("streamable-http", port=int(sys.argv[1]))
+"""
+
+
+def test_first_run_looks_and_never_writes(tmp_path):
+    """The recorder against a real MCP server: it saves the tool list, opens what only reads, and the file for the chat has no key."""
+    import socket
+    import subprocess
+    import sys
+
+    from scripts.pack_recording import pack
+    from simhours.world import Recorder
+    with socket.socket() as k:
+        k.bind(("127.0.0.1", 0))
+        port = k.getsockname()[1]
+    server = subprocess.Popen([sys.executable, "-c", SERVER, str(port)], stderr=subprocess.DEVNULL)
+    try:
+        async def go():
+            box = d.Door(tmp_path, Recorder())
+            await box.start_session("r1", brief="sell", goal={}, world={"mcp_url": f"http://127.0.0.1:{port}/mcp", "operator_token": "secret-1"}, virtual_now="2027-01-04T06:00:00Z")
+            await asyncio.wait_for(box.tasks["open:r1"], 40)
+            await box.deliver("e1", "tick", "2027-01-04T06:00:00Z", {})
+        asyncio.run(go())
+    finally:
+        server.kill()
+    text = pack(tmp_path / "r1")
+    got = json.loads(text)
+    assert {t["name"] for t in got["tools"]} == {"market_view", "mail_send", "practice_reset"}
+    assert [c["tool"] for c in got["calls"]] == ["market_view"] and got["calls"][0]["answer"]["teams"] == ["a"]
+    assert "secret-1" not in text and "lay.v1" not in text and len(got["events"]) >= 2
