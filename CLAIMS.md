@@ -22,11 +22,14 @@
 8. **Pilots are simulated in my own market.** The state "live" comes from my practice service, not from a real Week 2 build.
 9. **Agents do not improve their own instructions.** The brief's "dreaming" and research agents are not built.
 10. **Costs are what the model program reports,** at API prices, not what I paid.
-
 11. **A person who only says "thanks" gets no reminder.** This stops endless thank-you loops with another robot, but an interested person who writes only "thanks" can be forgotten.
 12. **A polite closing can be read as interest.** "Cheers!" and "Hmm." led to one extra friendly email in our tests. After a no this cannot happen, because code sends such a mail to the owner.
 13. **The comparison between the team and one big agent is not clean.** The two designs use different models (see [ARCHITECTURE](ARCHITECTURE.md)).
-14. **The connection to the Sim Hours tools was built from a run that only looked.** The answers of the writing tools in `simhours/practice_world.py` are a guess until a practice run has used them.
+14. **Our copy of the Sim Hours tools is partly a guess.** Practice run 2 showed how the real email, CRM and calendar tools answer. The words for a finished or failed delivery are still a guess (`simhours/practice_world.py`).
+15. **News that a call took place is only written down.** No agent acts on it.
+16. **The relay stops a second copy only on the same computer.** It cannot see one that runs on another computer.
+17. **When the AI limit is reached, letters wait.** Clear stops and price changes still work, but nobody answers a question until the limit ends.
+18. **The steadier line to Sim Hours is tested only on our copy.** What we think slowed practice run 2 is not proven ([FAILURES](FAILURES.md)).
 
 ## Note to the owner
 

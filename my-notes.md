@@ -5,6 +5,7 @@
 - **Why:** a good total can hide a bad detail. 13 calls looked great, but some customers got the same hour.
 - **One real number:** 13 booked calls were only 8 different hours (`FAILURES.md`, practice run 2).
 - **Also today:** the first Sim Hours run, only looking: 39 of 100. The agent now reads a new client's own pages before the first letter.
+- **Practice run 2 in Sim Hours:** 68 of 100, but the AI had read no letter. Our door gave the saved answers of run 1, because the letters have the same numbers in each run. A good score can hide a broken system, so we read the record and not only the score.
 
 ## 24 December
 - **What:** the first full version of the sales team: 6 agents, 18 owner rules in code, 35 pretend customers.
