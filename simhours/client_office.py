@@ -181,9 +181,10 @@ class ClientOffice(Office):
             try:
                 n = self.engine.run_due(now, limit=1, skip=skip)
             except (models.ModelError, ServiceDown) as x:       # the AI or a service is away: the letter stays open and is tried again
-                self.engine.db.run("UPDATE events SET status='new' WHERE status='running'")
+                self.engine.aside()
                 trace.write(self.engine.db, now, "model", action="not reached", reason=str(x)[:300])
-                return False
+                log.warning("AI or service not reached, the letter stays open and is tried again in a minute: %s", str(x)[:200])
+                continue
             if not n:
                 return True
         return True
@@ -200,8 +201,8 @@ class ClientOffice(Office):
                 pause = 0.1 if n else 5
             except Exception as x:
                 door.record("events", {"note": f"quiet work: {type(x).__name__}: {str(x)[:200]}"})
-                self.engine.db.run("UPDATE events SET status='new' WHERE status='running'")
-                pause = 20
+                self.engine.aside()
+                pause = 1
 
     def _one_quiet_step(self):
         n = self.engine.run_due(self.engine.now, limit=1)

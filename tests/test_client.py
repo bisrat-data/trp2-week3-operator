@@ -86,6 +86,41 @@ def test_people_not_reached_at_first(tmp_path):
     assert len(orders) == 1 and "I am checking the start week" in words and "is placed" in words
 
 
+@pytest.mark.parametrize("real,told", [("building", False), ("delivered", True)])
+def test_delivered_is_said_only_when_the_crm_says_so(tmp_path, real, told):
+    w = PracticeWorld()
+    w.order_state = real
+    letters = [rehearse.LETTERS[0], (3.0, "delivery", {"lead_id": "a1", "status": "delivered"})]
+    asyncio.run(rehearse.play(tmp_path, w, rehearse.serve(w), letters=letters, gap=2))
+    assert sum("is delivered" in m["payload"]["text"] for m in w.mails("a1_cto")) == told
+    assert any("told the customer nothing" in x["text"] for x in w.of("teamchat_post")) != told
+
+
+def test_ai_limit_in_the_middle(tmp_path, monkeypatch):
+    """The AI is away for two letters. A clear stop and a price change still work, and the open letters are answered later."""
+    from operator_agent import engine, models
+    real, away = models.ask, {"on": False}
+
+    def ask(*a, **k):
+        if away["on"]:
+            raise models.ModelError("claude: You've hit your session limit")
+        return real(*a, **k)
+    monkeypatch.setattr(models, "ask", ask)
+    aside = engine.Engine.aside
+    monkeypatch.setattr(engine.Engine, "aside", lambda self: aside(self, 3))
+    w = PracticeWorld()
+
+    async def story():
+        away["on"] = True
+        asyncio.get_running_loop().call_later(9, away.update, {"on": False})
+        return await rehearse.play(tmp_path, w, rehearse.serve(w), letters=[x for x in rehearse.LETTERS if x[0] in (1.0, 2.0, 4.0, 6.0)], gap=4)
+    answers = asyncio.run(story())
+    assert [a["status"] for a in answers[1:3]] == ["deferred", "deferred"] and w.of("crm_record_opt_out")[0]["person_id"] == "b1_ops"
+    names = [t for t, _ in w.writes]
+    assert names.index("crm_record_opt_out") < names.index("crm_submit_delivery_order"), "the stop did not wait for the AI"
+    assert len(w.of("crm_submit_delivery_order")) == 1 and w.mails("a1_cto")
+
+
 def test_discount_with_a_written_yes(tmp_path):
     w, _ = run(tmp_path, discounts=[("d1", "tool-x", 10)])
     q = w.of("crm_create_quote")

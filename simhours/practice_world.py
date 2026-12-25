@@ -25,6 +25,7 @@ class PracticeWorld:
         self.writes, self.keys, self.reads, self.asked = [], {}, [], []
         self.stage = {i: "new" for i in LEADS}
         self.stopped_people, self.bookings, self.calendar_down, self.discounts, self.halted = set(), {}, calendar_down, set(discounts), False
+        self.order_state = "accepted"
         self.price, self.start_says, self.people_down = 300000, start_says, people_down
         self.server = self._server()
 
@@ -143,7 +144,7 @@ class PracticeWorld:
 
         @tool
         def crm_get_delivery_order(order_id: str) -> dict:
-            return ok("crm_get_delivery_order", {"order_id": order_id, "status": "accepted"})
+            return ok("crm_get_delivery_order", {"order_id": order_id, "status": w.order_state})
 
         @tool
         def crm_apply_owner_policy(min_price_cents: int, min_free_company_size: int, idempotency_key: str) -> dict:

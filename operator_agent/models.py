@@ -24,6 +24,7 @@ class BadAnswer(ModelError):
     """An answer came, but it is cut off, broken or incomplete. It counts as a failure, also when the call "succeeded"."""
 
 
+LIMIT = re.compile(r"(usage|session|weekly|5-hour|rate).{0,20}limit|limit (reached|will reset)|hit your .{0,20}limit", re.I)
 FINISHED = (None, "", "end_turn", "stop_sequence", "stop")      # any other reason, for example max_tokens or length: cut off
 
 
@@ -68,6 +69,8 @@ def ask(agent, pack, attempt_note=""):
             return answer, usage
         except (ValueError, ModelError, OSError, subprocess.TimeoutExpired) as e:
             last = BadAnswer(str(e)) if isinstance(e, ValueError) else e
+            if LIMIT.search(str(e)) and not isinstance(last, BadAnswer):
+                break                                    # asking again at once does not help; the caller comes back later
             time.sleep(2)
     raise (BadAnswer if isinstance(last, BadAnswer) else ModelError)(f"no usable answer for {agent['id']}: {last}")
 

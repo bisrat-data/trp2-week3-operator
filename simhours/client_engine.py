@@ -14,6 +14,7 @@ from operator_agent.engine import Engine, plus_days
 from operator_agent.outward import Outward, ServiceDown, stage
 
 LETTERS = "('mail.received','mail.unanswered','owner.decided','owner.answered','owner.changed','discount.asked','start.asked','order.status_changed')"
+DELIVERED, FAILED = {"delivered", "live", "completed", "complete", "done"}, {"failed", "rejected", "cancelled", "canceled"}
 PRICE = re.compile(r"\{\{PRICE(?::([a-z0-9._-]+))?\}\}")
 
 
@@ -422,8 +423,7 @@ class ClientEngine(Engine):
             except Exception:
                 continue
             if state != self.db.get("order:" + oid):
-                self.db.put("order:" + oid, state)
-                self.log(e, "event", f"order {oid} is {state}", "read in the CRM", company=o["company"])
+                self.db.add_event(f"order:{oid}:{state}", "order.status_changed", self.now, o["person"], o["company"], {"order_id": oid, "state": state})
         self.log(e, "heartbeat", "acted" if lost else "nothing to do", "; ".join(lost) or "pipeline checked")
         told = self.db.get("tell_owner", [])
         if told:
@@ -432,6 +432,34 @@ class ClientEngine(Engine):
         return "checked"
 
     def on_order_status_changed(self, e, p):
-        self.log(e, "event", "order news", json.dumps(p)[:300])
-        return "noted"
+        """News about an order. A letter can be wrong or early, so only the state in the client's own CRM counts."""
+        rows = [(json.loads(o["receipt"])["order_id"], o) for o in self.db.all("SELECT * FROM actions WHERE kind='place_order' AND status='sent'")]
+        lead = p.get("lead_id") or e.get("company")
+        oid, order = next((x for x in rows if x[0] == p.get("order_id")), None) or next((x for x in rows if not p.get("order_id") and x[1]["company"] == lead), (None, None))
+        if not order:
+            self.log(e, "event", "order news", "we placed no such order: " + json.dumps(p)[:300])
+            return "not our order"
+        state = self.world.order_status(oid, self.now)["state"].lower()          # not reached: the event stays open and is tried again
+        said = str(p.get("state") or p.get("status") or "").lower()
+        self.log(e, "event", f"order {oid} is {state}", f"read in the CRM; the news said {said or 'nothing'}", company=order["company"])
+        if said and said != state and (said in DELIVERED | FAILED):
+            self.world.post(f"order:{oid}:{said}", f"News says that order {oid} is {said}, but the CRM says {state}. I told the customer nothing. Please check.")
+        if state == self.db.get("order:" + oid):
+            return "known"
+        self.db.put("order:" + oid, state)
+        body = json.loads(order["body"])
+        name, person = self.reg.product(body["product"])["name"], self.db.one("SELECT * FROM people WHERE id=?", order["person"])
+        words = f"Your {name} is delivered. Please look at it and tell us what you think." if state in DELIVERED else f"I have bad news: your {name} was not delivered as planned. A person from our team will contact you about the next step." if state in FAILED else None
+        if not words or person["opted_out"]:
+            return state
+        e.update(person=order["person"], company=order["company"])
+        with self.db.tx():
+            key = self.plan(e, 0, "send_email", "conversation", {"subject": "Your order", "purpose": "answer", "body": f"Hello {person['name'].split()[0]},\n\n{words}"})
+            if state in FAILED:
+                why = f"The order {oid} is {state}. The customer was told that a person will contact them."
+                stage(self.db, order["company"], "handed_to_owner", why, self.now, force=True)
+        if state in FAILED:
+            self.world.post(f"order:{oid}:{state}", why)
+        self.out.start(key)
+        return state
 

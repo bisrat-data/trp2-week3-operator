@@ -14,6 +14,7 @@ import datetime as dt
 import json
 import pathlib
 import re
+import time
 import sqlite3
 from typing import TypedDict
 
@@ -25,7 +26,7 @@ from operator_agent.db import DB
 from operator_agent.memory import Memory
 from operator_agent.outward import ENDS, Outward, ServiceDown, crash_point, stage
 
-STOP_WORDS = re.compile(r"\b(stop (e-?mailing|writing|contacting|sending)|unsubscribe|remove (me|us) from|take (me|us) off|"
+STOP_WORDS = re.compile(r"\b(opt (me|us) out|(i|we)( want to| would like to|'d like to| wish to)? opt out|stop (e-?mailing|writing|contacting|sending)|unsubscribe|remove (me|us) from|take (me|us) off|"
                         r"do not (contact|write|email)|don't (contact|write|email) (me|us)|leave (me|us) alone)\b", re.I)
 COMPANY_FACTS = {"need", "budget", "decider", "timing"}
 FIXABLE = {"wrong_amount", "offers_discount", "claim_without_evidence", "unbacked_words", "leaks_secret"}     # a rewrite can repair these
@@ -87,15 +88,25 @@ class Engine:
             self.out.start(a["key"])
         return len(half) + len(running)
 
+    put_aside = {}
+
+    def aside(self, seconds=60):
+        """The AI or a service is away: the open step waits a minute, and work that needs no AI (a clear "stop", a price change) goes on."""
+        for e in self.db.all("SELECT id FROM events WHERE status='running'"):
+            self.put_aside = {**self.put_aside, e["id"]: time.monotonic() + seconds}
+        self.db.run("UPDATE events SET status='new' WHERE status='running'")
+
     def run_due(self, now, limit=None, skip=()):
         """Handle every event that is due, oldest first. Answers how many. `limit` stops after so many, `skip` leaves some kinds for later."""
         self.set_now(now)
         n = 0
         while limit is None or n < limit:
             q = "SELECT * FROM events WHERE status='new' AND due_at<=? " + "".join(f"AND type<>'{t}' " for t in skip)
+            wait = [i for i, until in self.put_aside.items() if until > time.monotonic()]       # the AI was away for these; the others go on
+            q += f"AND id NOT IN ({','.join('?' * len(wait))}) " if wait else ""
             if self.db.get("stopped"):          # stopped: only the owner's own words are read
                 q += "AND type IN ('owner.resume','owner.changed','owner.stop') "
-            e = self.db.one(q + f"ORDER BY {self.ORDER} LIMIT 1", now)
+            e = self.db.one(q + f"ORDER BY {self.ORDER} LIMIT 1", now, *wait)
             if not e:
                 return n
             self.db.run("UPDATE events SET status='running' WHERE id=?", e["id"])
