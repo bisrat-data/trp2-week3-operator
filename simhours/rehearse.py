@@ -86,8 +86,7 @@ def main():
         lines.append(f"\n{tool} " + str({k: v for k, v in args.items() if k not in ("payload", "idempotency_key")}))
         if "payload" in args:
             lines.append("   " + args["payload"]["subject"] + "\n   " + args["payload"]["text"].replace("\n", "\n   "))
-    (home / "session.jsonl").touch()
-    lines.append("\nBooks and traces: " + pack(home))
+    lines.append("\nBooks and traces: " + pack(home / "rehearsal"))
     print("\n".join(lines[:-1]))
     print("\nSaved:", save("rehearsal.txt", "\n".join(lines)))
     return 0
