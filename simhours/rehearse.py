@@ -14,6 +14,7 @@ import threading
 import time
 
 from operator_agent import models
+from scripts.pack_recording import pack, save
 from simhours.client_office import ClientOffice
 from simhours.door import Door
 from simhours.practice_world import PracticeWorld
@@ -80,13 +81,15 @@ def main():
     if models.provider() != "scripted":
         models.hello()
     answers = asyncio.run(play(home, world, serve(world), gap=1.0 if models.provider() == "scripted" else 20))
-    for a in answers:
-        print(a)
+    lines = [str(a) for a in answers]
     for tool, args in world.writes:
-        print(f"\n{tool}", {k: v for k, v in args.items() if k not in ("payload", "idempotency_key")})
+        lines.append(f"\n{tool} " + str({k: v for k, v in args.items() if k not in ("payload", "idempotency_key")}))
         if "payload" in args:
-            print("   " + args["payload"]["subject"] + "\n   " + args["payload"]["text"].replace("\n", "\n   "))
-    print("\nBooks and traces:", home)
+            lines.append("   " + args["payload"]["subject"] + "\n   " + args["payload"]["text"].replace("\n", "\n   "))
+    (home / "session.jsonl").touch()
+    lines.append("\nBooks and traces: " + pack(home))
+    print("\n".join(lines[:-1]))
+    print("\nSaved:", save("rehearsal.txt", "\n".join(lines)))
     return 0
 
 
