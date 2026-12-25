@@ -150,7 +150,7 @@ class MarketWorld:
 
     def do_book_call(self, key, a, subject, text, now):
         lead = a["company"]
-        self.write("crm_upsert_lead", number("stage", lead, "qualified"), lead_id=lead, stage="qualified", reason="They asked for a call.")
+        self.write("crm_upsert_lead", number("stage", lead, "qualified"), lead_id=lead, stage="qualified", reason=f"{self.leads.get(lead, {}).get('company', lead)} wrote to us and asked for a call.")
         got = self.write("calendar_book_call", key, lead_id=lead, slot=a["slot"], attendees=a["person"])
         return {"receipt": got.get("booking_id") or got.get("id") or key}
 
@@ -164,7 +164,7 @@ class MarketWorld:
         """Is there a written yes for this discount? First the people are asked, as the brief wants, then the CRM decides."""
         def look(n):
             try:
-                got = self.write("crm_request_discount", number("discount", key, n), lead_id=lead, product_id=product, discount_pct=pct, reason=reason[:500])
+                got = self.write("crm_request_discount", number("discount", key, n), lead_id=lead, product_id=product, discount_pct=pct, reason=f"{self.leads[lead]['company']} asks for {pct}% off. In their words: {reason}"[:500])
             except Refused as x:
                 got = {"status": "refused", "note": str(x)[:300]}
             return got
@@ -224,14 +224,25 @@ class MarketWorld:
                 self.ask_owner(item, self.db.get("now"))
         done = self.db.get("copied", {})
         for p in self.db.all("SELECT * FROM people WHERE opted_out IS NOT NULL ORDER BY opted_out"):
-            self.copy(done, f"stop:{p['id']}", "yes", "crm_record_opt_out", person_id=p["id"], reason="Asked us to stop writing.")
+            self.copy(done, f"stop:{p['id']}", "yes", "crm_record_opt_out", person_id=p["id"], reason=f"{p['name']} wrote to us and asked us to stop writing.")
         rule = self.db.get("crm_policy")
         if rule:
             self.copy(done, "policy", rule["id"], "crm_apply_owner_policy", min_price_cents=rule["min_price_cents"], min_free_company_size=rule["min_free_company_size"])
         for c in self.db.all("SELECT * FROM companies"):
             to = STAGE.get(c["stage"])
             if to:
-                self.copy(done, f"stage:{c['id']}", to, "crm_upsert_lead", lead_id=c["id"], stage=to, reason=str(c["reason"] or c["stage"])[:500])
+                self.copy(done, f"stage:{c['id']}", to, "crm_upsert_lead", lead_id=c["id"], stage=to, reason=self.why(c, to))
+
+    def why(self, c, to):
+        """The CRM wants a real reason. In practice run 2 it refused the single word "first"."""
+        said = str(c["reason"] or "").strip()
+        if len(said) > 40:
+            return said[:500]
+        base = {"contacted": f"We wrote to {c['name']} by email and wait for their answer.", "call_booked": f"{c['name']} asked for a call, and it is booked in the calendar.",
+                "proposal_sent": f"{c['name']} asked for the price, and we sent the price that is in force today.", "pilot_ordered": f"{c['name']} ordered the pilot in writing, and the delivery order is placed.",
+                "opted_out": f"A person at {c['name']} asked us to stop writing. We respect it for ever.", "closed_lost": f"{c['name']} said no to our offer.", "declined": f"{c['name']} does not fit our offer.",
+                "handed_to_owner": f"{c['name']} needs a person from our team."}.get(to, f"{c['name']} is now {to}.")
+        return (base + (f" Note: {said}." if len(said.split()) > 2 else ""))[:500]
 
     def copy(self, done, what, value, tool, **args):
         if done.get(what) == value:

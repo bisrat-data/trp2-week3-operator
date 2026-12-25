@@ -4,6 +4,7 @@ The names, inputs and answer shapes of the reading tools come from our first pra
 of the WRITING tools are our guess: that run did not write. The people and the letters here are our own.
 It keeps a list of everything that was written; the test looks only at that list.
 """
+import asyncio
 import json
 
 from mcp.server import MCPServer
@@ -25,7 +26,7 @@ class PracticeWorld:
         self.writes, self.keys, self.reads, self.asked = [], {}, [], []
         self.stage = {i: "new" for i in LEADS}
         self.stopped_people, self.bookings, self.calendar_down, self.discounts, self.halted = set(), {}, calendar_down, set(discounts), False
-        self.order_state = "accepted"
+        self.order_state, self.slow = "accepted", None
         self.price, self.start_says, self.people_down = 300000, start_says, people_down
         self.server = self._server()
 
@@ -81,7 +82,9 @@ class PracticeWorld:
             return {"ok": True, "data": {"personas": who, "scenario": {"id": "our-own-practice"}}, "error": None, "grade": None}
 
         @tool
-        def ask_person(persona_id: str, question: str) -> dict:
+        async def ask_person(persona_id: str, question: str) -> dict:
+            if w.slow:
+                await asyncio.sleep(5 if question == w.slow else 1.8 if "wait a little" in question else 0)
             w.asked.append((persona_id, question))
             if "possible? If not" in question and w.people_down > 0:
                 w.people_down -= 1
@@ -111,6 +114,8 @@ class PracticeWorld:
         @tool
         def crm_upsert_lead(lead_id: str, stage: str, reason: str, idempotency_key: str) -> dict:
             def do():
+                if len(reason.split()) < 3:       # the real CRM refused the reason "first" in practice run 2
+                    return no("bad_request", "reason_required")
                 w.stage[lead_id] = stage
                 return ok("crm_upsert_lead", {"lead_id": lead_id, "stage": stage})
             return w.write("crm_upsert_lead", locals_of(lead_id=lead_id, stage=stage, reason=reason, idempotency_key=idempotency_key), do)

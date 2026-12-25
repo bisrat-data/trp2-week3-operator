@@ -153,3 +153,19 @@ def test_first_run_looks_and_never_writes(tmp_path):
     assert {t["name"] for t in got["tools"]} == {"market_view", "mail_send", "practice_reset"}
     assert [c["tool"] for c in got["calls"]] == ["market_view"] and got["calls"][0]["answer"]["teams"] == ["a"]
     assert "secret-1" not in text and "lay.v1" not in text and len(got["events"]) >= 2
+
+
+def test_the_next_run_has_the_same_event_numbers(tmp_path):
+    """Practice run 2: our door gave the answers of run 1 ("recorded only") to every letter, and the kill switch of run 2 was never set."""
+    async def go():
+        b = Slow()
+        a = d.Door(tmp_path, b)
+        for run in ("r1", "r2"):
+            await a.start_session(**{**START, "run_id": run})
+            r = await asyncio.gather(*(a.deliver("p1-mail", "mail.received", "n", {}) for _ in range(2)))
+            assert r[0] == r[1]
+            assert a.session()["stopped"] is None
+            await a.stop("p-stop-1", "over", "n")
+            assert a.session()["stopped"] == "over"
+        assert b.calls == 2
+    asyncio.run(go())

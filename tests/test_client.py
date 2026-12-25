@@ -200,3 +200,45 @@ def test_an_old_price_is_never_ordered_and_never_left_standing(tmp_path):
 def test_a_reminder_names_the_new_price(tmp_path):
     w, _ = run(tmp_path)
     assert "now costs $3,500" in w.mails("d1_ceo")[-1]["payload"]["text"]
+
+
+def test_two_runs_one_after_the_other(tmp_path):
+    """The same letters with the same numbers in a second run: all work is done again, in the new run."""
+    async def go():
+        from simhours.client_office import ClientOffice
+        from simhours.door import Door
+        door = Door(tmp_path, ClientOffice())
+        worlds = []
+        for run in ("one", "two"):
+            w = PracticeWorld()
+            worlds.append(w)
+            await door.start_session(run_id=run, client_name="Bridge Tools", brief="", goal={"text": "g", "measure": "m"}, products=[], virtual_now=rehearse.when(0),
+                                     world={"mcp_url": rehearse.serve(w), "operator_token": "local-test", "expires_at": ""})
+            answers = [await door.deliver(f"L{n}", "mail.received", rehearse.when(day), p) for n, (day, _, p) in enumerate(rehearse.LETTERS[:3])]
+            assert [a["status"] for a in answers] == ["handled"] * 3
+            await door.stop("s1", "over", rehearse.when(5))
+            w.halted = True
+        return worlds
+    for w in asyncio.run(go()):
+        assert len(w.of("crm_submit_delivery_order")) == 1 and w.of("crm_record_opt_out") and not [t for t, _ in w.writes if t.startswith("AFTER STOP")]
+
+
+def test_one_slow_call_does_not_end_the_line_for_the_others(tmp_path, monkeypatch):
+    from simhours.door import Door
+    from simhours.world import World
+    monkeypatch.setattr(World, "TIMEOUT", 2)
+    w = PracticeWorld()
+    w.slow = "how long"
+    url = rehearse.serve(w)
+
+    async def go():
+        door = Door(tmp_path)
+        await door.start_session("r", world={"mcp_url": url, "operator_token": "t"})
+        world = World(door, door.session())
+        ask = lambda q: world.call("ask_person", {"persona_id": "o_ops", "question": q}, writes=False, tries=1, alone=False)  # noqa: E731
+        got = await asyncio.gather(ask("how long"), *(ask(f"question {n}, please wait a little") for n in range(3)), return_exceptions=True)
+        after = await ask("and now?")
+        await world.close()
+        return got, after
+    got, after = asyncio.run(go())
+    assert isinstance(got[0], ConnectionError) and all(isinstance(x, dict) for x in got[1:]) and after["ok"]

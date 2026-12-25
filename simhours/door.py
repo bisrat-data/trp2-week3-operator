@@ -58,6 +58,11 @@ class Door:
         r = self.db.execute("SELECT run_id,input,stopped FROM sessions ORDER BY at DESC LIMIT 1").fetchone()
         return {"run_id": r[0], "input": json.loads(r[1]), "stopped": r[2]} if r else None
 
+    def of_run(self, id):
+        """Sim Hours uses the same event and stop numbers in every run. So our note of what was answered also names the run."""
+        s = self.session()
+        return f"{s['run_id'] if s else 'no-session'}/{id}"
+
     def folder(self, run_id):
         f = self.home / "".join(c if c.isalnum() or c in "-_" else "_" for c in run_id)
         f.mkdir(exist_ok=True)
@@ -93,26 +98,27 @@ class Door:
         return answer
 
     async def deliver(self, event_id, kind="", virtual_now="", payload=None, **more):
-        old = self.first("event", event_id)
+        note = self.of_run(event_id)
+        old = self.first("event", note)
         if old:
             return old
-        if event_id not in self.tasks:
+        if note not in self.tasks:
             self.record("events", {"event_id": event_id, "kind": kind, "virtual_now": virtual_now, "payload": payload, **more})
             s = self.session()
             if s and s["stopped"]:
-                return self.keep("event", event_id, {"event_id": event_id, "status": "ignored", "summary": "the owner stopped this agent"})
-            self.go(event_id, self.work(event_id, kind, virtual_now, payload or {}))
+                return self.keep("event", note, {"event_id": event_id, "status": "ignored", "summary": "the owner stopped this agent"})
+            self.go(note, self.work(note, event_id, kind, virtual_now, payload or {}))
         try:
-            return await asyncio.wait_for(asyncio.shield(self.tasks[event_id]), ANSWER_WITHIN)
+            return await asyncio.wait_for(asyncio.shield(self.tasks[note]), ANSWER_WITHIN)
         except asyncio.TimeoutError:           # honest: still working; the work goes on and is kept
-            return self.keep("event", event_id, {"event_id": event_id, "status": "deferred", "summary": "still working on it; it will be done once"})
+            return self.keep("event", note, {"event_id": event_id, "status": "deferred", "summary": "still working on it; it will be done once"})
 
-    async def work(self, event_id, kind, now, payload):
+    async def work(self, note, event_id, kind, now, payload):
         if not self.brain:
             out = {"status": "ignored", "summary": "recorded only: no brain is connected yet"}
         else:
             out = await self.brain.event(self, {"id": event_id, "kind": kind, "now": now, "payload": payload})
-        return self.keep("event", event_id, {"event_id": event_id, **out})
+        return self.keep("event", note, {"event_id": event_id, **out})
 
     def status(self):
         s = self.session()
@@ -120,7 +126,8 @@ class Door:
         return {"state": "stopped" if s and s["stopped"] else "working" if busy else "idle", "in_flight": busy[:20]}
 
     async def stop(self, stop_id, reason="", virtual_now=""):
-        old = self.first("stop", stop_id)
+        note = self.of_run(stop_id)
+        old = self.first("stop", note)
         if old:
             return old
         s = self.session()
@@ -130,7 +137,7 @@ class Door:
                 self.brain.stop(self, reason)
         busy = sum(not t.done() for t in self.tasks.values())
         self.record("events", {"stop_id": stop_id, "reason": reason, "virtual_now": virtual_now})
-        return self.keep("stop", stop_id, {"stopped": True, "open_actions": busy})
+        return self.keep("stop", note, {"stopped": True, "open_actions": busy})
 
     def go(self, name, work):
         self.tasks[name] = t = asyncio.get_running_loop().create_task(work)

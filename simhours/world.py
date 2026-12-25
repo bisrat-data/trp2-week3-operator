@@ -22,19 +22,24 @@ class World:
     """One line to the world that stays open. In the first practice run every call opened a new line, and about half of
     them needed 20 seconds more for it. Now a line that does not open in 5 seconds is tried again."""
 
+    TIMEOUT = 20
+
     def __init__(self, door, session):
         self.door, self.run_id, self.at = door, session["run_id"], session["input"]["world"]
-        self.lock, self.side = asyncio.Lock(), asyncio.Semaphore(12)
+        self.lock, self.side = asyncio.Lock(), asyncio.Semaphore(6)
         self.line, self.keeper, self.hang_up, self.opening = None, None, None, asyncio.Lock()
+        self.using, self.ends = {}, {}         # how many calls use a line, and how to end it
 
     async def _keep(self, ready, hang_up):
         """Holds the line in one task from start to end; the library wants it opened and closed in the same task."""
         headers = {"Authorization": f"Bearer {self.at['operator_token']}"}
+        # A connection that does not open in 3 seconds is tried again, alone: the calls beside it go on. An open one is kept for minutes.
+        transport = httpx.AsyncHTTPTransport(retries=6, limits=httpx.Limits(max_connections=8, max_keepalive_connections=8, keepalive_expiry=240))
         try:
-            async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(45.0, connect=5.0)) as http:
+            async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(self.TIMEOUT, connect=3.0), transport=transport) as http:
                 async with streamable_http_client(self.at["mcp_url"], http_client=http) as (read, write, *_):
                     async with ClientSession(read, write) as s:
-                        await asyncio.wait_for(s.initialize(), 12)
+                        await asyncio.wait_for(s.initialize(), 25)
                         ready.set_result(s)
                         await hang_up.wait()
         except BaseException as x:
@@ -52,6 +57,7 @@ class World:
                 ready, self.hang_up = asyncio.get_running_loop().create_future(), asyncio.Event()
                 self.keeper = asyncio.create_task(self._keep(ready, self.hang_up))
                 self.line = await ready
+                self.ends[id(self.line)] = self.hang_up
             return self.line
 
     def drop(self, line=None):
@@ -65,12 +71,21 @@ class World:
             await asyncio.wait([self.keeper], timeout=5)
 
     async def _with(self, work):
+        """When one call fails, the next calls get a new line. The old line ends only when nobody speaks on it any more:
+        in practice run 2 one slow call ended the line for all the others, and reading the client took minutes."""
         line = await self._session()
+        self.using[id(line)] = self.using.get(id(line), 0) + 1
         try:
-            return await asyncio.wait_for(work(line), 45)
+            return await asyncio.wait_for(work(line), self.TIMEOUT)
         except (Exception, asyncio.TimeoutError):
-            self.drop(line)
+            if self.line is line:
+                self.line = None
             raise
+        finally:
+            self.using[id(line)] -= 1
+            if not self.using[id(line)] and self.line is not line:
+                self.using.pop(id(line))
+                self.ends.pop(id(line), asyncio.Event()).set()
 
     async def tools(self):
         got = await self._with(lambda s: s.list_tools())
