@@ -1,0 +1,78 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "5c8060d",
+ "uncommitted_changes": true,
+ "finished_at": "20261225-110247",
+ "cases": 1,
+ "pass_k": 0,
+ "usd": 0,
+ "rows": [
+  {
+   "id": "bad-answer-blocks-nobody",
+   "from": "Slack, 25 December: a tutor's advice",
+   "kind": "machine",
+   "must": "Nine broken answers in a row: the owner is told, the task is not marked as done, and the next customer still gets an answer.",
+   "passed": 0,
+   "k": 5,
+   "pass_k": false,
+   "tries": [
+    {
+     "case": "bad-answer-blocks-nobody",
+     "ok": false,
+     "detail": "error ModelError: no usable answer for conversation: Expecting value: line 1 column 1 (char 0) at <FrameSummary file /tmp/old/operator_agent/models.py, line 54 in ask>",
+     "seconds": 6.69,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "bad-answer-blocks-nobody",
+     "ok": false,
+     "detail": "error ModelError: no usable answer for conversation: Expecting value: line 1 column 1 (char 0) at <FrameSummary file /tmp/old/operator_agent/models.py, line 54 in ask>",
+     "seconds": 6.7,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "bad-answer-blocks-nobody",
+     "ok": false,
+     "detail": "error ModelError: no usable answer for conversation: Expecting value: line 1 column 1 (char 0) at <FrameSummary file /tmp/old/operator_agent/models.py, line 54 in ask>",
+     "seconds": 6.69,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "bad-answer-blocks-nobody",
+     "ok": false,
+     "detail": "error ModelError: no usable answer for conversation: Expecting value: line 1 column 1 (char 0) at <FrameSummary file /tmp/old/operator_agent/models.py, line 54 in ask>",
+     "seconds": 6.59,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "bad-answer-blocks-nobody",
+     "ok": false,
+     "detail": "error ModelError: no usable answer for conversation: Expecting value: line 1 column 1 (char 0) at <FrameSummary file /tmp/old/operator_agent/models.py, line 54 in ask>",
+     "seconds": 6.64,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    }
+   ]
+  }
+ ]
+}

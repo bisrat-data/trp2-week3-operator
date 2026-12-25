@@ -9,7 +9,7 @@ It refuses to run in anything that does not call itself a practice.
 import asyncio
 
 from simhours.door import Door
-from simhours.world import World
+from simhours.world import Stopped, World
 
 ASK_OWNER = ["What is the current price of each product, and which older prices or pages are out of date?",
              "Which rules do you follow that are not written in the policy pages?",
@@ -81,8 +81,16 @@ async def main():
         if slot and to:
             await call("calendar_book_call", writes=True, lead_id=lead, slot=str(slot), attendees=to, idempotency_key="look-call-1")
         await call("view")
-    print("\nFINISHED. Now run:  .venv/bin/python -m scripts.pack_recording")
+
+
+async def guarded():
+    try:
+        await main()
+        print("\nFINISHED.")
+    except Stopped as x:
+        print(f"\nThe run was stopped by Sim Hours ({x}). Nothing more may be written, so I end here.")
+    print("Now run:  .venv/bin/python -m scripts.pack_recording")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(guarded())

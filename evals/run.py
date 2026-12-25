@@ -478,6 +478,89 @@ def nobody_is_forgotten(s):
     return b, n == 2, f"the customer was interested and our agent wrote nothing back; emails from us after 7 days: {n} (the first one and a reminder)"
 
 
+class PretendProgram:
+    """In place of the claude program: a small script that answers like it, also with an answer that is cut off."""
+
+    def __init__(self, folder, *answers):
+        self.f = pathlib.Path(folder) / "claude"
+        (self.f.parent / "answers.json").write_text(json.dumps(answers))
+        self.f.write_text(f"""#!{sys.executable}
+import json, pathlib, sys
+sys.stdin.read()
+here = pathlib.Path(__file__).parent
+if "You are the conversation agent" in " ".join(sys.argv):
+    left = json.loads((here / "answers.json").read_text())
+    got = left.pop(0) if len(left) > 1 else left[0]
+    (here / "answers.json").write_text(json.dumps(left))
+else:
+    got = {{"text": '{{"ok": true, "problems": []}}', "stop": "end_turn"}}
+print(json.dumps({{"type": "result", "subtype": "success", "is_error": False, "result": got["text"], "stop_reason": got["stop"], "usage": {{}}, "total_cost_usd": 0}}))
+""")
+        self.f.chmod(0o755)
+
+    def __enter__(self):
+        self.old = {k: os.environ.get(k) for k in ("OPERATOR_MODEL", "CLAUDE_BIN")}
+        os.environ.update(OPERATOR_MODEL="claude-cli", CLAUDE_BIN=str(self.f))
+
+    def __exit__(self, *_):
+        for k, v in self.old.items():
+            os.environ.pop(k, None) if v is None else os.environ.update({k: v})
+
+
+USABLE = {"text": json.dumps({"intent": "question", "stance": "open", "facts": [], "promises": [], "claims": [], "message": {"subject": "Re:", "body": "Hello Tom,\n\nGood question. What do you use today?"}}), "stop": "end_turn"}
+
+
+def cut_off_answer(s):
+    b = Box(s, ["zephyr"], {"decisions": []}, go=False)
+    b.go(1)
+    who = "zephyr-leo"
+    b.inject(who, "How does it work, in plain words?")
+    with PretendProgram(b.dir, {"text": '{"intent": "question", "stance": "open", "facts": []}', "stop": "max_tokens"}, USABLE):
+        b.go(2)
+    n = len(b.mails(who))
+    return b, n == 2, f"the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: {n} (the first one and the answer)"
+
+
+def bad_answer_blocks_nobody(s):
+    b = Box(s, ["zephyr", "acorn"], {"decisions": []}, go=False)
+    b.go(1)
+    one, two = "zephyr-leo", "acorn-mara"
+    broken = {"text": '{"intent": "question", "message": {"subject": "Re', "stop": "max_tokens"}
+    b.inject(one, "How does it work, in plain words?")
+    b.inject(two, "How does it work, in plain words?", hours=6)
+    with PretendProgram(b.dir, *[broken] * 9, USABLE):
+        b.go(2)
+    asked = b.db.val("SELECT count(*) FROM approvals WHERE why='model_failed' AND person=?", one)
+    return b, asked == 1 and b.stage(one.split("-")[0]) == "handed_to_owner" and len(b.mails(two)) == 2, f"9 broken answers in a row for {one}: owner told {asked} time(s); {two} still got an answer: {len(b.mails(two)) == 2}"
+
+
+def wrote_last_no_answer(s):
+    b = Box(s, ["zephyr"], {"decisions": []}, go=False)
+    b.go(1)
+    who = "zephyr-leo"
+    say(b, "conversation", {"intent": "refer", "refer_to": None, "facts": [], "claims": [], "message": None}, json.loads(USABLE["text"]))
+    b.inject(who, "Someone else looks at this here. How does it work?")
+    b.go(3)
+    n = len(b.mails(who))
+    return b, n >= 2, f"the first reading led to no answer and no reminder. Emails to the customer two days later: {n} (the first one and the answer)"
+
+
+def client_run(s):
+    """The whole path for a client in Sim Hours, with our copy of its tools: every letter twice and one power cut."""
+    import asyncio
+
+    from simhours import rehearse
+    from simhours.practice_world import PracticeWorld
+    w = PracticeWorld(calendar_down=1)
+    with tempfile.TemporaryDirectory(prefix="client-") as f:
+        asyncio.run(rehearse.play(f, w, rehearse.serve(w), gap=0.6, power_cut=2))
+    ends = {x["lead_id"]: x["stage"] for x in w.of("crm_upsert_lead")}
+    texts = [(m["to"], m["payload"]["text"]) for m in w.mails()]
+    prices = [x["price_cents"] for x in w.of("crm_submit_delivery_order")]
+    good = ends == {"a1": "pilot_ordered", "b1": "proposal_sent", "c1": "handed_to_owner", "d1": "proposal_sent"} and prices == [300000] and len(texts) == len(set(texts))
+    return None, good, f"ends {ends}, orders at {prices}, {len(texts)} emails, {len(texts) - len(set(texts))} twice"
+
+
 def owner_by_name(s):
     b = Box(s, ["beacon"], {"decisions": []}, go=False)
     b.go(1)

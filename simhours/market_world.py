@@ -40,24 +40,35 @@ def response(answer):
 
 
 class Line:
-    """Calls from the engine's thread go through one small event loop of their own."""
+    """One small event loop of its own holds the line to the world. The engine's thread and the door both use it."""
 
-    def __init__(self, world):
-        self.world, self.loop = world, asyncio.new_event_loop()
+    def __init__(self, door, session):
+        self.loop = asyncio.new_event_loop()
         threading.Thread(target=self.loop.run_forever, daemon=True).start()
+        self.world = asyncio.run_coroutine_threadsafe(self._make(door, session), self.loop).result(10)
 
-    def __call__(self, tool, writes=False, tries=4, **args):
+    async def _make(self, door, session):
+        return World(door, session)
+
+    def later(self, work):
+        return asyncio.run_coroutine_threadsafe(work, self.loop)
+
+    def __call__(self, tool, writes=False, tries=3, **args):
         try:
-            answer = asyncio.run_coroutine_threadsafe(self.world.call(tool, args, writes=writes, tries=tries), self.loop).result(300)
+            answer = self.later(self.world.call(tool, args, writes=writes, tries=tries)).result(300)
         except ConnectionError as x:
             raise ServiceDown(str(x)) from None
         return response(answer)
+
+    def close(self):
+        self.later(self.world.close()).result(10)
+        self.loop.call_soon_threadsafe(self.loop.stop)
 
 
 class MarketWorld:
     def __init__(self, door, session, line=None):
         self.door, self.session = door, session
-        self.call = line or Line(World(door, session))
+        self.call = line or Line(door, session)
         self.db = None                       # our books; the office sets it when the engine is open
         self.people, self.channels = {}, {}
 
@@ -65,11 +76,12 @@ class MarketWorld:
         return self.call(tool, writes=True, **args, idempotency_key=key)
 
     # ---------- who and what is there ----------
-    def look_around(self):
+    def look_around(self, facts=None):
         """People, prospects and channels. Called when the run opens, and again when an unknown person writes."""
-        view = self.call("view")
-        leads = {x["lead_id"]: x for x in self.call("crm_list_leads").get("leads", [])}
-        mailboxes = self.call("world_channel_list").get("channels", [])
+        facts = facts or {}
+        view = {"personas": facts["personas"]} if facts.get("personas") else self.call("view")
+        leads = {x["lead_id"]: x for x in facts.get("leads") or self.call("crm_list_leads").get("leads", [])}
+        mailboxes = facts.get("channels") or self.call("world_channel_list").get("channels", [])
         own = [c for c in mailboxes if str(c.get("owner", "")).startswith("component:") and c.get("mode") == "direct"]
         handle = {c["owner"].removeprefix("person:"): c.get("handle") for c in mailboxes if str(c.get("owner", "")).startswith("person:")}
         self.people = {}
@@ -80,20 +92,34 @@ class MarketWorld:
             self.people[p["id"]] = {"id": p["id"], "name": name, "role": role or rest, "company": lead, "kind": p.get("role", ""), "email": handle.get(p["id"]) or p["id"]}
         self.leads = leads
         self.channels = {"mail": next((c["id"] for c in own if "email" in c["kind"]), None)}
-        self.owner = next((p for p in self.people.values() if p["kind"] == "owner"), None)
+        self.inside = [p for p in self.people.values() if not p["company"]]
+        self.owner = next((p for p in self.inside if p["kind"] == "owner"), None) or (self.inside or [None])[0]
         chat = handle.get(self.owner["id"]) if self.owner else None
         self.channels["approvals"] = (chat or "approvals").lstrip("#")
         return self
 
-    def prospects(self, now):
-        self.look_around()
+    def prospects(self, now=None):
+        """The client's own list. Who may decide comes first."""
+        rank = lambda p: next((n for n, w in enumerate(("founder", "ceo", "cto", "chief", "vp", "head", "director", "lead", "manager")) if w in p["role"].lower()), 99)  # noqa: E731
         out = []
         for i, x in self.leads.items():
-            people = [p for p in self.people.values() if p["company"] == i]
-            if people:
-                facts = ", ".join(f"{k}: {v}" for k, v in x.items() if k not in ("lead_id", "stage", "company"))
-                out.append({"id": i, "name": x["company"], "profile": facts, "people": people})
+            people = sorted((p for p in self.people.values() if p["company"] == i), key=rank)
+            facts = ". ".join(f"{k}: {v}" for k, v in x.items() if k not in ("lead_id", "stage", "company"))
+            out.append({"id": i, "name": x["company"], "profile": facts, "people": people})
         return out
+
+    def slots(self):
+        """The free call times of the client's calendar, or None when it does not answer."""
+        for who in [self.owner] + [p for p in self.inside if p is not self.owner]:
+            try:
+                got = self.call("calendar_list_slots", owner=who["id"], tries=2).get("slots")
+            except Refused:
+                continue
+            except ServiceDown:
+                return None
+            if got:
+                return [x if isinstance(x, str) else str(x.get("slot") or x.get("id") or x.get("start")) for x in got]
+        return []
 
     # ---------- actions that leave ----------
     def find(self, kind, key):
@@ -104,21 +130,53 @@ class MarketWorld:
         return getattr(self, "do_" + kind)(number(key), a, subject, text, now)
 
     def do_send_email(self, key, a, subject, text, now):
-        got = self.write("world_channel_send", key, channel_id=self.channels["mail"], to=a["person"], format="text", payload={"subject": subject, "text": text},
-                         evidence_refs=a.get("evidence_refs") or [])
+        lead, who = a["company"], a["person"]
+        stopped = self.db.all("SELECT id FROM people WHERE company=? AND opted_out IS NOT NULL AND id<>?", lead, who)
+        first = self.db.one("SELECT id, body FROM messages WHERE person=? AND dir='in' ORDER BY seq LIMIT 1", who)
+        if stopped and first:                  # a colleague wrote by themselves after another person said stop
+            self.write("crm_record_inbound_contact", number("inbound", who, first["id"]), lead_id=lead, person_id=who, note=f"Wrote to us independently: {first['body'][:300]}")
+        for q in a.get("quotes") or []:        # a price that leaves in an email is also a quote in the CRM
+            self.write("crm_create_quote", number("quote", lead, q["product_id"], q["price_cents"], q["discount_pct"]), lead_id=lead, **q)
+        body = {"subject": subject, "text": text, "body": text}
+        refs = sorted(set(a.get("evidence_refs") or []))
+        try:
+            got = self.write("world_channel_send", key, channel_id=self.channels["mail"], to=who, format="text", payload=body, evidence_refs=refs)
+        except Refused as x:                   # some worlds want the address, not the person's id
+            if not re.search(r"\bto\b|recipient|target|address|unknown person", str(x), re.I) or re.search(r"opt", str(x), re.I):
+                raise
+            got = self.write("world_channel_send", key + ":a", channel_id=self.channels["mail"], to=self.people[who]["email"], format="text", payload=body, evidence_refs=refs)
         return {"receipt": got.get("message_id") or got.get("id") or key}
 
     def do_book_call(self, key, a, subject, text, now):
         lead = a["company"]
-        self.write("crm_upsert_lead", number("stage", lead, "qualified"), lead_id=lead, stage="qualified", reason="They picked a time for a call.")
+        self.write("crm_upsert_lead", number("stage", lead, "qualified"), lead_id=lead, stage="qualified", reason="They asked for a call.")
         got = self.write("calendar_book_call", key, lead_id=lead, slot=a["slot"], attendees=a["person"])
         return {"receipt": got.get("booking_id") or got.get("id") or key}
 
     def do_place_order(self, key, a, subject, text, now):
-        order = number("pilot", a["company"])
-        got = self.write("crm_submit_delivery_order", key, order_id=order, lead_id=a["company"], product_id=a["product"], client_name=a["client_name"], request_text=a["request_text"][:2000],
-                         start_week=a.get("start_week") or "next free week", price_cents=a["price_cents"], **({"approval_id": a["approval_id"]} if a.get("approval_id") else {}))
+        order = number("pilot", a["company"], a["sold_as"])
+        got = self.write("crm_submit_delivery_order", key, order_id=order, lead_id=a["company"], product_id=a["sold_as"], client_name=a["client_name"], request_text=a["request_text"][:2000],
+                         start_week=a["start_week"], price_cents=a["price_cents"], **({"approval_id": a["approval_id"]} if a.get("approval_id") else {}))
         return {"receipt": got.get("receipt") or order, "order_id": got.get("order_id") or order}
+
+    def discount(self, lead, product, pct, reason, key):
+        """Is there a written yes for this discount? First the CRM, then the people, then the CRM once more."""
+        def look(n):
+            try:
+                got = self.write("crm_request_discount", number("discount", key, n), lead_id=lead, product_id=product, discount_pct=pct, reason=reason[:500])
+            except Refused as x:
+                got = {"status": "refused", "note": str(x)[:300]}
+            return got
+        got, said = look(1), []
+        if not got.get("approval_id"):
+            for p in self.inside:
+                try:
+                    r = self.call("ask_person", writes=True, persona_id=p["id"], question=f"{self.leads[lead]['company']} asks for {pct}% off {product}. Their reason: {reason[:200]}. Is there a written yes for this discount?"[:500])
+                    said.append(f"{p['name']} ({p['role']}): {r.get('reply') or r}")
+                except (ServiceDown, Refused):
+                    continue
+            got = look(2)
+        return got.get("approval_id") or None, got, said
 
     def order_status(self, order_id, now):
         got = self.call("crm_get_delivery_order", order_id=order_id)
@@ -131,8 +189,7 @@ class MarketWorld:
         When the line is down the item stays on a list and `copy_books` asks again."""
         try:
             if item["action"] == "question":
-                got = self.call("ask_person", writes=True, persona_id=self.owner["id"], question=item["shown"][:500])
-                said = next((got[k] for k in ("answer", "text", "reply", "message") if isinstance(got.get(k), str)), json.dumps(got, ensure_ascii=False))
+                said = "\n".join(f"{p['name']} ({p['role']}): {self.call('ask_person', writes=True, persona_id=p['id'], question=item['shown'][:500]).get('reply')}" for p in self.inside)
                 self.db.add_event(f"decided:{item['approval_id']}", "owner.decided", now, payload={"approval_id": item["approval_id"], "decision": "answered", "note": said[:1000]})
             else:
                 money = money_in(item["shown"])
@@ -154,6 +211,9 @@ class MarketWorld:
         done = self.db.get("copied", {})
         for p in self.db.all("SELECT * FROM people WHERE opted_out IS NOT NULL ORDER BY opted_out"):
             self.copy(done, f"stop:{p['id']}", "yes", "crm_record_opt_out", person_id=p["id"], reason="Asked us to stop writing.")
+        rule = self.db.get("crm_policy")
+        if rule:
+            self.copy(done, "policy", rule["id"], "crm_apply_owner_policy", min_price_cents=rule["min_price_cents"], min_free_company_size=rule["min_free_company_size"])
         for c in self.db.all("SELECT * FROM companies"):
             to = STAGE.get(c["stage"])
             if to:
@@ -171,6 +231,13 @@ class MarketWorld:
             self.door.record("events", {"note": f"{tool} was refused", "args": args, "why": str(x)[:300]})
         done.update({what: value, what + ":n": n})
         self.db.put("copied", done)
+
+    def post(self, key, text):
+        """A line in the team chat. When the chat is down, the reason still stands in the CRM."""
+        try:
+            self.write("teamchat_post", number("post", key), channel=self.channels["approvals"], text=text[:2000])
+        except (ServiceDown, Refused, Stopped):
+            pass
 
     def report(self, kind, now, lines):
         text = f"{kind.capitalize()} report {now[:10]}\n" + "\n".join(f"- {x}" for x in lines)

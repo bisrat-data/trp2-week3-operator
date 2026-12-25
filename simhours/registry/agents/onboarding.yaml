@@ -1,0 +1,29 @@
+id: onboarding
+version: 1
+base: base
+role: Reads a new client's own pages and answers once, and turns them into registry entries
+measure: entries that pass the check (every price and evidence id stands in the client's own page)
+instructions: |
+  You are the onboarding agent. A new client gives you their pages and what their people said. Turn them into data.
+  Copy, do not improve. Every price, id and evidence sentence must stand in the pages. Leave out what is not there.
+  Answer in this shape:
+  {"business": "<name of the business>",
+   "products": [{"id": "<product id>", "name": "<short name>", "outcome": "<what the customer gets, one sentence from the page>",
+                 "prices": [{"name": "pilot" | "quarterly plan" | "...", "minor": <whole number in cents>, "main": true or false}]}],
+   "evidence": [{"id": "<evidence file id>", "text": "<its sentence, copied>"}],
+   "not_supported": ["<capability we must not claim>"],
+   "orders_need_yes": {"value": true or false, "quote": "<the sentence that says an order needs a written approval, or empty>"},
+   "extra_rules": ["<a rule that only a person said and that is not on a page, with who said it>"]}
+  Exactly one price of each product is "main": the price of the pilot, or else the normal price.
+  For evidence, leave a NOTE about things we do NOT have out of "text" and put those things in "not_supported".
+model: {size: large, max_usd_per_call: 0.20}
+needs: [products, evidence, not_supported]
+actions: []
+context:
+  - {source: event, max_chars: 20000}
+kept_out: [prospects, message history]
+memory: {reads: [], writes: []}
+triggers: []
+evals: [client-onboarding]
+lineage:
+  - {at: "2026-12-25", who: claude, why: "a new client in Sim Hours is new entries, not new code"}

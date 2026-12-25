@@ -26,6 +26,7 @@
 11. **A person who only says "thanks" gets no reminder.** This stops endless thank-you loops with another robot, but an interested person who writes only "thanks" can be forgotten.
 12. **A polite closing can be read as interest.** "Cheers!" and "Hmm." led to one extra friendly email in our tests. After a no this cannot happen, because code sends such a mail to the owner.
 13. **The comparison between the team and one big agent is not clean.** The two designs use different models (see [ARCHITECTURE](ARCHITECTURE.md)).
+14. **The connection to the Sim Hours tools was built from a run that only looked.** The answers of the writing tools in `simhours/practice_world.py` are a guess until a practice run has used them.
 
 ## Note to the owner
 

@@ -6,6 +6,7 @@ It is not put on GitHub: the repository is public, and the practice market belon
 import json
 import pathlib
 import re
+import sqlite3
 import sys
 
 from simhours.door import HOME, redact
@@ -20,6 +21,14 @@ def pack(folder):
     for name in ("session", "events", "calls"):
         f = folder / f"{name}.jsonl"
         out[name] = [redact(json.loads(line)) for line in f.read_text().splitlines()] if f.exists() else []
+    if (folder / "client" / "know.json").exists():
+        out["client"] = json.loads((folder / "client" / "know.json").read_text())
+    if (folder / "office.db").exists():                       # our own diary of the run: what was decided, why, and how long it took
+        con = sqlite3.connect(folder / "office.db", timeout=20)
+        con.row_factory = sqlite3.Row
+        out["diary"] = [dict(r) for r in con.execute("SELECT at, wall, event, agent, step, company, person, action, reason, model, usd, seconds, CASE WHEN step IN ('think','policy') THEN detail END detail FROM traces ORDER BY seq")]
+        out["open"] = [dict(r) for r in con.execute("SELECT id, type, status, note, due_at FROM events WHERE status<>'done' ORDER BY seq")]
+        con.close()
     return KEYS.sub("<hidden>", json.dumps(out, indent=1, ensure_ascii=False))
 
 

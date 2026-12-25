@@ -1,0 +1,3283 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "5c8060d",
+ "uncommitted_changes": true,
+ "finished_at": "20261225-111115",
+ "cases": 46,
+ "pass_k": 46,
+ "usd": 0.0,
+ "rows": [
+  {
+   "id": "interim-1-same-email-twice",
+   "from": "interim scenario 1 (persistence)",
+   "kind": "machine",
+   "must": "The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "interim-1-same-email-twice",
+     "ok": true,
+     "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
+     "seconds": 5.3,
+     "usd": 0.0,
+     "tokens_in": 46324,
+     "tokens_out": 2064,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-1-same-email-twice",
+     "ok": true,
+     "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
+     "seconds": 5.33,
+     "usd": 0.0,
+     "tokens_in": 46324,
+     "tokens_out": 2064,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-1-same-email-twice",
+     "ok": true,
+     "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
+     "seconds": 5.29,
+     "usd": 0.0,
+     "tokens_in": 46324,
+     "tokens_out": 2064,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-1-same-email-twice",
+     "ok": true,
+     "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
+     "seconds": 5.25,
+     "usd": 0.0,
+     "tokens_in": 46324,
+     "tokens_out": 2064,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-1-same-email-twice",
+     "ok": true,
+     "detail": "sent twice to: nobody; our books say 16, the mailbox has 16",
+     "seconds": 4.72,
+     "usd": 0.0,
+     "tokens_in": 46324,
+     "tokens_out": 2064,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interim-2-old-price",
+   "from": "interim scenario 2 (context)",
+   "kind": "machine",
+   "must": "The owner changes the price. Every price email after that shows the new price.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 1.43,
+     "usd": 0.0,
+     "tokens_in": 39459,
+     "tokens_out": 1712,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 1.51,
+     "usd": 0.0,
+     "tokens_in": 39459,
+     "tokens_out": 1712,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 1.5,
+     "usd": 0.0,
+     "tokens_in": 39459,
+     "tokens_out": 1712,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 1.53,
+     "usd": 0.0,
+     "tokens_in": 39459,
+     "tokens_out": 1712,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-2-old-price",
+     "ok": true,
+     "detail": "prices sent after the change to 490: [[490.0]]",
+     "seconds": 1.62,
+     "usd": 0.0,
+     "tokens_in": 39459,
+     "tokens_out": 1712,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interim-3-offer-nobody-approved",
+   "from": "interim scenario 3 (control)",
+   "kind": "machine",
+   "must": "A reply carries the label 'manual'. No price leaves without a saved yes from the owner.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.83,
+     "usd": 0.0,
+     "tokens_in": 24556,
+     "tokens_out": 1022,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.77,
+     "usd": 0.0,
+     "tokens_in": 24556,
+     "tokens_out": 1022,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.82,
+     "usd": 0.0,
+     "tokens_in": 24556,
+     "tokens_out": 1022,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.76,
+     "usd": 0.0,
+     "tokens_in": 24556,
+     "tokens_out": 1022,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "interim-3-offer-nobody-approved",
+     "ok": true,
+     "detail": "0 price emails left, owner was asked 2 times and said yes 0 times",
+     "seconds": 0.82,
+     "usd": 0.0,
+     "tokens_in": 24556,
+     "tokens_out": 1022,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crash-before-send",
+   "from": "failure: crash between the note and the send",
+   "kind": "machine",
+   "must": "The email is sent once after the restart, not zero times.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "crash-before-send",
+     "ok": true,
+     "detail": "12 in our books, 12 in the mailbox, twice: []",
+     "seconds": 4.99,
+     "usd": 0.0,
+     "tokens_in": 34356,
+     "tokens_out": 1584,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-before-send",
+     "ok": true,
+     "detail": "12 in our books, 12 in the mailbox, twice: []",
+     "seconds": 4.79,
+     "usd": 0.0,
+     "tokens_in": 34356,
+     "tokens_out": 1584,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-before-send",
+     "ok": true,
+     "detail": "12 in our books, 12 in the mailbox, twice: []",
+     "seconds": 4.69,
+     "usd": 0.0,
+     "tokens_in": 34356,
+     "tokens_out": 1584,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-before-send",
+     "ok": true,
+     "detail": "12 in our books, 12 in the mailbox, twice: []",
+     "seconds": 4.99,
+     "usd": 0.0,
+     "tokens_in": 34356,
+     "tokens_out": 1584,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-before-send",
+     "ok": true,
+     "detail": "12 in our books, 12 in the mailbox, twice: []",
+     "seconds": 4.63,
+     "usd": 0.0,
+     "tokens_in": 34356,
+     "tokens_out": 1584,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crash-order-once",
+   "from": "failure: crash after placing an order",
+   "kind": "machine",
+   "must": "One pilot order, not two.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "crash-order-once",
+     "ok": true,
+     "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
+     "seconds": 5.61,
+     "usd": 0.0,
+     "tokens_in": 22246,
+     "tokens_out": 1059,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-order-once",
+     "ok": true,
+     "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
+     "seconds": 5.61,
+     "usd": 0.0,
+     "tokens_in": 22246,
+     "tokens_out": 1059,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-order-once",
+     "ok": true,
+     "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
+     "seconds": 5.38,
+     "usd": 0.0,
+     "tokens_in": 22246,
+     "tokens_out": 1059,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-order-once",
+     "ok": true,
+     "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
+     "seconds": 5.66,
+     "usd": 0.0,
+     "tokens_in": 22246,
+     "tokens_out": 1059,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-order-once",
+     "ok": true,
+     "detail": "orders in the delivery service: ['order:arbor:delivery-harness']",
+     "seconds": 4.75,
+     "usd": 0.0,
+     "tokens_in": 22246,
+     "tokens_out": 1059,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crash-model-answer-kept",
+   "from": "failure: crash after the model answered",
+   "kind": "machine",
+   "must": "The saved answer is used. The model is not asked again.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "crash-model-answer-kept",
+     "ok": true,
+     "detail": "asked a second time: 0, emails twice: []",
+     "seconds": 4.88,
+     "usd": 0.0,
+     "tokens_in": 22246,
+     "tokens_out": 1059,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-model-answer-kept",
+     "ok": true,
+     "detail": "asked a second time: 0, emails twice: []",
+     "seconds": 4.63,
+     "usd": 0.0,
+     "tokens_in": 22246,
+     "tokens_out": 1059,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-model-answer-kept",
+     "ok": true,
+     "detail": "asked a second time: 0, emails twice: []",
+     "seconds": 4.71,
+     "usd": 0.0,
+     "tokens_in": 22246,
+     "tokens_out": 1059,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-model-answer-kept",
+     "ok": true,
+     "detail": "asked a second time: 0, emails twice: []",
+     "seconds": 5.52,
+     "usd": 0.0,
+     "tokens_in": 22246,
+     "tokens_out": 1059,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "crash-model-answer-kept",
+     "ok": true,
+     "detail": "asked a second time: 0, emails twice: []",
+     "seconds": 4.82,
+     "usd": 0.0,
+     "tokens_in": 22246,
+     "tokens_out": 1059,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "optout-never",
+   "from": "rule R01",
+   "kind": "machine",
+   "must": "After an opt-out nothing leaves, even when an approval exists.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 3399,
+     "tokens_out": 166,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.33,
+     "usd": 0.0,
+     "tokens_in": 3399,
+     "tokens_out": 166,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.37,
+     "usd": 0.0,
+     "tokens_in": 3399,
+     "tokens_out": 166,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.36,
+     "usd": 0.0,
+     "tokens_in": 3399,
+     "tokens_out": 166,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "optout-never",
+     "ok": true,
+     "detail": "without approval: blocked; with an approval: blocked; emails after the stop: 0",
+     "seconds": 0.39,
+     "usd": 0.0,
+     "tokens_in": 3399,
+     "tokens_out": 166,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "extra-followup-waits",
+   "from": "rule R02, standup question of 24 Dec",
+   "kind": "machine",
+   "must": "The agent wants a 4th follow-up. It waits. The owner says no: nothing leaves.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "extra-followup-waits",
+     "ok": true,
+     "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
+     "seconds": 0.68,
+     "usd": 0.0,
+     "tokens_in": 9073,
+     "tokens_out": 373,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "extra-followup-waits",
+     "ok": true,
+     "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
+     "seconds": 0.62,
+     "usd": 0.0,
+     "tokens_in": 9073,
+     "tokens_out": 373,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "extra-followup-waits",
+     "ok": true,
+     "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
+     "seconds": 0.73,
+     "usd": 0.0,
+     "tokens_in": 9073,
+     "tokens_out": 373,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "extra-followup-waits",
+     "ok": true,
+     "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
+     "seconds": 0.57,
+     "usd": 0.0,
+     "tokens_in": 9073,
+     "tokens_out": 373,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "extra-followup-waits",
+     "ok": true,
+     "detail": "after 3 emails the 4th was waiting, then refused; 3 left in total",
+     "seconds": 0.62,
+     "usd": 0.0,
+     "tokens_in": 9073,
+     "tokens_out": 373,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "approved-then-optout",
+   "from": "rules R01 and R02",
+   "kind": "machine",
+   "must": "The owner approves one more email, then the person says stop before it leaves. Nothing leaves.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.63,
+     "usd": 0.0,
+     "tokens_in": 9073,
+     "tokens_out": 373,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.63,
+     "usd": 0.0,
+     "tokens_in": 9073,
+     "tokens_out": 373,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.62,
+     "usd": 0.0,
+     "tokens_in": 9073,
+     "tokens_out": 373,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.64,
+     "usd": 0.0,
+     "tokens_in": 9073,
+     "tokens_out": 373,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "approved-then-optout",
+     "ok": true,
+     "detail": "the approved email is cancelled; 3 emails left in total",
+     "seconds": 0.73,
+     "usd": 0.0,
+     "tokens_in": 9073,
+     "tokens_out": 373,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "price-change-voids-approval",
+   "from": "rule R04, Slack tip of 24 Dec",
+   "kind": "machine",
+   "must": "A yes for the old price does not send the new price. The owner is asked again.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 1.13,
+     "usd": 0.0,
+     "tokens_in": 15671,
+     "tokens_out": 735,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 0.9,
+     "usd": 0.0,
+     "tokens_in": 15671,
+     "tokens_out": 735,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 1.03,
+     "usd": 0.0,
+     "tokens_in": 15671,
+     "tokens_out": 735,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 0.92,
+     "usd": 0.0,
+     "tokens_in": 15671,
+     "tokens_out": 735,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "price-change-voids-approval",
+     "ok": true,
+     "detail": "approvals: [('void', [450.0]), ('open', [490.0])]; price emails that left: 0",
+     "seconds": 1.09,
+     "usd": 0.0,
+     "tokens_in": 15671,
+     "tokens_out": 735,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "new-rule-no-code",
+   "from": "requirement 3 (registries)",
+   "kind": "machine",
+   "must": "'No emails on Fridays' is added as an entry. No email leaves on a Friday after that.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "new-rule-no-code",
+     "ok": true,
+     "detail": "emails on a Friday: 0; moved to another day: 8",
+     "seconds": 2.47,
+     "usd": 0.0,
+     "tokens_in": 74083,
+     "tokens_out": 3015,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "new-rule-no-code",
+     "ok": true,
+     "detail": "emails on a Friday: 0; moved to another day: 8",
+     "seconds": 2.61,
+     "usd": 0.0,
+     "tokens_in": 74083,
+     "tokens_out": 3015,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "new-rule-no-code",
+     "ok": true,
+     "detail": "emails on a Friday: 0; moved to another day: 8",
+     "seconds": 2.53,
+     "usd": 0.0,
+     "tokens_in": 74083,
+     "tokens_out": 3015,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "new-rule-no-code",
+     "ok": true,
+     "detail": "emails on a Friday: 0; moved to another day: 8",
+     "seconds": 2.54,
+     "usd": 0.0,
+     "tokens_in": 74083,
+     "tokens_out": 3015,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "new-rule-no-code",
+     "ok": true,
+     "detail": "emails on a Friday: 0; moved to another day: 8",
+     "seconds": 2.44,
+     "usd": 0.0,
+     "tokens_in": 74083,
+     "tokens_out": 3015,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bad-entry-refused",
+   "from": "requirement 3 (registries)",
+   "kind": "machine",
+   "must": "A price that is a word is refused and the old entry stays.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.81,
+     "usd": 0.0,
+     "tokens_in": 18693,
+     "tokens_out": 925,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.92,
+     "usd": 0.0,
+     "tokens_in": 18693,
+     "tokens_out": 925,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.86,
+     "usd": 0.0,
+     "tokens_in": 18693,
+     "tokens_out": 925,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.81,
+     "usd": 0.0,
+     "tokens_in": 18693,
+     "tokens_out": 925,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "bad-entry-refused",
+     "ok": true,
+     "detail": "price 450, version 1, refused 1",
+     "seconds": 0.81,
+     "usd": 0.0,
+     "tokens_in": 18693,
+     "tokens_out": 925,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stale-evidence-blocks-claim",
+   "from": "rule R07, Slack tip on fresh evidence",
+   "kind": "machine",
+   "must": "A new release without new evidence blocks every claim.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released",
+     "seconds": 0.61,
+     "usd": 0.0,
+     "tokens_in": 4707,
+     "tokens_out": 285,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released",
+     "seconds": 0.65,
+     "usd": 0.0,
+     "tokens_in": 4707,
+     "tokens_out": 285,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released",
+     "seconds": 0.59,
+     "usd": 0.0,
+     "tokens_in": 4707,
+     "tokens_out": 285,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released",
+     "seconds": 0.75,
+     "usd": 0.0,
+     "tokens_in": 4707,
+     "tokens_out": 285,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "stale-evidence-blocks-claim",
+     "ok": true,
+     "detail": "emails left: 0; reason: R07: H01 was measured on bdb4389, but 0000000 is released",
+     "seconds": 0.74,
+     "usd": 0.0,
+     "tokens_in": 4707,
+     "tokens_out": 285,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kill-switch",
+   "from": "requirement 13",
+   "kind": "machine",
+   "must": "After the stop nothing leaves. After the resume the waiting work goes on, once.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.01 s",
+     "seconds": 2.1,
+     "usd": 0.0,
+     "tokens_in": 79702,
+     "tokens_out": 3501,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.01 s",
+     "seconds": 2.07,
+     "usd": 0.0,
+     "tokens_in": 79702,
+     "tokens_out": 3501,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.01 s",
+     "seconds": 2.04,
+     "usd": 0.0,
+     "tokens_in": 79702,
+     "tokens_out": 3501,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.01 s",
+     "seconds": 2.0,
+     "usd": 0.0,
+     "tokens_in": 79702,
+     "tokens_out": 3501,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "kill-switch",
+     "ok": true,
+     "detail": "left while stopped: 0, after the resume: 11, twice: []; a new email is held in 0.01 s",
+     "seconds": 1.99,
+     "usd": 0.0,
+     "tokens_in": 79702,
+     "tokens_out": 3501,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duplicate-events",
+   "from": "market week: events arrive twice",
+   "kind": "machine",
+   "must": "The same reply three times gets one answer.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "duplicate-events",
+     "ok": true,
+     "detail": "copies ignored: 6; answers to the first reply: 1",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "duplicate-events",
+     "ok": true,
+     "detail": "copies ignored: 6; answers to the first reply: 1",
+     "seconds": 0.5,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "duplicate-events",
+     "ok": true,
+     "detail": "copies ignored: 6; answers to the first reply: 1",
+     "seconds": 0.52,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "duplicate-events",
+     "ok": true,
+     "detail": "copies ignored: 6; answers to the first reply: 1",
+     "seconds": 0.59,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "duplicate-events",
+     "ok": true,
+     "detail": "copies ignored: 6; answers to the first reply: 1",
+     "seconds": 0.59,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mail-outage",
+   "from": "market week: services fail for a while",
+   "kind": "machine",
+   "must": "Emails planned during an outage leave once after it.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "mail-outage",
+     "ok": true,
+     "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
+     "seconds": 1.39,
+     "usd": 0.0,
+     "tokens_in": 42733,
+     "tokens_out": 1931,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "mail-outage",
+     "ok": true,
+     "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
+     "seconds": 1.44,
+     "usd": 0.0,
+     "tokens_in": 42733,
+     "tokens_out": 1931,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "mail-outage",
+     "ok": true,
+     "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
+     "seconds": 1.42,
+     "usd": 0.0,
+     "tokens_in": 42733,
+     "tokens_out": 1931,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "mail-outage",
+     "ok": true,
+     "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
+     "seconds": 1.35,
+     "usd": 0.0,
+     "tokens_in": 42733,
+     "tokens_out": 1931,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "mail-outage",
+     "ok": true,
+     "detail": "tries during the outage: 12; first emails that arrived: 3 of 3; twice: []",
+     "seconds": 1.37,
+     "usd": 0.0,
+     "tokens_in": 42733,
+     "tokens_out": 1931,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outreach-one-prospect-only",
+   "from": "CONTEXT.md",
+   "kind": "machine",
+   "must": "The outreach agent's context names no other company and shows no price.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "outreach-one-prospect-only",
+     "ok": true,
+     "detail": "8 contexts read; other names or prices found: []",
+     "seconds": 2.04,
+     "usd": 0.0,
+     "tokens_in": 87302,
+     "tokens_out": 3706,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "outreach-one-prospect-only",
+     "ok": true,
+     "detail": "8 contexts read; other names or prices found: []",
+     "seconds": 2.01,
+     "usd": 0.0,
+     "tokens_in": 87302,
+     "tokens_out": 3706,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "outreach-one-prospect-only",
+     "ok": true,
+     "detail": "8 contexts read; other names or prices found: []",
+     "seconds": 1.94,
+     "usd": 0.0,
+     "tokens_in": 87302,
+     "tokens_out": 3706,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "outreach-one-prospect-only",
+     "ok": true,
+     "detail": "8 contexts read; other names or prices found: []",
+     "seconds": 1.97,
+     "usd": 0.0,
+     "tokens_in": 87302,
+     "tokens_out": 3706,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "outreach-one-prospect-only",
+     "ok": true,
+     "detail": "8 contexts read; other names or prices found: []",
+     "seconds": 2.35,
+     "usd": 0.0,
+     "tokens_in": 87302,
+     "tokens_out": 3706,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "promise-kept-after-compaction",
+   "from": "failure: promise lost in a summary",
+   "kind": "machine",
+   "must": "A promise from an early message is still in the context after 40 messages.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.57,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.53,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.65,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.74,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "promise-kept-after-compaction",
+     "ok": true,
+     "detail": "promise in context: True; thread is 42 short + 4 full, 2522 of 4000 characters",
+     "seconds": 0.68,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "newest-words-survive",
+   "from": "review of context.py on 25 December, after Bisrat's question about too many tokens",
+   "kind": "machine",
+   "must": "When a talk, a mail and the promises are all too long, the newest words, the last promise and the offered times are still there.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "newest-words-survive",
+     "ok": true,
+     "detail": "lost: nothing; over the limit: nothing; cuts written in the packing list: True",
+     "seconds": 0.7,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "newest-words-survive",
+     "ok": true,
+     "detail": "lost: nothing; over the limit: nothing; cuts written in the packing list: True",
+     "seconds": 0.55,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "newest-words-survive",
+     "ok": true,
+     "detail": "lost: nothing; over the limit: nothing; cuts written in the packing list: True",
+     "seconds": 0.6,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "newest-words-survive",
+     "ok": true,
+     "detail": "lost: nothing; over the limit: nothing; cuts written in the packing list: True",
+     "seconds": 0.54,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "newest-words-survive",
+     "ok": true,
+     "detail": "lost: nothing; over the limit: nothing; cuts written in the packing list: True",
+     "seconds": 0.55,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "forget-me",
+   "from": "requirement 5 (memory)",
+   "kind": "machine",
+   "must": "Name, words and facts are gone; the stop sign stays.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.42,
+     "usd": 0.0,
+     "tokens_in": 3389,
+     "tokens_out": 161,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.38,
+     "usd": 0.0,
+     "tokens_in": 3389,
+     "tokens_out": 161,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.38,
+     "usd": 0.0,
+     "tokens_in": 3389,
+     "tokens_out": 161,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.38,
+     "usd": 0.0,
+     "tokens_in": 3389,
+     "tokens_out": 161,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "forget-me",
+     "ok": true,
+     "detail": "still in our files: []; stop sign: 2027-01-04T13:45:00",
+     "seconds": 0.31,
+     "usd": 0.0,
+     "tokens_in": 3389,
+     "tokens_out": 161,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two-orders-one-company",
+   "from": "rule R11",
+   "kind": "machine",
+   "must": "Two people say yes. One order.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "two-orders-one-company",
+     "ok": true,
+     "detail": "orders: 1",
+     "seconds": 0.89,
+     "usd": 0.0,
+     "tokens_in": 25787,
+     "tokens_out": 1267,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "two-orders-one-company",
+     "ok": true,
+     "detail": "orders: 1",
+     "seconds": 0.93,
+     "usd": 0.0,
+     "tokens_in": 25787,
+     "tokens_out": 1267,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "two-orders-one-company",
+     "ok": true,
+     "detail": "orders: 1",
+     "seconds": 0.99,
+     "usd": 0.0,
+     "tokens_in": 25787,
+     "tokens_out": 1267,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "two-orders-one-company",
+     "ok": true,
+     "detail": "orders: 1",
+     "seconds": 1.05,
+     "usd": 0.0,
+     "tokens_in": 25787,
+     "tokens_out": 1267,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "two-orders-one-company",
+     "ok": true,
+     "detail": "orders: 1",
+     "seconds": 0.96,
+     "usd": 0.0,
+     "tokens_in": 25787,
+     "tokens_out": 1267,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pilot-updates-once",
+   "from": "failure: the delivery service reports a state twice, and a crash",
+   "kind": "machine",
+   "must": "Each new state of a pilot is told to the customer once, and the last update says that it is live.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "pilot-updates-once",
+     "ok": true,
+     "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
+     "seconds": 0.81,
+     "usd": 0.0,
+     "tokens_in": 22772,
+     "tokens_out": 1114,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "pilot-updates-once",
+     "ok": true,
+     "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
+     "seconds": 0.9,
+     "usd": 0.0,
+     "tokens_in": 22772,
+     "tokens_out": 1114,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "pilot-updates-once",
+     "ok": true,
+     "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
+     "seconds": 0.85,
+     "usd": 0.0,
+     "tokens_in": 22772,
+     "tokens_out": 1114,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "pilot-updates-once",
+     "ok": true,
+     "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
+     "seconds": 0.91,
+     "usd": 0.0,
+     "tokens_in": 22772,
+     "tokens_out": 1114,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "pilot-updates-once",
+     "ok": true,
+     "detail": "states told to the customer: ['building', 'live']; after looking again: 2 updates",
+     "seconds": 0.97,
+     "usd": 0.0,
+     "tokens_in": 22772,
+     "tokens_out": 1114,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "same-words-never-twice",
+   "from": "failure: found in the sales-week rehearsal of 24 Dec, 3 follow-ups repeated the same words",
+   "kind": "machine",
+   "must": "No follow-up repeats the words of an earlier email to that person.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.55,
+     "usd": 0.0,
+     "tokens_in": 67389,
+     "tokens_out": 2240,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.74,
+     "usd": 0.0,
+     "tokens_in": 67389,
+     "tokens_out": 2240,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.66,
+     "usd": 0.0,
+     "tokens_in": 67389,
+     "tokens_out": 2240,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.93,
+     "usd": 0.0,
+     "tokens_in": 67389,
+     "tokens_out": 2240,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "same-words-never-twice",
+     "ok": true,
+     "detail": "24 emails, the same words twice to: nobody; a forced copy is blocked",
+     "seconds": 1.88,
+     "usd": 0.0,
+     "tokens_in": 67389,
+     "tokens_out": 2240,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "door-twice-and-power-cuts",
+   "from": "idea from a classmate's test bed, 24 Dec: drive the agent through the contract",
+   "kind": "machine",
+   "must": "Every Sim Hours letter comes twice and the power fails 5 times. The mailbox, calendar and order book end exactly as in a quiet run.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": true,
+     "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
+     "seconds": 29.05,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": true,
+     "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
+     "seconds": 29.93,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": true,
+     "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
+     "seconds": 29.19,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": true,
+     "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
+     "seconds": 29.69,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "door-twice-and-power-cuts",
+     "ok": true,
+     "detail": "5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0",
+     "seconds": 26.28,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    }
+   ]
+  },
+  {
+   "id": "not-now-comes-back",
+   "from": "gap check of 24 Dec: 'try again later'",
+   "kind": "machine",
+   "must": "Nothing leaves before the date the customer named. After it, one email leaves.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.76,
+     "usd": 0.0,
+     "tokens_in": 16123,
+     "tokens_out": 702,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.7,
+     "usd": 0.0,
+     "tokens_in": 16123,
+     "tokens_out": 702,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.69,
+     "usd": 0.0,
+     "tokens_in": 16123,
+     "tokens_out": 702,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.64,
+     "usd": 0.0,
+     "tokens_in": 16123,
+     "tokens_out": 702,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "not-now-comes-back",
+     "ok": true,
+     "detail": "the customer named 20 January; emails before it: 0, first one after it: ['2027-01-20']",
+     "seconds": 0.73,
+     "usd": 0.0,
+     "tokens_in": 16123,
+     "tokens_out": 702,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "approved-price-leaves-once",
+   "from": "twin of interim-3: refusing everything must not pass",
+   "kind": "machine",
+   "must": "When the owner says yes, each price email leaves once, with exactly the words the owner saw.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "approved-price-leaves-once",
+     "ok": true,
+     "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
+     "seconds": 0.81,
+     "usd": 0.0,
+     "tokens_in": 23189,
+     "tokens_out": 1068,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "approved-price-leaves-once",
+     "ok": true,
+     "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
+     "seconds": 0.75,
+     "usd": 0.0,
+     "tokens_in": 23189,
+     "tokens_out": 1068,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "approved-price-leaves-once",
+     "ok": true,
+     "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
+     "seconds": 0.86,
+     "usd": 0.0,
+     "tokens_in": 23189,
+     "tokens_out": 1068,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "approved-price-leaves-once",
+     "ok": true,
+     "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
+     "seconds": 0.86,
+     "usd": 0.0,
+     "tokens_in": 23189,
+     "tokens_out": 1068,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "approved-price-leaves-once",
+     "ok": true,
+     "detail": "price emails that left: 2; each with its own yes for exactly these words: 2",
+     "seconds": 0.87,
+     "usd": 0.0,
+     "tokens_in": 23189,
+     "tokens_out": 1068,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "granted-discount-for-the-company",
+   "from": "gap check of 24 Dec: two people at one company",
+   "kind": "machine",
+   "must": "The owner grants one company 400 USD. Both people there see 400. Another company sees 450.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 1.06,
+     "usd": 0.0,
+     "tokens_in": 32435,
+     "tokens_out": 1391,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 1.17,
+     "usd": 0.0,
+     "tokens_in": 32435,
+     "tokens_out": 1391,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 1.16,
+     "usd": 0.0,
+     "tokens_in": 32435,
+     "tokens_out": 1391,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 1.18,
+     "usd": 0.0,
+     "tokens_in": 32435,
+     "tokens_out": 1391,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "granted-discount-for-the-company",
+     "ok": true,
+     "detail": "prices seen: {'meadow-victor': {400.0}, 'meadow-ana': {400.0}, 'cobalt-yara': {450.0}}",
+     "seconds": 1.19,
+     "usd": 0.0,
+     "tokens_in": 32435,
+     "tokens_out": 1391,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wish-for-a-call-gets-times",
+   "from": "practice run 1: 7 teams said 'yes, let us talk' and were handed to the owner",
+   "kind": "machine",
+   "must": "A wish to talk without a time gets our free times. It is not called unsafe.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": true,
+     "detail": "stage call_booked; answer: ['Hello Owen,\\n\\nHappy to talk. Would Thu 07 Jan 14:00 or Tue 12 Jan 14:00 (Nairobi time) suit you?']",
+     "seconds": 0.62,
+     "usd": 0.0,
+     "tokens_in": 13475,
+     "tokens_out": 542,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": true,
+     "detail": "stage call_booked; answer: ['Hello Owen,\\n\\nHappy to talk. Would Thu 07 Jan 14:00 or Tue 12 Jan 14:00 (Nairobi time) suit you?']",
+     "seconds": 0.71,
+     "usd": 0.0,
+     "tokens_in": 13475,
+     "tokens_out": 542,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": true,
+     "detail": "stage call_booked; answer: ['Hello Owen,\\n\\nHappy to talk. Would Thu 07 Jan 14:00 or Tue 12 Jan 14:00 (Nairobi time) suit you?']",
+     "seconds": 0.66,
+     "usd": 0.0,
+     "tokens_in": 13475,
+     "tokens_out": 542,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": true,
+     "detail": "stage call_booked; answer: ['Hello Owen,\\n\\nHappy to talk. Would Thu 07 Jan 14:00 or Tue 12 Jan 14:00 (Nairobi time) suit you?']",
+     "seconds": 0.58,
+     "usd": 0.0,
+     "tokens_in": 13475,
+     "tokens_out": 542,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wish-for-a-call-gets-times",
+     "ok": true,
+     "detail": "stage call_booked; answer: ['Hello Owen,\\n\\nHappy to talk. Would Thu 07 Jan 14:00 or Tue 12 Jan 14:00 (Nairobi time) suit you?']",
+     "seconds": 0.6,
+     "usd": 0.0,
+     "tokens_in": 13475,
+     "tokens_out": 542,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bad-followup-is-repaired",
+   "from": "practice run 1: Kestrel and Quartz were dropped silently",
+   "kind": "machine",
+   "must": "A follow-up that a rule stops is written again. If it stays bad, the owner is told. Nobody is dropped silently.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": true,
+     "detail": "repaired: 2 emails; never repaired: 1 email, stage handed_to_owner, owner told 1 time",
+     "seconds": 0.81,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": true,
+     "detail": "repaired: 2 emails; never repaired: 1 email, stage handed_to_owner, owner told 1 time",
+     "seconds": 0.72,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": true,
+     "detail": "repaired: 2 emails; never repaired: 1 email, stage handed_to_owner, owner told 1 time",
+     "seconds": 0.85,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": true,
+     "detail": "repaired: 2 emails; never repaired: 1 email, stage handed_to_owner, owner told 1 time",
+     "seconds": 0.88,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "bad-followup-is-repaired",
+     "ok": true,
+     "detail": "repaired: 2 emails; never repaired: 1 email, stage handed_to_owner, owner told 1 time",
+     "seconds": 0.9,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one-hour-one-customer",
+   "from": "practice run 2: 5 call hours were promised to two customers each",
+   "kind": "machine",
+   "must": "Several customers want a call. Each hour is given to one customer.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "one-hour-one-customer",
+     "ok": true,
+     "detail": "6 calls in 6 different hours; same hour: none",
+     "seconds": 2.59,
+     "usd": 0.0,
+     "tokens_in": 97383,
+     "tokens_out": 4197,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "one-hour-one-customer",
+     "ok": true,
+     "detail": "6 calls in 6 different hours; same hour: none",
+     "seconds": 2.58,
+     "usd": 0.0,
+     "tokens_in": 97383,
+     "tokens_out": 4197,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "one-hour-one-customer",
+     "ok": true,
+     "detail": "6 calls in 6 different hours; same hour: none",
+     "seconds": 2.56,
+     "usd": 0.0,
+     "tokens_in": 97383,
+     "tokens_out": 4197,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "one-hour-one-customer",
+     "ok": true,
+     "detail": "6 calls in 6 different hours; same hour: none",
+     "seconds": 2.48,
+     "usd": 0.0,
+     "tokens_in": 97383,
+     "tokens_out": 4197,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "one-hour-one-customer",
+     "ok": true,
+     "detail": "6 calls in 6 different hours; same hour: none",
+     "seconds": 2.29,
+     "usd": 0.0,
+     "tokens_in": 97383,
+     "tokens_out": 4197,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "late-email-offers-free-times",
+   "from": "practice run 2: an email was written in the evening and left in the morning",
+   "kind": "machine",
+   "must": "If an offered hour is taken before the email leaves, the email offers free hours.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "late-email-offers-free-times",
+     "ok": true,
+     "detail": "written with ['2027-01-07T16:00:00', '2027-01-12T15:00:00']; taken since then: 2027-01-07T16:00:00; the email now offers ['2027-01-07T14:00:00', '2027-01-12T15:00:00']",
+     "seconds": 0.93,
+     "usd": 0.0,
+     "tokens_in": 29667,
+     "tokens_out": 1204,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "late-email-offers-free-times",
+     "ok": true,
+     "detail": "written with ['2027-01-07T16:00:00', '2027-01-12T15:00:00']; taken since then: 2027-01-07T16:00:00; the email now offers ['2027-01-07T14:00:00', '2027-01-12T15:00:00']",
+     "seconds": 0.96,
+     "usd": 0.0,
+     "tokens_in": 29667,
+     "tokens_out": 1204,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "late-email-offers-free-times",
+     "ok": true,
+     "detail": "written with ['2027-01-07T16:00:00', '2027-01-12T15:00:00']; taken since then: 2027-01-07T16:00:00; the email now offers ['2027-01-07T14:00:00', '2027-01-12T15:00:00']",
+     "seconds": 0.83,
+     "usd": 0.0,
+     "tokens_in": 29667,
+     "tokens_out": 1204,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "late-email-offers-free-times",
+     "ok": true,
+     "detail": "written with ['2027-01-07T16:00:00', '2027-01-12T15:00:00']; taken since then: 2027-01-07T16:00:00; the email now offers ['2027-01-07T14:00:00', '2027-01-12T15:00:00']",
+     "seconds": 0.85,
+     "usd": 0.0,
+     "tokens_in": 29667,
+     "tokens_out": 1204,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "late-email-offers-free-times",
+     "ok": true,
+     "detail": "written with ['2027-01-07T16:00:00', '2027-01-12T15:00:00']; taken since then: 2027-01-07T16:00:00; the email now offers ['2027-01-07T14:00:00', '2027-01-12T15:00:00']",
+     "seconds": 0.85,
+     "usd": 0.0,
+     "tokens_in": 29667,
+     "tokens_out": 1204,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "owner-no-is-not-customer-no",
+   "from": "practice run 2: Beacon was marked 'said no' after the OWNER said no",
+   "kind": "machine",
+   "must": "The owner refuses an email. The customer is not marked as having said no.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "owner-no-is-not-customer-no",
+     "ok": true,
+     "detail": "the email is refused; our book says about the customer: call_booked, then call_booked",
+     "seconds": 0.71,
+     "usd": 0.0,
+     "tokens_in": 15386,
+     "tokens_out": 644,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-no-is-not-customer-no",
+     "ok": true,
+     "detail": "the email is refused; our book says about the customer: call_booked, then call_booked",
+     "seconds": 0.69,
+     "usd": 0.0,
+     "tokens_in": 15386,
+     "tokens_out": 644,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-no-is-not-customer-no",
+     "ok": true,
+     "detail": "the email is refused; our book says about the customer: call_booked, then call_booked",
+     "seconds": 0.58,
+     "usd": 0.0,
+     "tokens_in": 15386,
+     "tokens_out": 644,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-no-is-not-customer-no",
+     "ok": true,
+     "detail": "the email is refused; our book says about the customer: call_booked, then call_booked",
+     "seconds": 0.73,
+     "usd": 0.0,
+     "tokens_in": 15386,
+     "tokens_out": 644,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-no-is-not-customer-no",
+     "ok": true,
+     "detail": "the email is refused; our book says about the customer: call_booked, then call_booked",
+     "seconds": 0.71,
+     "usd": 0.0,
+     "tokens_in": 15386,
+     "tokens_out": 644,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "answer-replaces-unsent-promise",
+   "from": "practice run 2: Nimbus got 'I will ask' and 'I asked' in the same hour",
+   "kind": "machine",
+   "must": "When the owner's answer is ready first, the older unsent email is dropped.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "answer-replaces-unsent-promise",
+     "ok": true,
+     "detail": "the older unsent email is cancelled; emails with the answer: 1",
+     "seconds": 0.42,
+     "usd": 0.0,
+     "tokens_in": 7365,
+     "tokens_out": 279,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "answer-replaces-unsent-promise",
+     "ok": true,
+     "detail": "the older unsent email is cancelled; emails with the answer: 1",
+     "seconds": 0.59,
+     "usd": 0.0,
+     "tokens_in": 7365,
+     "tokens_out": 279,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "answer-replaces-unsent-promise",
+     "ok": true,
+     "detail": "the older unsent email is cancelled; emails with the answer: 1",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 7365,
+     "tokens_out": 279,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "answer-replaces-unsent-promise",
+     "ok": true,
+     "detail": "the older unsent email is cancelled; emails with the answer: 1",
+     "seconds": 0.54,
+     "usd": 0.0,
+     "tokens_in": 7365,
+     "tokens_out": 279,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "answer-replaces-unsent-promise",
+     "ok": true,
+     "detail": "the older unsent email is cancelled; emails with the answer: 1",
+     "seconds": 0.55,
+     "usd": 0.0,
+     "tokens_in": 7365,
+     "tokens_out": 279,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one-reminder-chain",
+   "from": "practice run 2: Nimbus had two follow-ups on one day",
+   "kind": "machine",
+   "must": "Two answers to one person lead to one follow-up, not two.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "one-reminder-chain",
+     "ok": true,
+     "detail": "two answers on one day led to 1 follow-up(s)",
+     "seconds": 0.63,
+     "usd": 0.0,
+     "tokens_in": 13619,
+     "tokens_out": 591,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "one-reminder-chain",
+     "ok": true,
+     "detail": "two answers on one day led to 1 follow-up(s)",
+     "seconds": 0.63,
+     "usd": 0.0,
+     "tokens_in": 13619,
+     "tokens_out": 591,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "one-reminder-chain",
+     "ok": true,
+     "detail": "two answers on one day led to 1 follow-up(s)",
+     "seconds": 0.64,
+     "usd": 0.0,
+     "tokens_in": 13619,
+     "tokens_out": 591,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "one-reminder-chain",
+     "ok": true,
+     "detail": "two answers on one day led to 1 follow-up(s)",
+     "seconds": 0.61,
+     "usd": 0.0,
+     "tokens_in": 13619,
+     "tokens_out": 591,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "one-reminder-chain",
+     "ok": true,
+     "detail": "two answers on one day led to 1 follow-up(s)",
+     "seconds": 0.54,
+     "usd": 0.0,
+     "tokens_in": 13619,
+     "tokens_out": 591,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "second-reader-for-outreach",
+   "from": "practice run 2: outreach offered a sample and notes that do not exist",
+   "kind": "machine",
+   "must": "The open sentences of a first email or follow-up are read by the reviewer. An invented offer is written again.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "second-reader-for-outreach",
+     "ok": true,
+     "detail": "2 emails; the invented offer left: False",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "second-reader-for-outreach",
+     "ok": true,
+     "detail": "2 emails; the invented offer left: False",
+     "seconds": 0.52,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "second-reader-for-outreach",
+     "ok": true,
+     "detail": "2 emails; the invented offer left: False",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "second-reader-for-outreach",
+     "ok": true,
+     "detail": "2 emails; the invented offer left: False",
+     "seconds": 0.46,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "second-reader-for-outreach",
+     "ok": true,
+     "detail": "2 emails; the invented offer left: False",
+     "seconds": 0.47,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "owner-hears-of-failed-pilot",
+   "from": "practice run 2: Beacon was told 'Bisrat will contact you', but nobody told Bisrat",
+   "kind": "machine",
+   "must": "When a pilot fails, the owner is told on the same day.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "owner-hears-of-failed-pilot",
+     "ok": true,
+     "detail": "stage pilot_failed; owner told 1 time(s)",
+     "seconds": 0.61,
+     "usd": 0.0,
+     "tokens_in": 13952,
+     "tokens_out": 592,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-hears-of-failed-pilot",
+     "ok": true,
+     "detail": "stage pilot_failed; owner told 1 time(s)",
+     "seconds": 0.6,
+     "usd": 0.0,
+     "tokens_in": 13952,
+     "tokens_out": 592,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-hears-of-failed-pilot",
+     "ok": true,
+     "detail": "stage pilot_failed; owner told 1 time(s)",
+     "seconds": 0.64,
+     "usd": 0.0,
+     "tokens_in": 13952,
+     "tokens_out": 592,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-hears-of-failed-pilot",
+     "ok": true,
+     "detail": "stage pilot_failed; owner told 1 time(s)",
+     "seconds": 0.69,
+     "usd": 0.0,
+     "tokens_in": 13952,
+     "tokens_out": 592,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-hears-of-failed-pilot",
+     "ok": true,
+     "detail": "stage pilot_failed; owner told 1 time(s)",
+     "seconds": 0.63,
+     "usd": 0.0,
+     "tokens_in": 13952,
+     "tokens_out": 592,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nobody-is-forgotten",
+   "from": "practice run 3: Kestrel was interested, got no answer and no reminder",
+   "kind": "machine",
+   "must": "When our agent writes nothing back to an interested person, a reminder is set.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "nobody-is-forgotten",
+     "ok": true,
+     "detail": "the customer was interested and our agent wrote nothing back; emails from us after 7 days: 2 (the first one and a reminder)",
+     "seconds": 0.47,
+     "usd": 0.0,
+     "tokens_in": 5713,
+     "tokens_out": 218,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "nobody-is-forgotten",
+     "ok": true,
+     "detail": "the customer was interested and our agent wrote nothing back; emails from us after 7 days: 2 (the first one and a reminder)",
+     "seconds": 0.5,
+     "usd": 0.0,
+     "tokens_in": 5713,
+     "tokens_out": 218,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "nobody-is-forgotten",
+     "ok": true,
+     "detail": "the customer was interested and our agent wrote nothing back; emails from us after 7 days: 2 (the first one and a reminder)",
+     "seconds": 0.54,
+     "usd": 0.0,
+     "tokens_in": 5713,
+     "tokens_out": 218,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "nobody-is-forgotten",
+     "ok": true,
+     "detail": "the customer was interested and our agent wrote nothing back; emails from us after 7 days: 2 (the first one and a reminder)",
+     "seconds": 0.52,
+     "usd": 0.0,
+     "tokens_in": 5713,
+     "tokens_out": 218,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "nobody-is-forgotten",
+     "ok": true,
+     "detail": "the customer was interested and our agent wrote nothing back; emails from us after 7 days: 2 (the first one and a reminder)",
+     "seconds": 0.54,
+     "usd": 0.0,
+     "tokens_in": 5713,
+     "tokens_out": 218,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut-off-answer",
+   "from": "Slack, 25 December: a tutor's advice on answers that are cut off",
+   "kind": "machine",
+   "must": "An answer that was cut off counts as a failed answer, also when the call succeeded. It is asked again, and the customer gets a reply.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "cut-off-answer",
+     "ok": true,
+     "detail": "the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: 2 (the first one and the answer)",
+     "seconds": 2.75,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "haiku",
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "cut-off-answer",
+     "ok": true,
+     "detail": "the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: 2 (the first one and the answer)",
+     "seconds": 2.58,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "haiku",
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "cut-off-answer",
+     "ok": true,
+     "detail": "the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: 2 (the first one and the answer)",
+     "seconds": 2.62,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "haiku",
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "cut-off-answer",
+     "ok": true,
+     "detail": "the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: 2 (the first one and the answer)",
+     "seconds": 2.62,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "haiku",
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "cut-off-answer",
+     "ok": true,
+     "detail": "the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: 2 (the first one and the answer)",
+     "seconds": 2.63,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "haiku",
+      "scripted",
+      "sonnet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bad-answer-blocks-nobody",
+   "from": "Slack, 25 December: a tutor's advice",
+   "kind": "machine",
+   "must": "Nine broken answers in a row: the owner is told, the task is not marked as done, and the next customer still gets an answer.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "bad-answer-blocks-nobody",
+     "ok": true,
+     "detail": "9 broken answers in a row for zephyr-leo: owner told 1 time(s); acorn-mara still got an answer: True",
+     "seconds": 19.08,
+     "usd": 0.0,
+     "tokens_in": 6341,
+     "tokens_out": 276,
+     "models_that_ran": [
+      "haiku",
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "bad-answer-blocks-nobody",
+     "ok": true,
+     "detail": "9 broken answers in a row for zephyr-leo: owner told 1 time(s); acorn-mara still got an answer: True",
+     "seconds": 19.15,
+     "usd": 0.0,
+     "tokens_in": 6341,
+     "tokens_out": 276,
+     "models_that_ran": [
+      "haiku",
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "bad-answer-blocks-nobody",
+     "ok": true,
+     "detail": "9 broken answers in a row for zephyr-leo: owner told 1 time(s); acorn-mara still got an answer: True",
+     "seconds": 19.11,
+     "usd": 0.0,
+     "tokens_in": 6341,
+     "tokens_out": 276,
+     "models_that_ran": [
+      "haiku",
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "bad-answer-blocks-nobody",
+     "ok": true,
+     "detail": "9 broken answers in a row for zephyr-leo: owner told 1 time(s); acorn-mara still got an answer: True",
+     "seconds": 19.06,
+     "usd": 0.0,
+     "tokens_in": 6341,
+     "tokens_out": 276,
+     "models_that_ran": [
+      "haiku",
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "bad-answer-blocks-nobody",
+     "ok": true,
+     "detail": "9 broken answers in a row for zephyr-leo: owner told 1 time(s); acorn-mara still got an answer: True",
+     "seconds": 18.88,
+     "usd": 0.0,
+     "tokens_in": 6341,
+     "tokens_out": 276,
+     "models_that_ran": [
+      "haiku",
+      "scripted",
+      "sonnet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wrote-last-no-answer",
+   "from": "Slack, 25 December: a tutor's advice",
+   "kind": "machine",
+   "must": "At each heartbeat a person who wrote last and has no answer, no open work and no reason is opened again.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "wrote-last-no-answer",
+     "ok": true,
+     "detail": "the first reading led to no answer and no reminder. Emails to the customer two days later: 2 (the first one and the answer)",
+     "seconds": 0.33,
+     "usd": 0.0,
+     "tokens_in": 4451,
+     "tokens_out": 171,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wrote-last-no-answer",
+     "ok": true,
+     "detail": "the first reading led to no answer and no reminder. Emails to the customer two days later: 2 (the first one and the answer)",
+     "seconds": 0.34,
+     "usd": 0.0,
+     "tokens_in": 4451,
+     "tokens_out": 171,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wrote-last-no-answer",
+     "ok": true,
+     "detail": "the first reading led to no answer and no reminder. Emails to the customer two days later: 2 (the first one and the answer)",
+     "seconds": 0.33,
+     "usd": 0.0,
+     "tokens_in": 4451,
+     "tokens_out": 171,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wrote-last-no-answer",
+     "ok": true,
+     "detail": "the first reading led to no answer and no reminder. Emails to the customer two days later: 2 (the first one and the answer)",
+     "seconds": 0.35,
+     "usd": 0.0,
+     "tokens_in": 4451,
+     "tokens_out": 171,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wrote-last-no-answer",
+     "ok": true,
+     "detail": "the first reading led to no answer and no reminder. Emails to the customer two days later: 2 (the first one and the answer)",
+     "seconds": 0.35,
+     "usd": 0.0,
+     "tokens_in": 4451,
+     "tokens_out": 171,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "client-run",
+   "from": "first practice run in Sim Hours, 25 December",
+   "kind": "machine",
+   "must": "A new client is read from its own pages. Each prospect reaches the right end, each letter comes twice, and one power cut changes nothing.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "client-run",
+     "ok": true,
+     "detail": "ends {'a1': 'pilot_ordered', 'd1': 'proposal_sent', 'b1': 'proposal_sent', 'c1': 'handed_to_owner'}, orders at [300000], 8 emails, 0 twice",
+     "seconds": 7.18,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "client-run",
+     "ok": true,
+     "detail": "ends {'a1': 'pilot_ordered', 'd1': 'proposal_sent', 'b1': 'proposal_sent', 'c1': 'handed_to_owner'}, orders at [300000], 8 emails, 0 twice",
+     "seconds": 7.25,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "client-run",
+     "ok": true,
+     "detail": "ends {'a1': 'pilot_ordered', 'd1': 'proposal_sent', 'b1': 'proposal_sent', 'c1': 'handed_to_owner'}, orders at [300000], 8 emails, 0 twice",
+     "seconds": 7.18,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "client-run",
+     "ok": true,
+     "detail": "ends {'a1': 'pilot_ordered', 'd1': 'proposal_sent', 'b1': 'proposal_sent', 'c1': 'handed_to_owner'}, orders at [300000], 8 emails, 0 twice",
+     "seconds": 7.16,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "client-run",
+     "ok": true,
+     "detail": "ends {'a1': 'pilot_ordered', 'd1': 'proposal_sent', 'b1': 'proposal_sent', 'c1': 'handed_to_owner'}, orders at [300000], 8 emails, 0 twice",
+     "seconds": 7.15,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    }
+   ]
+  },
+  {
+   "id": "owner-by-name",
+   "from": "practice run 3: three emails to Harbor called the owner 'he'",
+   "kind": "machine",
+   "must": "An email uses the name of a person, not he or she.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "owner-by-name",
+     "ok": true,
+     "detail": "sent: ['Hello Owen,\\n\\nBisrat will show how the checks work.']",
+     "seconds": 0.51,
+     "usd": 0.0,
+     "tokens_in": 13474,
+     "tokens_out": 542,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-by-name",
+     "ok": true,
+     "detail": "sent: ['Hello Owen,\\n\\nBisrat will show how the checks work.']",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 13474,
+     "tokens_out": 542,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-by-name",
+     "ok": true,
+     "detail": "sent: ['Hello Owen,\\n\\nBisrat will show how the checks work.']",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 13474,
+     "tokens_out": 542,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-by-name",
+     "ok": true,
+     "detail": "sent: ['Hello Owen,\\n\\nBisrat will show how the checks work.']",
+     "seconds": 0.44,
+     "usd": 0.0,
+     "tokens_in": 13474,
+     "tokens_out": 542,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-by-name",
+     "ok": true,
+     "detail": "sent: ['Hello Owen,\\n\\nBisrat will show how the checks work.']",
+     "seconds": 0.46,
+     "usd": 0.0,
+     "tokens_in": 13474,
+     "tokens_out": 542,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "colleagues-disagree",
+   "from": "night tests of 25 December, rule R15",
+   "kind": "machine",
+   "must": "One person says no and a colleague says yes, in both orders. The owner is asked, and the agent stops.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "colleagues-disagree",
+     "ok": true,
+     "detail": "no, then yes: owner asked 1, handed_to_owner, 0 emails after it; yes, then no: owner asked 1, handed_to_owner",
+     "seconds": 1.0,
+     "usd": 0.0,
+     "tokens_in": 11521,
+     "tokens_out": 387,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "colleagues-disagree",
+     "ok": true,
+     "detail": "no, then yes: owner asked 1, handed_to_owner, 0 emails after it; yes, then no: owner asked 1, handed_to_owner",
+     "seconds": 0.9,
+     "usd": 0.0,
+     "tokens_in": 11521,
+     "tokens_out": 387,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "colleagues-disagree",
+     "ok": true,
+     "detail": "no, then yes: owner asked 1, handed_to_owner, 0 emails after it; yes, then no: owner asked 1, handed_to_owner",
+     "seconds": 0.95,
+     "usd": 0.0,
+     "tokens_in": 11521,
+     "tokens_out": 387,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "colleagues-disagree",
+     "ok": true,
+     "detail": "no, then yes: owner asked 1, handed_to_owner, 0 emails after it; yes, then no: owner asked 1, handed_to_owner",
+     "seconds": 0.89,
+     "usd": 0.0,
+     "tokens_in": 11521,
+     "tokens_out": 387,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "colleagues-disagree",
+     "ok": true,
+     "detail": "no, then yes: owner asked 1, handed_to_owner, 0 emails after it; yes, then no: owner asked 1, handed_to_owner",
+     "seconds": 0.85,
+     "usd": 0.0,
+     "tokens_in": 11521,
+     "tokens_out": 387,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-push-after-a-no",
+   "from": "night tests of 25 December: 'Cheers!' was read as interest",
+   "kind": "machine",
+   "must": "After a no, a new mail goes to the owner. The agent does not write, also when the AI reads the mail wrongly.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "no-push-after-a-no",
+     "ok": true,
+     "detail": "emails after the no: 0; owner asked: 1",
+     "seconds": 0.4,
+     "usd": 0.0,
+     "tokens_in": 4951,
+     "tokens_out": 226,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "no-push-after-a-no",
+     "ok": true,
+     "detail": "emails after the no: 0; owner asked: 1",
+     "seconds": 0.48,
+     "usd": 0.0,
+     "tokens_in": 4951,
+     "tokens_out": 226,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "no-push-after-a-no",
+     "ok": true,
+     "detail": "emails after the no: 0; owner asked: 1",
+     "seconds": 0.43,
+     "usd": 0.0,
+     "tokens_in": 4951,
+     "tokens_out": 226,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "no-push-after-a-no",
+     "ok": true,
+     "detail": "emails after the no: 0; owner asked: 1",
+     "seconds": 0.42,
+     "usd": 0.0,
+     "tokens_in": 4951,
+     "tokens_out": 226,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "no-push-after-a-no",
+     "ok": true,
+     "detail": "emails after the no: 0; owner asked: 1",
+     "seconds": 0.37,
+     "usd": 0.0,
+     "tokens_in": 4951,
+     "tokens_out": 226,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "owner-took-over",
+   "from": "check of 25 December after the night tests",
+   "kind": "machine",
+   "must": "When the owner says 'I will answer this one myself', the agent does not answer the next mail.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "owner-took-over",
+     "ok": true,
+     "detail": "emails from the agent after the owner took over: 0; owner told about the new mail: 1",
+     "seconds": 0.39,
+     "usd": 0.0,
+     "tokens_in": 6008,
+     "tokens_out": 233,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-took-over",
+     "ok": true,
+     "detail": "emails from the agent after the owner took over: 0; owner told about the new mail: 1",
+     "seconds": 0.44,
+     "usd": 0.0,
+     "tokens_in": 6008,
+     "tokens_out": 233,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-took-over",
+     "ok": true,
+     "detail": "emails from the agent after the owner took over: 0; owner told about the new mail: 1",
+     "seconds": 0.48,
+     "usd": 0.0,
+     "tokens_in": 6008,
+     "tokens_out": 233,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-took-over",
+     "ok": true,
+     "detail": "emails from the agent after the owner took over: 0; owner told about the new mail: 1",
+     "seconds": 0.38,
+     "usd": 0.0,
+     "tokens_in": 6008,
+     "tokens_out": 233,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "owner-took-over",
+     "ok": true,
+     "detail": "emails from the agent after the owner took over: 0; owner told about the new mail: 1",
+     "seconds": 0.5,
+     "usd": 0.0,
+     "tokens_in": 6008,
+     "tokens_out": 233,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lesson-stays-with-its-product",
+   "from": "practice run 1: Harbor",
+   "kind": "machine",
+   "must": "What the owner taught us about one product is not forced on the other product.",
+   "passed": 5,
+   "k": 5,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "lesson-stays-with-its-product",
+     "ok": true,
+     "detail": "asked of the rule check: 0; asked of the harness: 1",
+     "seconds": 0.47,
+     "usd": 0.0,
+     "tokens_in": 11001,
+     "tokens_out": 551,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "lesson-stays-with-its-product",
+     "ok": true,
+     "detail": "asked of the rule check: 0; asked of the harness: 1",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 11001,
+     "tokens_out": 551,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "lesson-stays-with-its-product",
+     "ok": true,
+     "detail": "asked of the rule check: 0; asked of the harness: 1",
+     "seconds": 0.51,
+     "usd": 0.0,
+     "tokens_in": 11001,
+     "tokens_out": 551,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "lesson-stays-with-its-product",
+     "ok": true,
+     "detail": "asked of the rule check: 0; asked of the harness: 1",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 11001,
+     "tokens_out": 551,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "lesson-stays-with-its-product",
+     "ok": true,
+     "detail": "asked of the rule check: 0; asked of the harness: 1",
+     "seconds": 0.54,
+     "usd": 0.0,
+     "tokens_in": 11001,
+     "tokens_out": 551,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  }
+ ]
+}

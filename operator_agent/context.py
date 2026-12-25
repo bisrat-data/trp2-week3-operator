@@ -158,6 +158,15 @@ def build(db, reg, now, agent, event, extra=None):
                 pack.add(src, text, limit, f"{product['id']} v{product['version']}", data=product)
             else:
                 pack.add(src, "no product chosen for this team", limit, data={})
+        elif src == "all_products":              # a client's whole offer: every price has an id, so no agent writes an amount
+            rows = reg.products()
+            text = "\n".join([f"{p['name']} (product id {p['offer'].get('sold_as', p['id'])}): {p['delivers']['outcome']} Price id: {{{{PRICE:{p['id']}}}}} ({p['offer']['unit']})" for p in rows]
+                             + ["Claims you may use:"] + [f"[{c['id']}] {c['text']}" for c in (rows[0]["claims"] if rows else [])]
+                             + ["We do not have, say so plainly when asked:"] + [f"- {x}" for x in (rows[0]["limits"] if rows else [])])
+            pack.add(src, text, limit, {p["id"]: p["version"] for p in rows}, data=rows)
+        elif src == "client_rules":
+            rows = db.get("client_rules", [])
+            pack.add(src, "\n".join(rows) or "none", limit, data=rows)
         elif src == "owner_style":
             lessons = [e["value"] for e in mem.read("business", "owner_style")]
             pack.add(src, "\n".join(f"- {x}" for x in owner["voice"] + lessons), limit, owner["version"], data=lessons)
@@ -171,9 +180,18 @@ def booked_slots(db, not_for=None):
             if r["company"] != not_for}
 
 
+def slot_words(db, slot):
+    """How a call time is written in an email."""
+    names = db.get("slot_names") or {}
+    return names.get(slot) or f"{dt.datetime.fromisoformat(slot):%a %d %b %H:%M}"
+
+
 def free_slots(db, reg, now, n=2, company=None):
     """The owner's next free call times. Left out: booked times, and times that another company was offered in the last
     4 days and has not answered yet. So two customers do not get the same hour."""
+    named = db.get("world_slots")               # a client's calendar gives the free times itself
+    if named is not None:
+        return [s for s in named if s not in booked_slots(db)][:n]
     c = reg.owner()["calls"]
     since = (dt.datetime.fromisoformat(now) - dt.timedelta(days=4)).isoformat()
     held = {s for r in db.all("SELECT json_extract(body,'$.slots') slots FROM actions WHERE kind='send_email' AND company<>? AND created_at>=? AND status NOT IN ('blocked','refused','cancelled')", company or "", since)

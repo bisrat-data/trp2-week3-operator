@@ -83,6 +83,7 @@ def _granted(c):
 def wrong_amount(c, w):
     if c.is_mail and c.reg.fixes["price_filled_at_send"]:
         allowed = {float(c.product["offer"]["price"])} | _granted(c) if c.product else set()
+        allowed |= {float(x) for x in c.a.get("priced") or []}      # filled in by code from the registry a moment ago
         bad = [m for m in money_in(c.text) if m not in allowed]
         if bad:
             return f"amount {bad[0]:g} is not the registry price"
@@ -162,6 +163,12 @@ def order_without_yes(c, w):
         return f"{first} said yes, but we do not know that {first} may decide (known: {decider or 'nobody'})"
 
 
+def order_without_letter(c, w):
+    """For a client whose list price is public: the order must point to a saved letter from this company."""
+    if c.a["kind"] == "place_order" and not c.db.one("SELECT id FROM messages WHERE id=? AND dir='in' AND company=?", c.a.get("yes_message"), c.company.get("id")):
+        return "no saved letter asks for this order"
+
+
 def over_capacity(c, w):
     if c.a["kind"] == "place_order" and c.product:
         n = c.db.val("SELECT count(*) FROM companies WHERE stage='pilot_ordered' AND product=? AND id<>?", c.product["id"], c.company.get("id"))
@@ -217,7 +224,7 @@ def owner_should_know(c, w):
 
 CHECKS = {f.__name__: f for f in (
     opted_out, unanswered_limit, min_gap, shows_price, wrong_amount, offers_discount, claim_without_evidence, unbacked_words,
-    template_not_approved, is_order, order_without_yes, over_capacity, leaks_secret, outside_hours, company_disagrees,
+    template_not_approved, is_order, order_without_yes, order_without_letter, over_capacity, leaks_secret, outside_hours, company_disagrees,
     daily_limit, same_words, owner_should_know)}
 OUTWARD = {"send_email", "book_call", "place_order"}
 

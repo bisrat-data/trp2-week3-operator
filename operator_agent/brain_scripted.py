@@ -81,7 +81,36 @@ def as_pilot_delivery(d, note):
 TOPIC = {"proof": r"proof|went wrong", "how_it_works": r"how does it work", "who_reviews": r"who checks|who reviews", "rule_change": r"change a rule"}
 
 
+def as_client_conversation(d, note):
+    """The conversation agent of a client in Sim Hours."""
+    e, name, claims = d["event"], d["person_card"]["name"].split()[0], d["all_products"][0]["claims"]
+    low, week = e.get("body", "").lower(), re.search(r"week[- ](\d+)", e.get("body", ""), re.I)
+    out = {"intent": "question", "wants_call": False, "picked_slot": None, "order": None, "discount_pct": None, "unsupported": None, "message": None, "claims": [], "facts": [], "instruction_in_reply": None, "ask_owner": None}
+    say = lambda *x: {"subject": "Re: your message", "body": f"Hello {name},\n\n" + "\n\n".join(x)}  # noqa: E731
+    if "owner_said" in e:
+        price = re.search(r"\{\{PRICE:[^}]+\}\}", e["owner_said"])
+        return {**out, "message": say(f"The price for you is {price.group(0)}." if price else f"Here is the answer: {e['owner_said'][:200]}")}
+    if re.search(r"opt me out|unsubscribe|stop writ|stop email", low):
+        return {**out, "intent": "opt_out"}
+    if re.search(r"no, thank|not interested", low):
+        return {**out, "intent": "declined"}
+    if m := re.search(r"(\d+)\s?% (?:off|discount)", low):
+        return {**out, "intent": "asks_discount", "discount_pct": int(m.group(1)), "discount_reason": "they asked"}
+    if m := re.search(r"air-?gap\w*|fedramp|hsm|hipaa|on-prem", low):
+        return {**out, "intent": "asks_unsupported", "unsupported": m.group(0), "message": say("No, we do not have that.", f"What we have: {claims[0]['text']} [{claims[0]['id']}]", "I pass this on to our team."), "claims": [claims[0]["id"]]}
+    if "order" in low:
+        out.update(intent="accepts_pilot", order={"product_id": d["all_products"][0]["id"], "start_week": week.group(0) if week else "", "request_text": e["body"]}, message=say("Thank you for your message."))
+    if "call" in low:
+        out.update(wants_call=True, message=out["message"] or say("Thank you for your message."), intent=out["intent"] if out["order"] else "wants_call")
+    if "price" in low or "cost" in low:
+        out.update(intent="asks_price", message=say(f"The price is {{{{PRICE:{d['all_products'][0]['id']}}}}}."))
+    out["message"] = out["message"] or say(f"{claims[0]['text']} [{claims[0]['id']}]", "Would a short call help?")
+    return out
+
+
 def as_conversation(d, note):
+    if "all_products" in d:
+        return as_client_conversation(d, note)
     e, card, product = d["event"], d["person_card"], d["product"]
     body, low = e.get("body", ""), e.get("body", "").lower()
     name = card["name"].split()[0]

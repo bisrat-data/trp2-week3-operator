@@ -56,7 +56,8 @@ def test_slow_work_is_deferred_and_then_kept(tmp_path, monkeypatch):
         assert (await a.deliver("e1", "tick", "n", {}))["status"] == "deferred"
         assert a.status()["state"] == "working"
         await asyncio.sleep(0.3)
-        assert (await a.deliver("e1", "tick", "n", {}))["status"] == "handled" and b.calls == 1
+        assert (await a.deliver("e1", "tick", "n", {}))["status"] == "deferred" and b.calls == 1      # a repeat gets the first answer, the work was done once
+        assert a.status()["state"] == "idle"
     asyncio.run(go())
 
 

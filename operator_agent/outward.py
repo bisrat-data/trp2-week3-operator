@@ -114,8 +114,8 @@ class Outward:
             raw = raw.replace("{{PRICE}}", price)
             filled.append(price)
         if "{{SLOTS}}" in raw:
-            text = " or ".join(f"{dt.datetime.fromisoformat(s):%a %d %b %H:%M}" for s in a.get("slots", []))
-            raw = raw.replace("{{SLOTS}}", text + " (Nairobi time)")
+            text = " or ".join(context.slot_words(self.db, s) for s in a.get("slots") or [])
+            raw = raw.replace("{{SLOTS}}", text + ("" if self.db.get("slot_names") else " (Nairobi time)"))
             filled.append(text)
         a["filled"] = " ".join(filled)
         versions = {"owner": self.reg.owner()["version"], **({product["id"]: product["version"]} if product else {})}
@@ -158,7 +158,7 @@ class Outward:
                 self.set(s["key"], "later")
                 self.db.add_event(f"retry:{s['key']}:{due}", "action.retry", due, row["person"], row["company"], {"key": s["key"]})
                 return {"next": "stop"}
-        if a.get("slots"):                               # written yesterday, leaves today: is each time still free, and not in the next hours?
+        if a.get("slots") and self.db.get("world_slots") is None:     # written yesterday, leaves today: is each time still free, and not in the next hours?
             soon = (dt.datetime.fromisoformat(self.now) + dt.timedelta(hours=12)).isoformat()
             if any(x < soon or x in context.booked_slots(self.db, row["company"]) for x in a["slots"]):
                 a["slots"] = context.free_slots(self.db, self.reg, self.now, company=row["company"])

@@ -23,7 +23,7 @@ log = logging.getLogger("door")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HOME = pathlib.Path(os.environ.get("OPERATOR_RUNS", ROOT / "work/simhours"))
 VERSION = "0.1.0"
-ANSWER_WITHIN = float(os.environ.get("OPERATOR_ANSWER_WITHIN", "45"))
+ANSWER_WITHIN = float(os.environ.get("OPERATOR_ANSWER_WITHIN", "52"))
 HIDE = ("token", "secret", "key", "password", "authorization")
 
 
@@ -79,7 +79,14 @@ class Door:
         if old:
             return old
         self.db.execute("INSERT OR IGNORE INTO sessions(run_id,input,at) VALUES(?,?,?)", (run_id, json.dumps({"run_id": run_id, **given}), time.time()))
-        self.record("session", {"run_id": run_id, **given})
+        if f"look:{run_id}" not in self.tasks:
+            self.record("session", {"run_id": run_id, **given})
+        if hasattr(self.brain, "before_accept"):       # the brain may look around first; a repeat of this call waits for the same work
+            if f"look:{run_id}" not in self.tasks:
+                self.go(f"look:{run_id}", self.brain.before_accept(self, self.session()))
+            await asyncio.wait([self.tasks[f"look:{run_id}"]], timeout=52)
+            if self.first("start", run_id):
+                return self.first("start", run_id)
         answer = self.keep("start", run_id, {"accepted": True, "message": "session opened"})
         if self.brain:
             self.go(f"open:{run_id}", self.brain.open_session(self, self.session()))
@@ -98,7 +105,7 @@ class Door:
         try:
             return await asyncio.wait_for(asyncio.shield(self.tasks[event_id]), ANSWER_WITHIN)
         except asyncio.TimeoutError:           # honest: still working; the work goes on and is kept
-            return {"event_id": event_id, "status": "deferred", "summary": "still working on it; it will be done once"}
+            return self.keep("event", event_id, {"event_id": event_id, "status": "deferred", "summary": "still working on it; it will be done once"})
 
     async def work(self, event_id, kind, now, payload):
         if not self.brain:

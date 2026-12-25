@@ -57,7 +57,7 @@ class Registry:
         return self._read(self.folder / "products" / f"{id}.yaml")
 
     def products(self, status="live"):
-        files = [p for p in sorted((self.folder / "products").glob("*.yaml")) if not p.name.endswith(".src.yaml")]
+        files = [p for p in sorted((self.folder / "products").glob("*.yaml"), key=lambda p: p.stem) if not p.name.endswith(".src.yaml")]
         return [e for e in map(self._read, files) if status is None or e["status"] == status]
 
     def agent(self, id):

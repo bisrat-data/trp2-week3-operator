@@ -1,0 +1,93 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "5c8060d",
+ "uncommitted_changes": true,
+ "finished_at": "20261225-110232",
+ "cases": 1,
+ "pass_k": 0,
+ "usd": 0.0,
+ "rows": [
+  {
+   "id": "cut-off-answer",
+   "from": "Slack, 25 December: a tutor's advice on answers that are cut off",
+   "kind": "machine",
+   "must": "An answer that was cut off counts as a failed answer, also when the call succeeded. It is asked again, and the customer gets a reply.",
+   "passed": 0,
+   "k": 5,
+   "pass_k": false,
+   "tries": [
+    {
+     "case": "cut-off-answer",
+     "ok": false,
+     "detail": "the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: 1 (the first one and the answer)",
+     "seconds": 0.56,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "cut-off-answer",
+     "ok": false,
+     "detail": "the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: 1 (the first one and the answer)",
+     "seconds": 0.57,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "cut-off-answer",
+     "ok": false,
+     "detail": "the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: 1 (the first one and the answer)",
+     "seconds": 0.57,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "cut-off-answer",
+     "ok": false,
+     "detail": "the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: 1 (the first one and the answer)",
+     "seconds": 0.55,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted",
+      "sonnet"
+     ]
+    },
+    {
+     "case": "cut-off-answer",
+     "ok": false,
+     "detail": "the AI's answer was cut off, but the call 'succeeded'. Emails to the customer after one day: 1 (the first one and the answer)",
+     "seconds": 0.4,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted",
+      "sonnet"
+     ]
+    }
+   ]
+  }
+ ]
+}

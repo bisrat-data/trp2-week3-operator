@@ -4,6 +4,7 @@ Adapted from Week 2 (harness/relay.py), which ran 19 times there. Kept: 4 clerks
 a reply that survives a lost line, reconnecting. Removed: everything about orders and webhooks. New: the 5 operator tools.
 
 Run:  python -m simhours.relay            (SIMHOURS_OPERATOR_RELAY_KEY must be set)
+      python -m simhours.relay --look-only   (lists the tools, writes nothing)
       python -m simhours.relay --check    (only tests the key)
 """
 import asyncio
@@ -17,8 +18,10 @@ import httpx2 as httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
+from operator_agent import models
 from simhours.backoff import HttpWatch, wait_seconds
 from simhours.door import Door
+from simhours.client_office import ClientOffice
 from simhours.world import Recorder
 
 log = logging.getLogger("relay")
@@ -165,10 +168,22 @@ async def check(key):
     print("key accepted" if r.status_code == 200 else f"HTTP {r.status_code}: key NOT accepted")
 
 
+async def main(key):
+    if "--look-only" in sys.argv:
+        return await Relay(Door(brain=Recorder())).run(key)
+    if models.provider() == "scripted":
+        raise SystemExit("OPERATOR_MODEL is not set: with the pretend AI a run would be worthless. Start with OPERATOR_MODEL=claude-cli")
+    models.hello()                                    # fail now, not in the middle of a run
+    office = ClientOffice()
+    door = Door(brain=office)
+    await office.resume(door)
+    await Relay(door).run(key)
+
+
 if __name__ == "__main__":
     key = os.environ.get("SIMHOURS_OPERATOR_RELAY_KEY", "")
     if not key:
         raise SystemExit("SIMHOURS_OPERATOR_RELAY_KEY is not set")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx2").setLevel(logging.WARNING)
-    asyncio.run(check(key) if "--check" in sys.argv else Relay(Door(brain=Recorder())).run(key))
+    asyncio.run(check(key) if "--check" in sys.argv else main(key))

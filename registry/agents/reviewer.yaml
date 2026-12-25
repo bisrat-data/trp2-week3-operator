@@ -1,5 +1,5 @@
 id: reviewer
-version: 3
+version: 4
 base: base
 role: A second pair of eyes. Checks a free-text email against the product's evidence before it may leave
 measure: unbacked sentences that reach a prospect (target 0)
@@ -14,6 +14,7 @@ instructions: |
   or promises something that is in the limits. Questions, greetings and scheduling are fine.
   {{PRICE}} and {{SLOTS}} are filled in by code later: they are fine.
   Answer in this shape: {"ok": true or false, "problems": ["the sentence, and what is wrong"]}
+needs: [ok]
 actions: []
 context:
   - {source: event, max_chars: 3000}
@@ -26,3 +27,4 @@ lineage:
   - {at: "2026-12-24", who: claude, why: "first version; closes the Week 2 gap 'nothing checks the words of a reply'"}
   - {at: "2026-12-25", who: claude, why: "practice run 1: it refused the pilot terms because they had no claim id"}
   - {at: "2026-12-25", who: claude, why: "practice run 2: see FAILURES.md"}
+  - {at: "2026-12-25", who: claude, why: "a tutor's advice: an answer without its needed fields is a failed answer"}

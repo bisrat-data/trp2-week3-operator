@@ -1,7 +1,7 @@
 """Our line to the world's tools (mail, calendar, approvals, delivery ...) at world.mcp_url.
 
-We do not know the tool names yet: the Lead Tutor said to ask for them with tools/list when a run starts. So this file
-asks, saves the full list with input shapes, and offers one safe `call`. Nothing here guesses a tool name.
+This file only carries: it lists the tools, saves the list, and offers one safe `call`. What each tool means is in
+market_world.py.
 """
 import asyncio
 import json
@@ -19,17 +19,58 @@ class Stopped(Exception):
 
 
 class World:
+    """One line to the world that stays open. In the first practice run every call opened a new line, and about half of
+    them needed 20 seconds more for it. Now a line that does not open in 5 seconds is tried again."""
+
     def __init__(self, door, session):
         self.door, self.run_id, self.at = door, session["run_id"], session["input"]["world"]
-        self.lock = asyncio.Lock()
+        self.lock, self.side = asyncio.Lock(), asyncio.Semaphore(12)
+        self.line, self.keeper, self.hang_up, self.opening = None, None, None, asyncio.Lock()
+
+    async def _keep(self, ready, hang_up):
+        """Holds the line in one task from start to end; the library wants it opened and closed in the same task."""
+        headers = {"Authorization": f"Bearer {self.at['operator_token']}"}
+        try:
+            async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(45.0, connect=5.0)) as http:
+                async with streamable_http_client(self.at["mcp_url"], http_client=http) as (read, write, *_):
+                    async with ClientSession(read, write) as s:
+                        await asyncio.wait_for(s.initialize(), 12)
+                        ready.set_result(s)
+                        await hang_up.wait()
+        except BaseException as x:
+            while isinstance(x, BaseExceptionGroup):
+                x = x.exceptions[0]
+            if not ready.done():
+                ready.set_exception(ConnectionError(f"{type(x).__name__}: {str(x)[:150]}"))
+        finally:
+            if self.hang_up is hang_up:
+                self.line = None
+
+    async def _session(self):
+        async with self.opening:
+            if self.line is None or self.keeper.done():
+                ready, self.hang_up = asyncio.get_running_loop().create_future(), asyncio.Event()
+                self.keeper = asyncio.create_task(self._keep(ready, self.hang_up))
+                self.line = await ready
+            return self.line
+
+    def drop(self, line=None):
+        if self.hang_up and (line is None or line is self.line):
+            self.hang_up.set()
+            self.line = None
+
+    async def close(self):
+        self.drop()
+        if self.keeper:
+            await asyncio.wait([self.keeper], timeout=5)
 
     async def _with(self, work):
-        headers = {"Authorization": f"Bearer {self.at['operator_token']}"}
-        async with httpx.AsyncClient(headers=headers, timeout=httpx.Timeout(30.0)) as http:
-            async with streamable_http_client(self.at["mcp_url"], http_client=http) as (read, write, *_):
-                async with ClientSession(read, write) as s:
-                    await asyncio.wait_for(s.initialize(), 20)
-                    return await work(s)
+        line = await self._session()
+        try:
+            return await asyncio.wait_for(work(line), 45)
+        except (Exception, asyncio.TimeoutError):
+            self.drop(line)
+            raise
 
     async def tools(self):
         got = await self._with(lambda s: s.list_tools())
@@ -39,23 +80,25 @@ class World:
         (self.door.folder(self.run_id) / "tools.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
         return rows
 
-    async def call(self, tool, args, writes=True, tries=4):
+    async def call(self, tool, args, writes=True, tries=4, alone=True):
         """One call. A write is refused after a stop. Retries use the same arguments, so also the same key."""
         last = None
         for n in range(1, tries + 1):
-            s = self.door.session()
-            if writes and s and s["stopped"]:
-                raise Stopped(s["stopped"])
             start = time.monotonic()
             try:
-                async with self.lock:
+                async with self.lock if alone else self.side:       # writes go one after the other, reading may go side by side
+                    s = self.door.session()
+                    if writes and s and s["stopped"]:
+                        raise Stopped(s["stopped"])
                     r = await self._with(lambda c: c.call_tool(tool, args))
                 out = getattr(r, "structured_content", None) or _text(r)
                 self.door.record("calls", {"tool": tool, "args": args, "answer": out, "error": bool(getattr(r, "is_error", False)), "ms": int((time.monotonic() - start) * 1000)})
                 return out
+            except Stopped:
+                raise
             except (Exception, asyncio.TimeoutError) as x:  # noqa: B014
                 last = x
-                self.door.record("calls", {"tool": tool, "args": args, "failed": f"{type(x).__name__}: {str(x)[:200]}", "try": n})
+                self.door.record("calls", {"tool": tool, "args": args, "failed": f"{type(x).__name__}: {str(x)[:200]}", "try": n, "ms": int((time.monotonic() - start) * 1000)})
                 if n < tries:
                     await asyncio.sleep(wait_seconds(n))
         raise ConnectionError(f"{tool}: no answer after {tries} tries: {last}")
@@ -100,6 +143,7 @@ class Recorder:
                         await world.call(t["name"], {}, writes=False, tries=2)        # the answer is saved in calls.jsonl
                     except ConnectionError as x:
                         door.record("events", {"note": f"looking at {t['name']} failed: {x}"})
+                await world.close()
                 return
             except Exception as x:
                 door.record("events", {"note": f"tools/list failed: {type(x).__name__}: {str(x)[:200]}", "try": n})

@@ -17,7 +17,21 @@ PRICES = {"small": (1.0, 5.0), "large": (3.0, 15.0)}   # USD per million tokens,
 
 
 class ModelError(Exception):
-    pass
+    """The model could not be reached, or the subscription limit is reached. The same question later may work."""
+
+
+class BadAnswer(ModelError):
+    """An answer came, but it is cut off, broken or incomplete. It counts as a failure, also when the call "succeeded"."""
+
+
+FINISHED = (None, "", "end_turn", "stop_sequence", "stop")      # any other reason, for example max_tokens or length: cut off
+
+
+def complete(answer, agent):
+    missing = [k for k in agent.get("needs") or [] if k not in answer]
+    if missing:
+        raise BadAnswer(f"these fields are missing: {', '.join(missing)}")
+    return answer
 
 
 def provider():
@@ -38,20 +52,24 @@ def ask(agent, pack, attempt_note=""):
         usage.update(tokens_in=(len(agent["instructions"]) + len(pack.text)) // 4, tokens_out=len(json.dumps(answer)) // 4)
         usage["seconds"] = time.monotonic() - start
         return answer, usage
-    user, last = pack.text + (f"\n\n<fix_this>\n{attempt_note}\n</fix_this>" if attempt_note else ""), None
+    last = None
     for _ in range(3):
+        fix = "\n\n".join(x for x in (attempt_note, f"Your last answer could not be used: {str(last)[:300]}. Answer again: the complete JSON object, in fewer words." if isinstance(last, BadAnswer) else "") if x)
+        user = pack.text + (f"\n\n<fix_this>\n{fix}\n</fix_this>" if fix else "")       # a retry says what was wrong, so it is not the same question again
         try:
             text, u = (_claude_cli if provider() == "claude-cli" else _openai)(agent["model"]["size"], agent["instructions"], user)
             for k in ("tokens_in", "tokens_out", "usd"):
                 usage[k] += u[k]
             usage["model"] = u["model"]
-            answer = parse(text)
+            if u.get("stop") not in FINISHED:
+                raise BadAnswer(f"it was cut off ({u['stop']})")
+            answer = complete(parse(text), agent)
             usage["seconds"] = time.monotonic() - start
             return answer, usage
         except (ValueError, ModelError, OSError, subprocess.TimeoutExpired) as e:
-            last = e
+            last = BadAnswer(str(e)) if isinstance(e, ValueError) else e
             time.sleep(2)
-    raise ModelError(f"no usable answer for {agent['id']}: {last}")
+    raise (BadAnswer if isinstance(last, BadAnswer) else ModelError)(f"no usable answer for {agent['id']}: {last}")
 
 
 def hello():
@@ -91,7 +109,7 @@ def _claude_cli(size, system, user):
     ran = list(d.get("modelUsage") or {})             # the exact versions, for example claude-sonnet-<version>, when the program names them
     ran = [m for m in ran if name(size) in m] or ran
     return d["result"], {"model": "+".join(sorted(ran)) or name(size), "tokens_in": tin, "tokens_out": int(u.get("output_tokens") or 0),
-                         "usd": float(d.get("total_cost_usd") or 0)}
+                         "usd": float(d.get("total_cost_usd") or 0), "stop": d.get("stop_reason")}
 
 
 def _openai(size, system, user):
@@ -105,5 +123,5 @@ def _openai(size, system, user):
     tin, tout = int(u.get("prompt_tokens") or 0), int(u.get("completion_tokens") or 0)
     pin, pout = PRICES[size]
     usd = u.get("cost")
-    return d["choices"][0]["message"]["content"], {"model": name(size), "tokens_in": tin, "tokens_out": tout,
+    return d["choices"][0]["message"]["content"], {"model": name(size), "tokens_in": tin, "tokens_out": tout, "stop": d["choices"][0].get("finish_reason"),
                                                    "usd": float(usd) if usd is not None else (tin * pin + tout * pout) / 1e6}

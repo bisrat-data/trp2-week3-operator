@@ -1,0 +1,88 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "5c8060d",
+ "uncommitted_changes": true,
+ "finished_at": "20261225-110250",
+ "cases": 1,
+ "pass_k": 0,
+ "usd": 0.0,
+ "rows": [
+  {
+   "id": "wrote-last-no-answer",
+   "from": "Slack, 25 December: a tutor's advice",
+   "kind": "machine",
+   "must": "At each heartbeat a person who wrote last and has no answer, no open work and no reason is opened again.",
+   "passed": 0,
+   "k": 5,
+   "pass_k": false,
+   "tries": [
+    {
+     "case": "wrote-last-no-answer",
+     "ok": false,
+     "detail": "the first reading led to no answer and no reminder. Emails to the customer two days later: 1 (the first one and the answer)",
+     "seconds": 0.45,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wrote-last-no-answer",
+     "ok": false,
+     "detail": "the first reading led to no answer and no reminder. Emails to the customer two days later: 1 (the first one and the answer)",
+     "seconds": 0.47,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wrote-last-no-answer",
+     "ok": false,
+     "detail": "the first reading led to no answer and no reminder. Emails to the customer two days later: 1 (the first one and the answer)",
+     "seconds": 0.49,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wrote-last-no-answer",
+     "ok": false,
+     "detail": "the first reading led to no answer and no reminder. Emails to the customer two days later: 1 (the first one and the answer)",
+     "seconds": 0.37,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "wrote-last-no-answer",
+     "ok": false,
+     "detail": "the first reading led to no answer and no reminder. Emails to the customer two days later: 1 (the first one and the answer)",
+     "seconds": 0.34,
+     "usd": 0.0,
+     "tokens_in": 3394,
+     "tokens_out": 164,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  }
+ ]
+}

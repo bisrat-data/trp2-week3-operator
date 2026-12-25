@@ -25,7 +25,7 @@ python -m scripts.make_docs                          # writes the numbers into t
 
 If it stops (Ctrl-C, no internet, model limit), run the same first command again. It goes on where it was.
 
-The evals: `OPERATOR_MODEL=claude-cli python -m evals.run --k 3`. The door test: `python -m simhours.local`. Sim Hours: `python -m simhours.relay` with the key in `SIMHOURS_OPERATOR_RELAY_KEY`.
+The evals: `OPERATOR_MODEL=claude-cli python -m evals.run --k 3`. The door test: `python -m simhours.local`. A client run on this computer: `python -m simhours.rehearse`. Sim Hours: `OPERATOR_MODEL=claude-cli python -m simhours.relay` with the key in `SIMHOURS_OPERATOR_RELAY_KEY`.
 
 ## What is where
 
@@ -34,7 +34,7 @@ The evals: `OPERATOR_MODEL=claude-cli python -m evals.run --k 3`. The door test:
 | `registry/` | The owner, the products, the agents and the templates, as data with schemas |
 | `operator_agent/` | The shared loop (`engine.py`), rules (`policy.py`), safe sending (`outward.py`), context, memory |
 | `market/` | 35 simulated teams, the owner's script, the four-week run |
-| `simhours/` | The door for the Sim Hours market week (operator contract v1) |
+| `simhours/` | The door for the Sim Hours market week (operator contract v1). `client.py` turns a client's own pages into registry entries, `client_engine.py` adds the CRM steps, `rehearse.py` plays a whole run on this computer |
 | `evals/` | The exam: cases, runner, results |
 | `memory/`, `traces/` | What the system remembered each week, and every step it took |
 | `evidence/` | Week 2 files behind our product claims, and the sales week's files |

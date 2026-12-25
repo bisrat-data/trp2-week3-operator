@@ -46,13 +46,15 @@ class J(TypedDict, total=False):
 
 
 class Engine:
+    OUT, ORDER = Outward, "due_at, seq"
+    TRY_AGAIN_HOURS = 1        # after a bad answer from the AI
     def __init__(self, folder, reg, world, first_per_day=4):
         folder = pathlib.Path(folder)
         self.db, self.reg, self.world, self.first_per_day = DB(folder / "office.db"), reg, world, first_per_day
         self.mem = Memory(self.db)
         # one saver for both graphs: it has the lock that keeps two threads from mixing their writes
         saver = SqliteSaver(sqlite3.connect(folder / "checkpoints.db", check_same_thread=False))
-        self.out = Outward(self.db, reg, world, saver)
+        self.out = self.OUT(self.db, reg, world, saver)
         g = StateGraph(J)
         for name in ("think", "review", "act"):
             g.add_node(name, getattr(self, "_" + name))
@@ -85,31 +87,70 @@ class Engine:
             self.out.start(a["key"])
         return len(half) + len(running)
 
-    def run_due(self, now):
-        """Handle every event that is due, oldest first. Answers how many."""
+    def run_due(self, now, limit=None, skip=()):
+        """Handle every event that is due, oldest first. Answers how many. `limit` stops after so many, `skip` leaves some kinds for later."""
         self.set_now(now)
         n = 0
-        while True:
-            q = "SELECT * FROM events WHERE status='new' AND due_at<=? "
+        while limit is None or n < limit:
+            q = "SELECT * FROM events WHERE status='new' AND due_at<=? " + "".join(f"AND type<>'{t}' " for t in skip)
             if self.db.get("stopped"):          # stopped: only the owner's own words are read
                 q += "AND type IN ('owner.resume','owner.changed','owner.stop') "
-            e = self.db.one(q + "ORDER BY due_at, seq LIMIT 1", now)
+            e = self.db.one(q + f"ORDER BY {self.ORDER} LIMIT 1", now)
             if not e:
                 return n
             self.db.run("UPDATE events SET status='running' WHERE id=?", e["id"])
             self.handle(e)
             n += 1
+        return n
 
     def handle(self, e):
         e["payload"] = json.loads(e["payload"]) if isinstance(e["payload"], str) else e["payload"]
         gone = e["person"] and self.db.val("SELECT forgotten FROM people WHERE id=?", e["person"])
-        note = "forgotten" if gone else self.dispatch(e)
+        try:
+            note = "forgotten" if gone else self.dispatch(e)
+        except models.BadAnswer as x:             # one bad answer never stops the work for the others, and never counts as done
+            note = self.park(e, x)
         for thread in self.db.get("wipe", []):           # "forget me" also means the saved steps of LangGraph
             self.graph.checkpointer.delete_thread(thread)
         self.db.put("wipe", [])
         if note == "later":
             return
         self.db.run("UPDATE events SET status=?, note=? WHERE id=?", "new" if note == "stopped" else "done", note, e["id"])
+
+    def park(self, e, x):
+        """No usable answer after all tries: try the whole step again an hour later, twice. After that a person takes it."""
+        n = self.db.get("bad:" + e["id"], 0) + 1
+        self.db.put("bad:" + e["id"], n)
+        self.log(e, "model", "no usable answer", str(x)[:300], detail={"time": n})
+        if n < 3:
+            self.db.run("UPDATE events SET status='new', due_at=? WHERE id=?", (dt.datetime.fromisoformat(self.now) + dt.timedelta(hours=self.TRY_AGAIN_HOURS)).isoformat(), e["id"])
+            return "later"
+        self.ask_owner(e, f"The AI gave no usable answer three times ({e['type']}, {self.company(e).get('name') or 'no team'}). Please look at it yourself.", kind="model_failed")
+        if e["company"] and e["type"] in ("mail.received", "mail.unanswered", "owner.answered"):
+            stage(self.db, e["company"], "handed_to_owner", "the AI gave no usable answer, a person must reply", self.now)
+        return "handed to the owner"
+
+    def sweep(self):
+        """Who wrote last, and has no answer, no open work and no reason why not? Nobody may be lost between two chairs."""
+        found = []
+        for m in self.db.all("SELECT m.* FROM messages m JOIN people p ON p.id=m.person JOIN companies c ON c.id=m.company WHERE m.dir='in' AND p.opted_out IS NULL AND p.forgotten=0 "
+                             "AND m.seq=(SELECT max(seq) FROM messages WHERE person=m.person)"):
+            c, meta = self.db.one("SELECT * FROM companies WHERE id=?", m["company"]), json.loads(m["meta"] or "{}")
+            if c["stage"] in ENDS | {"handed_to_owner"} or meta.get("intent") in ("courtesy", "declined") or meta.get("reopened"):
+                continue
+            work = (self.db.val("SELECT count(*) FROM events WHERE person=? AND status IN ('new','running') AND (type<>'followup.due' OR json_extract(payload,'$.resume')=1)", m["person"])
+                    + self.db.val("SELECT count(*) FROM approvals WHERE person=? AND status='open'", m["person"])
+                    + self.db.val("SELECT count(*) FROM actions WHERE person=? AND status IN ('planned','waiting','later','ready','sending')", m["person"]))
+            if work:
+                continue
+            self.db.run("UPDATE messages SET meta=json_set(coalesce(meta,'{}'),'$.reopened',1) WHERE id=?", m["id"])
+            self.db.add_event(f"again:{m['id']}", "mail.unanswered", self.now, m["person"], m["company"], {"message_id": m["id"], "subject": m["subject"], "body": m["body"], "source": meta.get("source")})
+            found.append(m["person"])
+        return found
+
+    def on_mail_unanswered(self, e, p):
+        self.log(e, "event", "reopened", "this person wrote last and got no answer")
+        return self.run_agent(e, self.reg.agent("conversation"))
 
     def log(self, e, step, action, reason=None, **kw):
         trace.write(self.db, self.now, step, event=e, action=action, reason=reason, **kw)
@@ -305,6 +346,7 @@ class Engine:
             for c in ready[:self.first_per_day]:
                 self.db.add_event(f"first:{c['pid']}", "outreach.due", self.now, c["pid"], c["id"])
                 did.append(f"first email to {c['id']}")
+        did += [f"{x} wrote last and got no answer: opened again" for x in self.sweep()]
         self.log(e, "heartbeat", "acted" if did else "nothing to do", "; ".join(did) or "pipeline checked")
         told = self.db.get("tell_owner", [])
         if told:
@@ -338,7 +380,7 @@ class Engine:
         return {"output": self.call(agent, e, self.extra(e))}
 
     def extra(self, e):
-        if e["type"] in ("mail.received", "owner.answered"):
+        if e["type"] in ("mail.received", "mail.unanswered", "owner.answered"):
             return {"offered_slots": self.offered(e["company"])}
         return {}
 

@@ -5,7 +5,7 @@
   "additionalProperties": false,
   "required": ["id", "version", "status", "owner", "name", "delivers", "offer", "released_commit", "claims", "limits", "delivery_channel", "capacity", "objections", "lineage"],
   "properties": {
-    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]+$"},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9._-]+$"},
     "version": {"type": "integer", "minimum": 1},
     "status": {"enum": ["draft", "live", "paused", "retired"]},
     "owner": {"type": "string"},
@@ -25,7 +25,8 @@
       "properties": {
         "price": {"type": "number", "exclusiveMinimum": 0}, "currency": {"type": "string"},
         "unit": {"type": "string"}, "pilot_terms": {"type": "string"},
-        "discounts_approved": {"type": "array", "items": {"type": "string"}}
+        "discounts_approved": {"type": "array", "items": {"type": "string"}},
+        "sold_as": {"type": "string"}, "price_name": {"type": "string"}
       }
     },
     "released_commit": {"type": "string", "pattern": "^[0-9a-f]{7,40}$"},
@@ -38,7 +39,7 @@
           "id": {"type": "string", "pattern": "^[A-Z][0-9]{2}$"}, "text": {"type": "string"},
           "file": {"type": "string"}, "quote": {"type": "string", "minLength": 5},
           "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-          "commit": {"type": "string"}, "measured_at": {"type": "string"}
+          "commit": {"type": "string"}, "measured_at": {"type": "string"}, "ref": {"type": "string"}
         }
       }
     },

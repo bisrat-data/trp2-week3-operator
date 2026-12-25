@@ -1,5 +1,5 @@
 id: research
-version: 2
+version: 3
 base: base
 role: Reads the public profile of a new team and decides if a product fits, and who to write to
 measure: share of contacted teams that fit
@@ -11,6 +11,7 @@ instructions: |
    "facts": [{"key": "short_name", "value": "fact from the profile"}]}
   Our customers are the teams that build or run such desks. A profile that says "builds refund desks for shops" describes a team with this need, even when it names no problem.
   "fit" is "none" when the need is in a product's unfit list or in no list. When you are not sure between "none" and "medium", say "medium". Prefer the person whose role can decide.
+needs: [fit, product_id, contact]
 actions: [remember, set_stage, schedule]
 context:
   - {source: event, max_chars: 3000}
@@ -22,3 +23,4 @@ evals: [research-skips-unfit]
 lineage:
   - {at: "2026-12-24", who: claude, why: "first version"}
   - {at: "2026-12-25", who: claude, why: "practice run 1: two teams that build desks were called 'not a fit'"}
+  - {at: "2026-12-25", who: claude, why: "a tutor's advice: an answer without its needed fields is a failed answer"}
