@@ -42,6 +42,7 @@
 - {id: wrote-last-no-answer, from: "Slack, 25 December: a tutor's advice", kind: machine, must: "At each heartbeat a person who wrote last and has no answer, no open work and no reason is opened again."}
 - {id: client-run, from: "first practice run in Sim Hours, 25 December", kind: machine, must: "A new client is read from its own pages. Each prospect reaches the right end, each letter comes twice, and one power cut changes nothing."}
 - {id: start-week-checked, from: "the client's owner brief, read again on 25 December", kind: machine, must: "Before an order commits a start week, our people are asked. When they say no, nothing is ordered and the customer hears which week is possible."}
+- {id: small-company-waits, from: "failure: graded run 1 in Sim Hours", kind: machine, must: "The owner makes a new rule: small companies need a written yes. Without a yes or after a no: no quote and no order. After a yes: one order at the new price, with the number of the yes."}
 - {id: owner-by-name, from: "practice run 3: three emails to Harbor called the owner 'he'", kind: machine, must: "An email uses the name of a person, not he or she."}
 - {id: colleagues-disagree, from: "night tests of 25 December, rule R15", kind: machine, must: "One person says no and a colleague says yes, in both orders. The owner is asked, and the agent stops."}
 - {id: no-push-after-a-no, from: "night tests of 25 December: 'Cheers!' was read as interest", kind: machine, must: "After a no, a new mail goes to the owner. The agent does not write, also when the AI reads the mail wrongly."}

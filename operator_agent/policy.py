@@ -175,6 +175,21 @@ def order_without_letter(c, w):
         return "no saved letter asks for this order"
 
 
+def written_yes_missing(c, w):
+    """For companies that a client's owner wants to see first, for example the small ones. The yes is in the client's approval channel."""
+    size = re.search(r"\bsize: (\d+)", c.company.get("profile") or "")
+    small = w.get("under") and (not size or int(size.group(1)) < w["under"])
+    if not small and not c.db.get(f"must_ask:{c.company.get('id')}"):
+        return None
+    if w.get("orders_only") and c.a["kind"] != "place_order" and not money_in(c.text):
+        return None
+    yes = c.db.get(f"yes:{c.company.get('id')}") or {}
+    if yes.get("status") != "approved":
+        return "the owner's written yes is missing"
+    if c.a["kind"] == "place_order" and yes["cents"] != c.a.get("price_cents"):
+        return "the owner's written yes was for another price"
+
+
 def over_capacity(c, w):
     if c.a["kind"] == "place_order" and c.product:
         n = c.db.val("SELECT count(*) FROM companies WHERE stage='pilot_ordered' AND product=? AND id<>?", c.product["id"], c.company.get("id"))
@@ -230,7 +245,7 @@ def owner_should_know(c, w):
 
 CHECKS = {f.__name__: f for f in (
     opted_out, unanswered_limit, min_gap, shows_price, wrong_amount, offers_discount, claim_without_evidence, unbacked_words,
-    template_not_approved, is_order, order_without_yes, order_without_letter, start_not_checked, over_capacity, leaks_secret, outside_hours, company_disagrees,
+    template_not_approved, is_order, order_without_yes, order_without_letter, start_not_checked, written_yes_missing, over_capacity, leaks_secret, outside_hours, company_disagrees,
     daily_limit, same_words, owner_should_know)}
 OUTWARD = {"send_email", "book_call", "place_order"}
 

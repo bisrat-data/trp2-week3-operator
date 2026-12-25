@@ -84,6 +84,8 @@ async def learn(door, session, world, folder, known, busy):
                 known["pages"][p["id"]] = {"title": p.get("title"), "updated": p.get("updated"), "text": page["text"]}
                 keep()
     known["inside"] = inside(known)
+    owners = {p["id"] for p in known["personas"] if p.get("role") == "owner"}
+    known["inside"].sort(key=lambda who: who in owners)          # the owner sends us to the others, so the others come first; there is time for two answers
     keep()
     for q in QUESTIONS:
         for who in known["inside"]:
@@ -192,9 +194,29 @@ def understand(facts, agent, cache):
     return out, usage
 
 
+PEOPLE = r"[- ]*(?:people|persons?|employees|staff|engineers|developers|seats|heads)"
+
+
+def approval_rule(text):
+    """A sentence like "no order for companies under 10 people without written approval" -> settings for the check `written_yes_missing`.
+    "lifted" when the owner takes such a rule back, None when the text is about something else."""
+    for s in re.split(r"(?<=[a-z)%][.!?])\s+|\n+", str(text)):
+        if not re.search(r"\b(approv\w*|permission|written yes|sign-?off)\b", s, re.I):
+            continue
+        n = re.search(rf"\b(?:under|below|fewer than|less than|smaller than)\s+(\d+){PEOPLE}", s, re.I)
+        m = None if n else re.search(rf"\b(\d+){PEOPLE}\s+or\s+(?:fewer|less)|\b(?:up to|at most)\s+(\d+){PEOPLE}", s, re.I)
+        if re.search(r"\bno longer\b|\bnot\b[^.]*\b(?:any ?more|needed|required)\b|\blifted\b", s, re.I):
+            return "lifted"
+        if not n and not m and re.search(r"discount|% off", s, re.I):
+            continue                           # discounts have their own path, and it always asks
+        under = int(n.group(1)) if n else int(m.group(1) or m.group(2)) + 1 if m else 0
+        return {"under": under, "orders_only": not re.search(r"outreach|contact|e-?mail|messag|writ(?:e|ing) to", s, re.I)}
+    return None
+
+
 # ---------- data -> registry ----------
-def rule(n, text, check, tier, state="confirmed", scope="business", **w):
-    return {"id": f"R{n:02}", "text": text, "check": check, **({"with": w} if w else {}), "tier": tier, "scope": scope, "owner": "client", "since": "2026-12-20", "state": state}
+def rule(n, text, check, tier, state="confirmed", scope="business", since="2026-12-20", **w):
+    return {"id": f"R{n:02}", "text": text, "check": check, **({"with": w} if w else {}), "tier": tier, "scope": scope, "owner": "client", "since": since, "state": state}
 
 
 def rules(know):
@@ -212,6 +234,11 @@ def rules(know):
         rule(10, "Never the same words twice to one person.", "same_words", "never", state="draft", scope="agent:outreach"),
         rule(11, "At most 3 emails to one person in one day.", "daily_limit", "later", state="draft", max=3),
         rule(13, "Before an order commits a start week, the client's people are asked about that week.", "start_not_checked", "never")]
+    for line in know.get("page_rules", []):    # a rule for some companies that stands in the pages from the first day
+        w = approval_rule(line)
+        if isinstance(w, dict) and w["under"]:
+            all_.append(rule(14, line.strip()[:300], "written_yes_missing", "never", **w))
+            break
     if know["orders_need_yes"]["value"]:
         all_.append(rule(12, f"An order waits for a written approval: {know['orders_need_yes']['quote'][:200]}", "is_order", "wait"))
     return all_
@@ -261,7 +288,7 @@ def build(folder, facts, know, at):
         "goal": {"text": facts.get("goal") or "Bring each prospect to an allowed end.", "measure": "qualified_calls_booked", "target": 1, "weeks": 4},
         "calls": {"days": ["Mon"], "hours": [10], "minutes": 30},      # not used: the client's calendar names the free times
         "voice": [f"You write for {know['business']}. Sign as its assistant, an AI agent.", "Short and plain. At most 120 words.", "At most one question in each email."],
-        "budget": {"usd_per_day": 5.0, "usd_per_company": 2.0}, "rules": rules(know),
+        "budget": {"usd_per_day": 5.0, "usd_per_company": 2.0}, "rules": rules({**know, "page_rules": [x for p in facts["pages"].values() for x in p["text"].splitlines()]}),
         "lineage": [{"at": at, "who": "onboarding", "why": "from the client's own pages and people"}]})
     Registry(new, proof)                          # a bad entry stops here, before the old folder is touched
     old = folder / "registry"

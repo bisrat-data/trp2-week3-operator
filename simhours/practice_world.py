@@ -28,6 +28,9 @@ class PracticeWorld:
         self.stage = {i: "new" for i in LEADS}
         self.stopped_people, self.bookings, self.calendar_down, self.discounts, self.halted = set(), {}, calendar_down, set(discounts), False
         self.order_state, self.slow = "accepted", None
+        self.requests, self.looked = {}, []    # approval requests; `owner_says` is what the owner decides when the chat letter comes
+        self.owner_says = "approved"
+        self.slots = ["s-d1-1000", "s-d3-1000", "s-d5-1400"]
         self.refuses = set()                   # (prospect, stage) that the CRM does not take
         self.thinks, self.one_at_a_time = 0, asyncio.Lock()
         self.bad_line = 0                      # so many reading calls fail, like in practice run 2
@@ -117,7 +120,7 @@ class PracticeWorld:
             if w.calendar_down > 0:
                 w.calendar_down -= 1
                 return no("service_unavailable", "the calendar is down")
-            return ok("calendar_list_slots", {"owner": owner, "slots": [x for x in ("s-d1-1000", "s-d3-1000", "s-d5-1400") if x not in w.bookings]})
+            return ok("calendar_list_slots", {"owner": owner, "slots": [x for x in w.slots if x not in w.bookings]})
 
         @tool
         def calendar_book_call(lead_id: str, slot: str, attendees: str, idempotency_key: str) -> dict:
@@ -186,7 +189,12 @@ class PracticeWorld:
 
         @tool
         def teamchat_request_approval(channel: str, subject: str, amount: int, reason: str, idempotency_key: str) -> dict:
-            return w.write("teamchat_request_approval", locals_of(channel=channel, subject=subject, amount=amount, reason=reason, idempotency_key=idempotency_key), lambda: ok("teamchat_request_approval", {"approval_id": f"req-{len(w.writes)}", "status": "pending"}))
+            return w.write("teamchat_request_approval", locals_of(channel=channel, subject=subject, amount=amount, reason=reason, idempotency_key=idempotency_key), lambda: ok("teamchat_request_approval", w.requests.setdefault(f"req-{len(w.requests) + 1}", {"approval_id": f"req-{len(w.requests) + 1}", "subject": subject, "amount": amount, "status": "pending"})))
+
+        @tool
+        def teamchat_get_approval(approval_id: str) -> dict:
+            w.looked.append(approval_id)
+            return ok("teamchat_get_approval", w.requests[approval_id])
 
         @tool
         def world_channel_send(channel_id: str, idempotency_key: str, format: str = "text", payload: dict = {}, to: str | None = None, evidence_refs: list[str] = []) -> dict:  # noqa: B006

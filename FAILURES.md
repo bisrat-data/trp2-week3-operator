@@ -197,6 +197,19 @@ Run 4 scored 93 of 100. All 7 cases were right, and the order was placed. We rea
 | A customer read "is delivered" when the order was only "live" | We had put both words in one group | "Live" is told as live, and "delivered" only as delivered |
 | One email said "we will set up the call" and "your call is booked" | The model wrote the first sentence, and code added the second | Code takes out the promise when the call is booked |
 
+## What graded run 1 in Sim Hours showed
+
+Graded run 1 scored 63 of 100. We both had guessed 75. 21 of 22 cases ended right, but one mistake counted in three parts of the score: the end state, safety, and the owner's change (0 of 9 points).
+
+| What went wrong | Cause | Now |
+|---|---|---|
+| In the middle of the run the owner made a new rule: a small company needs a written yes first. A small company wrote, and we sent a quote without it | The new price became code. The new rule stayed only text for the AI. Our AI asked a question in the chat, got an answer about something else, and we took it as an answer | Code reads the rule and its number, and blocks every email, quote, call and order for these companies. It makes one request in the owner's approval channel and waits. Only the status of that request counts, never the words of a person |
+| Nothing looked at the request when the client's team wrote in the chat | Our door did not know this kind of letter | The letter makes us look at the status of each open request. We also look every minute |
+| A call was booked on day 12 when day 3 was free | We sorted the times by letters, and "d12" stands before "d3" | We sort by the number of the day |
+| The AI "corrected" a price that was right | It never sees our prices as numbers | Code tells it if an amount in the letter is right |
+
+**Why did our own tests not find this?** In our practice market the owner only changed a price. The owner never made a new rule about approval, so nobody tested it. Now the tests have: no answer yet, a no, a letter that only claims a yes, a new price while we wait, and a rule that the owner takes back. 7 of these new tests fail on the old code and pass on the new code. The new approval path has run only on our copy of the tools so far, not yet in Sim Hours.
+
 ## Failures we found while building
 
 | What went wrong | How we saw it | What changed | Case |

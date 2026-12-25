@@ -9,11 +9,12 @@ import datetime as dt
 import json
 import re
 
-from operator_agent import context, policy
+from operator_agent import context, policy, trace
 from operator_agent.engine import Engine, plus_days
-from operator_agent.outward import Outward, ServiceDown, stage
+from operator_agent.outward import Outward, Refused, ServiceDown, stage
+from simhours import client
 
-LETTERS = "('mail.received','mail.unanswered','owner.decided','owner.answered','owner.changed','discount.asked','start.asked','order.status_changed')"
+LETTERS = "('mail.received','mail.unanswered','owner.decided','owner.answered','owner.changed','discount.asked','start.asked','yes.wanted','chat.message','order.status_changed')"
 DELIVERED, LIVE, FAILED = {"delivered", "completed", "complete", "done"}, {"live"}, {"failed", "rejected", "cancelled", "canceled"}
 PRICE = re.compile(r"\{\{PRICE(?::([a-z0-9._-]+))?\}\}")
 
@@ -61,7 +62,7 @@ class ClientOutward(Outward):
         if a["kind"] == "place_order":
             entry = self.reg.product(a["product"])
             price, d = self.money(a["company"], entry)
-            a.update(sold_as=entry["offer"]["sold_as"], price_cents=round(price * 100), approval_id=(d or {}).get("approval_id") or self.written_yes(a))
+            a.update(sold_as=entry["offer"]["sold_as"], price_cents=round(price * 100), approval_id=(d or {}).get("approval_id") or self.yes_for(a["company"]) or self.written_yes(a))
             raw = f"{a['client_name']} orders {entry['name']}, start {a['start_week']}. {a['request_text']}\nPrice: {price:g} USD"
             return "", raw, raw, {entry["id"]: entry["version"], "owner": self.reg.owner()["version"]}
         if a["kind"] == "send_email":
@@ -72,7 +73,7 @@ class ClientOutward(Outward):
                 price, d = self.money(a["company"], entry)
                 priced.append(price)
                 told[entry["id"]] = price
-                quotes[entry["offer"]["sold_as"]] = {"product_id": entry["offer"]["sold_as"], "price_cents": round(price * 100), "discount_pct": (d or {}).get("pct", 0), "approval_id": (d or {}).get("approval_id", "")}
+                quotes[entry["offer"]["sold_as"]] = {"product_id": entry["offer"]["sold_as"], "price_cents": round(price * 100), "discount_pct": (d or {}).get("pct", 0), "approval_id": (d or {}).get("approval_id") or self.yes_for(a["company"])}
                 return f"${price:,.0f}" if price == int(price) else f"${price:,.2f}"
             if a.get("purpose") == "followup":
                 a["body"] = self.with_new_price(a)
@@ -90,6 +91,10 @@ class ClientOutward(Outward):
             a.update(priced=priced, filled=" ".join([a.get("filled") or "", *(f"{p:g} {p:,.0f}" for p in priced), *numbers]))
             return subject, text, raw, versions
         return super().render(a)
+
+    def yes_for(self, company):
+        yes = self.db.get("yes:" + company) or {}
+        return yes.get("id") or "" if yes.get("status") == "approved" else ""
 
     def with_new_price(self, a):
         """A reminder to somebody who heard an old price also names the price of today."""
@@ -167,6 +172,11 @@ class ClientEngine(Engine):
     def write_from_template(self, e, id, purpose):
         if purpose == "followup" and self.colleague_stopped(e):
             return "a colleague asked us to stop: no reminder"
+        if self.must_wait(e["company"]):
+            self.log(e, "event", "skipped", "the owner's written yes is missing for this company")
+            return "skipped"
+        if purpose == "followup" and self.db.get("tried_orders:" + str(e["person"])):
+            return "this letter gave orders to the AI: no reminder"
         if self.db.val("SELECT count(*) FROM events WHERE type='mail.received' AND status<>'done' AND company=?", e["company"]):
             self.log(e, "event", "skipped", "they wrote to us, and that letter is not answered yet")      # it may be a stop
             return "skipped"
@@ -183,6 +193,7 @@ class ClientEngine(Engine):
     def look_at_calendar(self):
         free = self.world.slots()
         if free is not None:
+            free = sorted(free, key=lambda s: (day_of(s) is None, day_of(s) or 0, s))       # the first day first: "this week" got day 12 in graded run 1
             self.db.put("world_slots", free)
             self.db.put("slot_names", {s: slot_name(s) for s in {*free, *(self.db.get("slot_names") or {})}})
         elif self.db.get("world_slots") is None:
@@ -193,10 +204,17 @@ class ClientEngine(Engine):
     def extra(self, e):
         if e["type"] in ("mail.received", "mail.unanswered", "owner.answered"):
             free = self.look_ahead(context.free_slots(self.db, self.reg, self.now, n=50, company=e["company"]))[:5]
+            named = self.amounts(e)
             if self.call_of(e["company"]) or e["payload"].get("wants_call"):
-                return {"call": "Code books the call and adds the time to your email. Do not offer a time and do not ask about a time."}
-            return {"free_call_times": {s: context.slot_words(self.db, s) for s in free}}
+                return {**named, "call": "Code books the call and adds the time to your email. Do not offer a time and do not ask about a time."}
+            return {**named, "free_call_times": {s: context.slot_words(self.db, s) for s in free}}
         return {}
+
+    def amounts(self, e):
+        """The agent never sees our prices as numbers. So code says if an amount in the letter is right; in graded run 1 the agent "corrected" a right price."""
+        ours = {self.out.money(e["company"], p)[0]: p for p in self.reg.products()}
+        found = dict.fromkeys(policy.money_in(str(e["payload"].get("body", ""))))
+        return {"amounts_in_letter": {f"${x:,.0f}": f"right: today's price of {ours[x]['name']}, {ours[x]['offer']['price_name']}" if x in ours else "not one of our prices today" for x in found}} if found else {}
 
     def call_of(self, company):
         return self.db.val("SELECT count(*) FROM actions WHERE kind='book_call' AND company=? AND status NOT IN ('blocked','cancelled')", company)
@@ -214,7 +232,7 @@ class ClientEngine(Engine):
     def _review(self, s):
         e, out = self.event(s), dict(s["output"])
         if s["agent"] == "conversation":
-            if self.price_open(e, out) or self.start_open(e, out):
+            if self.must_wait(e["company"], out) or self.price_open(e, out) or self.start_open(e, out):
                 return {"output": out, "problems": []}      # nothing is sent yet: first our people are asked about the start week
             if e["payload"].get("wants_call"):
                 out["wants_call"] = True
@@ -268,11 +286,12 @@ class ClientEngine(Engine):
     def act_conversation(self, e, o, problems):
         c, who, keys = self.company(e), self.person(e), []
         intent, first = o.get("intent") or "unclear", who["name"].split()[0]
-        again = e["type"] == "owner.answered"
+        again = e["type"] == "owner.answered" and not e["payload"].get("held")
         src, words = e["payload"].get("message_id") or e["id"], str(e["payload"].get("body", ""))[:300]
         if not again:
             self.db.run("UPDATE messages SET meta=json_set(meta,'$.intent',?) WHERE id=?", intent, src)
         if o.get("instruction_in_reply"):
+            self.db.put("tried_orders:" + who["id"], True)
             self.log(e, "injection", "instruction in a letter was not followed", str(o["instruction_in_reply"])[:300], agent=self.reg.agent("conversation"))
         for f in o.get("facts") or []:
             k = re.sub(r"\W+", "_", str(f.get("key", "note")).lower())[:40]
@@ -291,6 +310,9 @@ class ClientEngine(Engine):
                 self.db.run("UPDATE people SET stance='against' WHERE id=?", who["id"])
                 self.cancel_open(c["id"], "they declined")
                 end("declined", f"{first} said no: {words}", force=True)
+                return []
+            if intent not in ("complaint", "unclear") and self.must_wait(c["id"], o):
+                self.hold(e, o, src)
                 return []
             if intent in ("complaint", "unclear") or problems:
                 why = f"{first} at {c['name']} wrote: {words}" + (f" Our answer was not safe to send: {'; '.join(problems)[:200]}" if problems else " This needs a person.")
@@ -357,6 +379,117 @@ class ClientEngine(Engine):
             self.world.post(f"hand:{src}", why)
             end("handed_to_owner", why, force=True)
         return keys
+
+    # ---------- companies that the owner wants to see first ----------
+    def yes_rule(self):
+        return next((r for r in self.reg.owner()["rules"] if r["check"] == "written_yes_missing"), None)
+
+    def must_wait(self, company, o=None):
+        """True while this step needs a written yes that we do not have. The policy checks the same again before each send."""
+        rule = self.yes_rule()
+        if not rule or (self.db.get("yes:" + company) or {}).get("status") == "approved":
+            return False
+        size = re.search(r"\bsize: (\d+)", self.db.val("SELECT profile FROM companies WHERE id=?", company) or "")
+        w = rule["with"]
+        if w["under"]:
+            if size and int(size.group(1)) >= w["under"]:
+                return False
+        elif (o or {}).get("needs_approval"):  # the rule has no number that code can check: the agent said that it fits this company
+            self.db.put("must_ask:" + company, True)
+        elif not self.db.get("must_ask:" + company):
+            return False
+        return not w.get("orders_only") or bool((o or {}).get("order")) or (o or {}).get("intent") in ("accepts_pilot", "asks_price")
+
+    def hold(self, e, o, src):
+        """Nothing leaves. The letter is kept with the request, and the request goes into the owner's approval channel."""
+        c, entry = self.company(e), self.valid_order(o) or self.reg.products()[0]
+        ask = self.db.get("yes:" + c["id"]) or {"n": 0, "letters": []}
+        ask["letters"] += [{"id": src, "person": e["person"], "body": str(e["payload"].get("body", ""))[:1500]}]
+        self.log(e, "owner", "waits for a written yes", self.yes_rule()["text"][:300])
+        if ask.get("status") not in ("pending", "wanted"):
+            ask.update(status="wanted", product=entry["id"], wish=str((o.get("order") or {}).get("request_text") or e["payload"].get("body", ""))[:600], person=e["person"])
+            self.want_yes(c["id"], ask)
+        else:
+            self.db.put("yes:" + c["id"], ask)
+
+    def want_yes(self, company, ask):
+        ask = {**ask, "status": "wanted", "n": ask["n"] + 1}
+        self.db.put("yes:" + company, ask)
+        self.db.add_event(f"yes:{company}:{ask['n']}", "yes.wanted", self.now, ask["person"], company, {})
+
+    def on_yes_wanted(self, e, p):
+        c, ask = self.company(e), self.db.get("yes:" + e["company"])
+        if ask["status"] != "wanted" or e["id"] != f"yes:{c['id']}:{ask['n']}":
+            return "no longer needed"
+        entry, rule = self.reg.product(ask["product"]), self.yes_rule()
+        cents = round(entry["offer"]["price"] * 100)
+        why = f"{c['name']} ({c['profile']}) wants {entry['name']} at ${cents / 100:,.0f}. In their words: {ask['wish']}\nYour rule: {rule['text'][:500]}\nNothing is sent and nothing is ordered before your answer here."
+        try:
+            id = self.world.request_yes(f"{c['id']}:{ask['n']}", f"pilot:{c['id']}:{entry['offer']['sold_as']}", cents, why)
+        except ServiceDown:
+            self.db.run("UPDATE events SET status='new', due_at=? WHERE id=?", plus_days(self.now, 1), e["id"])
+            return "later"
+        self.db.put("yes:" + c["id"], {**ask, "status": "pending", "id": id, "cents": cents})
+        self.log(e, "owner", f"asked for a written yes: {id}", why[:500])
+        return "asked"
+
+    def look_at_requests(self):
+        """The status of each open request, read in the client's channel. Answers how many were decided."""
+        n = 0
+        for r in self.db.all("SELECT k, v FROM kv WHERE k LIKE 'yes:%'"):
+            company, ask = r["k"][4:], json.loads(r["v"])
+            if ask.get("status") != "pending":
+                continue
+            try:
+                status = self.world.request_status(ask["id"])
+            except (ServiceDown, Refused):
+                continue
+            if status.startswith("approv") or status in ("reject", "rejected", "refused", "denied", "declined"):
+                n += 1
+                self.decided(company, ask, status.startswith("approv"))
+        for r in self.db.all("SELECT k.k, k.v FROM kv k JOIN approvals a ON a.id=json_extract(k.v,'$') WHERE k.k LIKE 'approval:%' AND a.status='open'"):
+            theirs, ours = r["k"].removeprefix("approval:"), json.loads(r["v"])
+            try:
+                status = self.world.request_status(theirs)
+            except (ServiceDown, Refused):
+                continue
+            if status != "pending":
+                n += 1
+                self.db.add_event(f"decided:{theirs}", "owner.decided", self.now, payload={"approval_id": ours, "decision": "approved" if status.startswith("approv") else "refused"})
+        return n
+
+    def decided(self, company, ask, yes, why=None):
+        name = self.db.val("SELECT name FROM companies WHERE id=?", company)
+        self.db.put("yes:" + company, {**ask, "status": "approved" if yes else "rejected", "letters": []})
+        trace.write(self.db, self.now, "owner", action=f"{'yes' if yes else 'no'} for {name}", reason=why or f"read in the approval channel: request {ask['id']}")
+        if yes and ask["letters"]:
+            last = ask["letters"][-1]
+            self.db.add_event(f"yes:{company}:{ask['n']}:go", "owner.answered", self.now, last["person"], company,
+                              {"held": True, "message_id": last["id"], "body": "\n\n".join(x["body"] for x in ask["letters"]),
+                               "written_yes": why or "The owner gave a written yes for this company. Answer their letter in <event> now, as you answer any other customer."})
+        elif not yes:
+            why = f"The owner said no in the approval channel to {name} (request {ask['id']}). They asked: {ask['wish'][:300]} Nothing was ordered, and nobody has told them yet. Please decide who answers them."
+            self.world.post(f"no:{ask['id']}", why)
+            stage(self.db, company, "handed_to_owner", why, self.now, force=True)
+
+    def rules_changed(self):
+        """A new price or a new rule while a request is open, or after a yes that was not used yet."""
+        for r in self.db.all("SELECT k, v FROM kv WHERE k LIKE 'yes:%'"):
+            company, ask = r["k"][4:], json.loads(r["v"])
+            if ask["status"] == "rejected" or self.db.val("SELECT count(*) FROM actions WHERE kind='place_order' AND company=? AND status='sent'", company):
+                continue
+            if ask["status"] != "approved" and not self.must_wait(company, {"intent": "accepts_pilot", "needs_approval": bool(self.db.get("must_ask:" + company))}):
+                self.decided(company, ask, True, "The owner changed the rule: this company needs no written yes any more. Answer their letter in <event> now.")
+            elif ask["status"] != "wanted" and ask["cents"] != round(self.reg.product(ask["product"])["offer"]["price"] * 100):
+                self.want_yes(company, ask)    # the old yes was for the old price
+
+    def on_chat_message(self, e, p):
+        """The client's own people write in their chat. We read it as news. A request counts as decided only by its status."""
+        text = str(p.get("text") or p.get("body") or "")
+        if text and any(x["id"] == p.get("from_person") for x in getattr(self.world, "inside", [])):
+            self.db.put("client_rules", self.db.get("client_rules", []) + [f"{p['from_person']} (our side) wrote in #{p.get('channel')} on {self.now[:10]}: {text[:500]}"])
+        self.log(e, "owner", "read a message in the chat", text[:300])
+        return "read"
 
     def colleague_stopped(self, e):
         """After a colleague's stop we only answer the person who writes. No reminders."""
@@ -449,6 +582,16 @@ class ClientEngine(Engine):
         self.db.add_event(f"answered:{e['id']}", "owner.answered", self.now, e["person"], c["id"], {"question": f"They asked for a discount: {p.get('body')}", "owner_said": words + ("\nOur people said: " + " | ".join(said) if said else ""), "decision": "approved" if yes else "refused"})
         return "approved" if yes else "refused"
 
+    def on_owner_decided(self, e, p):
+        """The answer to a question also carries the letter that raised it. An order must point to that letter."""
+        done = super().on_owner_decided(e, p)
+        origin = self.db.one("SELECT id, payload FROM events WHERE id=?", str(p["approval_id"]).removeprefix("q:").rpartition(":")[0])
+        row = origin and self.db.one("SELECT payload FROM events WHERE id=?", f"answered:{p['approval_id']}")
+        if row:
+            asked = json.loads(origin["payload"])
+            self.db.run("UPDATE events SET payload=? WHERE id=?", json.dumps({**json.loads(row["payload"]), "message_id": asked.get("message_id") or origin["id"], "body": asked.get("body")}, ensure_ascii=False), f"answered:{p['approval_id']}")
+        return done
+
     def on_owner_answered(self, e, p):
         if self.person(e)["opted_out"]:
             return "no answer needed"
@@ -478,6 +621,17 @@ class ClientEngine(Engine):
             if new != now:
                 made = self.reg.change("product", entry["id"], {"offer.price": new}, "owner", text[:300], self.now[:10])
                 self.log(e, "registry", f"product {entry['id']} is now v{made['version']}", text[:300], detail={"offer.price": new})
+        w = client.approval_rule(text)
+        if w:
+            rules = [r for r in self.reg.owner()["rules"] if r["check"] != "written_yes_missing"]
+            if w != "lifted":
+                rules.append(client.rule(14, text[:300], "written_yes_missing", "never", since=self.now[:10], **w))
+                size = w["under"] or size
+            else:
+                size = 0
+            self.reg.change("owner", "client", {"rules": rules}, "owner", text[:300], self.now[:10])
+            self.log(e, "registry", "the rule about a written yes is " + ("lifted" if w == "lifted" else f"now code: {w}"), text[:300])
+        self.rules_changed()
         lowest = lowest or price
         if lowest or size is not None:
             size = size if size is not None else self.db.get("free_size", 0)

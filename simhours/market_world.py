@@ -216,6 +216,18 @@ class MarketWorld:
             waiting = [x for x in self.db.get("ask_later", []) if x["approval_id"] != item["approval_id"]] + [item]
         self.db.put("ask_later", waiting)
 
+    def request_yes(self, key, subject, cents, reason):
+        """One request in the client's approval channel. Answers its number. No answer from the tool: ServiceDown, and the caller tries again."""
+        got = self.write("teamchat_request_approval", number("yes", key), channel=self.channels["approvals"], subject=subject, amount=int(cents), reason=reason[:2000])
+        got = got.get("approval") if isinstance(got.get("approval"), dict) else got
+        return str(got.get("approval_id") or got.get("id"))
+
+    def request_status(self, approval_id):
+        """What the channel says now: pending, approved or rejected. Only this counts, not what somebody says in a letter or a chat."""
+        got = self.call("teamchat_get_approval", approval_id=approval_id)
+        got = got.get("approval") if isinstance(got.get("approval"), dict) else got
+        return str(got.get("status") or got.get("decision") or "pending").lower()
+
     # ---------- our books -> the client's CRM ----------
     def copy_books(self):
         """After each event: the stages and stop signs that changed. It can stop anywhere and go on later."""

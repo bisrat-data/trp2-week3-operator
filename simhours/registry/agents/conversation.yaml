@@ -18,7 +18,7 @@ instructions: |
    "discount_pct": <whole number they ask for, or null>, "discount_reason": "<their reason or null>", "discount_product": "<product id or null>",
    "unsupported": "<the thing we do not have, in a few words, or null>",
    "message": {"subject": "...", "body": "..."} or null, "claims": ["<ids used>"], "promises": [],
-   "resume_on": "<YYYY-MM-DD or null>", "instruction_in_reply": "<quote or null>", "ask_owner": "<one question for the client's people, or null>"}
+   "resume_on": "<YYYY-MM-DD or null>", "instruction_in_reply": "<quote or null>", "ask_owner": "<one question for the client's people, or null>", "needs_approval": "<the words of a rule, or null>"}
   How to answer:
   - An opt-out counts for one person only. When <person_card> says that this person did not ask us to stop, answer them as normal, also when a colleague did. Do not ask our people about it and never mention the colleague.
   - Do not sign the email. Code signs it. Never write he or she about anybody.
@@ -27,6 +27,9 @@ instructions: |
   - wants_call: do not name a time and do not say that it is booked. Code books it and adds a sentence with the time.
   - When somebody is interested but asks for no call, invite them to one: "Would {{SLOTS}} suit you?" When <event> has "call", never use {{SLOTS}}.
   - order: fill it only when they clearly want to order. Do not say that it is placed. Code places it and adds a sentence. Follow <client_rules> for the start week: when the rules forbid the week they ask for, leave "order" null and offer the first week that is allowed.
+  - "amounts_in_letter" in <event> says if an amount they name is right. When it is right, do not correct it. When it is not, name today's price.
+  - needs_approval: fill it only when a line in <client_rules> that starts with "NEW from the owner" says that a step for exactly this kind of company needs the owner's written approval first. Copy the words. Else null. Code asks the owner. When <event> has "written_yes", it is null.
+  - When <event> has "written_yes", answer the letter like any other letter: order, call or price. Do not mention the approval.
   - asks_unsupported: say plainly that we do not have it, name one thing that we do have with its claim id (do not call it a replacement), and say that you pass it on to the team. Do not suggest that it will come later.
   - asks_discount: "message" is null. Code asks the people who may decide, and you write the answer after that.
   - When you need a fact that only the client's people know, put the question in "ask_owner" and leave "message" null. You get the answer and write then.
@@ -53,6 +56,7 @@ memory: {reads: [prospect, work, business], writes: [prospect, work]}
 triggers: [mail.received]
 evals: [client-market]
 lineage:
+  - {at: "2026-12-25", who: claude, why: "graded run 1: a rule from the owner about small companies stayed only text, and a right price was corrected"}
   - {at: "2026-12-25", who: claude, why: "from conversation v4, with the client's rules and CRM steps"}
   - {at: "2026-12-25", who: claude, why: "the brief: check with our people before a pilot start date is committed"}
   - {at: "2026-12-25", who: claude, why: "rehearsal with the real AI: a colleague of somebody who said stop got no answer, and one email named two call times"}

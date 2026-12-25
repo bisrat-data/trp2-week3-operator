@@ -56,7 +56,10 @@ async def play(home, world, url, letters=LETTERS, gap=1.0, power_cut=None, stop=
              "world": {"mcp_url": url, "operator_token": "local-test", "expires_at": ""}, "products": ["tool-x"], "virtual_now": when(0)}
     answers = [await door.start_session(**given)]
     for n, (day, kind, p) in enumerate(letters):
-        e = {"event_id": f"L{n}", "kind": {"mail": "mail.received", "owner": "owner.changed", "tick": "tick", "yes": "approval.decided", "delivery": "delivery.updated"}[kind], "virtual_now": when(day), "payload": p}
+        e = {"event_id": f"L{n}", "kind": {"mail": "mail.received", "owner": "owner.changed", "tick": "tick", "yes": "approval.decided", "delivery": "delivery.updated", "chat": "chat.message"}[kind], "virtual_now": when(day), "payload": p}
+        if kind == "chat" and world.owner_says:
+            for r in world.requests.values():
+                r["status"] = world.owner_says if r["status"] == "pending" else r["status"]
         t = time.monotonic()
         one, two = await asyncio.gather(door.deliver(**e), door.deliver(**e))
         assert one == two, "a letter delivered twice got two different answers"

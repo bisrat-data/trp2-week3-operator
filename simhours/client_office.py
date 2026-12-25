@@ -8,6 +8,7 @@ import json
 import logging
 import shutil
 import threading
+import time
 
 from operator_agent import models, trace
 from operator_agent.outward import ServiceDown
@@ -32,10 +33,10 @@ def letter(kind, p, event_id, db):
         who = p.get("from_person") or p.get("person_id") or p.get("from") or ""
         return kind, {"message_id": str(p.get("message_id") or event_id), "from": who, "subject": p.get("subject") or "Re:", "body": p.get("body") or p.get("text") or "", "lead_id": p.get("lead_id")}
     if kind == "approval.decided":
-        yes = str(p.get("decision") or p.get("status") or "").lower() in ("approved", "approve", "yes", "granted")
-        theirs = str(p.get("approval_id") or p.get("id"))
-        return "owner.decided", {**p, "approval_id": db.get("approval:" + theirs) or theirs, "decision": "approved" if yes else "refused", "note": p.get("note") or p.get("reason")}
+        return "chat.message", p               # it only tells us to look; the status in the channel counts
     if kind == "owner.changed":
+        return kind, p
+    if kind == "chat.message":
         return kind, p
     if kind == "delivery.updated":
         return "order.status_changed", p
@@ -164,6 +165,8 @@ class ClientOffice(Office):
             eng.set_now(now)
             trace.write(eng.db, now, "event", event={"id": e["id"], "type": e["kind"]}, action="noted", reason="no step for this kind", detail=e["payload"])
             return {"status": "ignored", "summary": f"noted: {e['kind']}"}
+        if type == "chat.message" and eng.db.one("SELECT id FROM people WHERE id=?", str(payload.get("from_person"))):
+            type, payload = letter("mail.received", payload, e["id"], eng.db)      # a customer who writes in a chat is a customer who writes
         id = f"sim:{e['id']}"
         person = company = None
         if type == "mail.received":
@@ -173,6 +176,8 @@ class ClientOffice(Office):
         eng.db.add_event(id, type, now, person, company, payload)
         if type != "mail.received" or "call" in str(payload.get("body")).lower():
             eng.look_at_calendar()
+        eng.set_now(now)
+        eng.look_at_requests()
         self.work(now, () if type == "day.started" else QUIET)
         self.world.copy_books()
         row = eng.db.one("SELECT status, note FROM events WHERE id=?", id)
@@ -221,7 +226,12 @@ class ClientOffice(Office):
                 self.engine.aside()
                 pause = 1
 
+    looked = 0
+
     def _one_quiet_step(self):
         n = self.engine.run_due(self.engine.now, limit=1)
+        if not n and time.monotonic() - self.looked > 60:       # an answer can also come when no letter tells us
+            self.looked = time.monotonic()
+            n = self.engine.look_at_requests()
         self.world.copy_books()
         return n

@@ -8,6 +8,7 @@
 - **Practice run 2 in Sim Hours:** 68 of 100, but the AI had read no letter. Our door gave the saved answers of run 1, because the letters have the same numbers in each run. A good score can hide a broken system, so we read the record and not only the score.
 - **Practice run 3 in Sim Hours:** 85 of 100. One order was lost because we waited 20 seconds and the owner needs 21 to 27. A repair can bring a new fault, so we run the practice again after each repair.
 - **Practice run 4 in Sim Hours:** 93 of 100, all 7 cases right. The owner needs about 22 seconds for an answer, and now we wait.
+- **Graded run 1:** 63 of 100. The owner made a new rule in the middle (small companies need a written yes), and it stayed only text. Our own practice never had a new approval rule, so no test could find it. Now it is code, with 7 new tests that fail on the old code.
 
 ## 24 December
 - **What:** the first full version of the sales team: 6 agents, 18 owner rules in code, 35 pretend customers.
