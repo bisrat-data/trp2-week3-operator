@@ -13,7 +13,7 @@ from operator_agent import context, policy
 from operator_agent.engine import Engine, plus_days
 from operator_agent.outward import Outward, ServiceDown, stage
 
-LETTERS = "('mail.received','mail.unanswered','owner.decided','owner.answered','owner.changed','discount.asked','order.status_changed')"
+LETTERS = "('mail.received','mail.unanswered','owner.decided','owner.answered','owner.changed','discount.asked','start.asked','order.status_changed')"
 PRICE = re.compile(r"\{\{PRICE(?::([a-z0-9._-]+))?\}\}")
 
 
@@ -95,7 +95,7 @@ class ClientOutward(Outward):
             return f"Your call is booked: {context.slot_words(self.db, body['slot'])}." if row["status"] == "sent" else "I will confirm the time of your call as soon as our calendar allows it."
         entry = self.reg.product(body["product"])
         price, _ = self.money(row["company"], entry)
-        return f"Your order for {entry['name']} is placed: ${price:,.0f}, start {body['start_week']}." if row["status"] == "sent" else "Your order is with our team, and I will confirm it to you."
+        return f"Your order for {entry['name']} is placed: ${price:,.0f}, {'start' if body.get('start_confirmed') else 'requested start'} {body['start_week']}." if row["status"] == "sent" else "Your order is with our team, and I will confirm it to you."
 
 
 class ClientEngine(Engine):
@@ -164,6 +164,10 @@ class ClientEngine(Engine):
     def _review(self, s):
         e, out = self.event(s), dict(s["output"])
         if s["agent"] == "conversation":
+            if self.start_open(e, out):
+                return {"output": out, "problems": []}      # nothing is sent yet: first our people are asked about the start week
+            if e["payload"].get("wants_call"):
+                out["wants_call"] = True
             if out.get("wants_call") and out.get("message"):
                 out["message"] = {**out["message"], "body": str(out["message"].get("body", "")).rstrip() + "\n\n{{CALL}}"}
             if self.valid_order(out) and out.get("message"):
@@ -176,6 +180,24 @@ class ClientEngine(Engine):
         order = o.get("order") or {}
         entry = next((p for p in self.reg.products() if p["id"] == order.get("product_id")), None) or next((p for p in self.reg.products() if p["offer"]["sold_as"] == order.get("product_id")), None)
         return entry if order and o.get("intent") == "accepts_pilot" else None
+
+    def email(self, e, agent, o):
+        """A number that our own people said (a week, a limit) may stand in the answer to that question."""
+        weeks = re.findall(r"\bweek[- ]\d+", "\n".join(self.db.get("client_rules", [])), re.I)
+        return {**super().email(e, agent, o), "said": "\n".join([str(e["payload"].get("owner_said") or ""), *weeks])}
+
+    def start_open(self, e, o):
+        """The week that our people must still be asked about, or None. The client's brief: check before a pilot start date is committed."""
+        entry = self.valid_order(o)
+        if not entry or self.db.val("SELECT count(*) FROM actions WHERE key=?", self.order_key(e["company"], entry)):
+            return None
+        return None if e["payload"].get("start_check") else self.wanted_week(o)
+
+    def order_key(self, company, entry):
+        return f"order:{company}:{entry['offer']['sold_as']}"
+
+    def wanted_week(self, o):
+        return str(o["order"].get("start_week") or "").strip() or "week-" + str(self.week() + 1)
 
     def act_conversation(self, e, o, problems):
         c, who, keys = self.company(e), self.person(e), []
@@ -229,12 +251,22 @@ class ClientEngine(Engine):
                 keys.append(self.plan(e, 1, "book_call", "conversation", {"slot": slot, "name": who["name"], "reason": f"{first} asked for a call"}, key=f"call:{c['id']}"))
             else:
                 self.db.add_event(f"callwish:{c['id']}", "call.wanted", self.now, who["id"], c["id"], {})
-        order_key = None
+        order_key, week = None, self.start_open(e, o)
+        if week:
+            self.db.add_event(f"start:{src}", "start.asked", self.now, who["id"], c["id"], {"week": week, "product": entry["id"], "message_id": src, "wants_call": bool(o.get("wants_call")),
+                              "request_text": str(o["order"].get("request_text") or words)[:1500], "body": words})
+            return keys
+        checked = e["payload"].get("start_check")
+        if entry and checked and re.sub(r"\D", "", self.wanted_week(o)) != re.sub(r"\D", "", checked):
+            entry = None                       # another week than the one we asked about: the customer must agree first
         if entry:
-            order_key = f"order:{c['id']}:{entry['offer']['sold_as']}"
-            week = str(o["order"].get("start_week") or "").strip() or "week-" + str(self.week() + 1)
+            order_key = self.order_key(c["id"], entry)
+            week = checked or self.wanted_week(o)
+            sure = bool(checked and o.get("start_confirmed"))
+            if checked and not sure:
+                self.world.post(f"start:{src}", f"{c['name']} ordered {entry['name']} and asks to start in {week}. Nobody confirmed that week to me. Please confirm it or tell me another one.")
             keys.append(self.plan(e, 2, "place_order", "conversation", {"product": entry["id"], "client_name": c["name"], "request_text": str(o["order"].get("request_text") or words)[:1500],
-                                  "start_week": week, "yes_message": src, "person_told": who["id"], "order_key": order_key}, key=order_key))
+                                  "start_week": week, "start_confirmed": sure, "start_check": f"start:{src}", "yes_message": src, "person_told": who["id"], "order_key": order_key}, key=order_key))
         if (o.get("message") or {}).get("body") and not (problems and again):
             a = self.email(e, "conversation", o)
             a["purpose"] = "quote" if PRICE.search(a["body"]) else "answer"
@@ -289,6 +321,34 @@ class ClientEngine(Engine):
             key = self.plan(e, 0, "send_email", "conversation", {"subject": "Good news", "body": f"Hello {self.person(e)['name'].split()[0]},\n\n{p['what']}", "purpose": "answer", "order_key": p["key"] if p["key"].startswith("order:") else None})
         self.out.start(key)
         return "confirmed"
+
+    # ---------- a start week: first our people, then the order ----------
+    def on_start_asked(self, e, p):
+        c, entry = self.company(e), self.reg.product(p["product"])
+        if self.person(e)["opted_out"]:
+            return "no longer needed"
+        try:
+            said = self.world.ask_people(f"{c['name']} wants to order {entry['name']} and start in {p['week']}. Is {p['week']} possible? If not, which is the first possible week?")
+        except ServiceDown:
+            tries = self.db.get("start_tries:" + e["id"], 0) + 1
+            self.db.put("start_tries:" + e["id"], tries)
+            if tries == 1:                     # the customer hears at once, and nothing is promised
+                with self.db.tx():
+                    key = self.plan(e, 0, "send_email", "conversation", {"subject": "Your order", "purpose": "answer", "body": f"Hello {self.person(e)['name'].split()[0]},\n\nThank you for your order. I am checking the start week with our team, and then I will confirm it to you."
+                                    + ("\n\n{{CALL}}" if p.get("wants_call") else "")})
+                self.out.start(key)
+            if tries < 3:
+                self.db.run("UPDATE events SET status='new', due_at=? WHERE id=?", plus_days(self.now, 1), e["id"])
+                return "later"
+            why = f"{c['name']} wants to order {entry['name']} and start in {p['week']}. I could not reach anybody to check that week, so the order is not placed. Please decide."
+            self.world.post(f"start:{e['id']}", why)
+            stage(self.db, c["id"], "handed_to_owner", why, self.now, force=True)
+            return "handed to the owner"
+        self.log(e, "owner", "asked about the start week", "; ".join(said)[:500] or "there is nobody to ask")
+        self.db.add_event(f"answered:{e['id']}", "owner.answered", self.now, e["person"], c["id"],
+                          {"question": f"They want to order {entry['id']} and start in {p['week']}. Is that week possible?", "owner_said": "\n".join(said) or "Nobody answered.", "start_check": p["week"],
+                           "message_id": p["message_id"], "wants_call": p.get("wants_call"), "their_letter": p["body"], "order_product": entry["id"], "request_text": p["request_text"]})
+        return "asked"
 
     # ---------- discounts: only with a written yes ----------
     def on_discount_asked(self, e, p):

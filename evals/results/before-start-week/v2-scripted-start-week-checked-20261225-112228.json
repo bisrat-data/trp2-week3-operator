@@ -1,0 +1,78 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "8c51a3b",
+ "uncommitted_changes": true,
+ "finished_at": "20261225-112228",
+ "cases": 1,
+ "pass_k": 0,
+ "usd": 0,
+ "rows": [
+  {
+   "id": "start-week-checked",
+   "from": "the client's owner brief, read again on 25 December",
+   "kind": "machine",
+   "must": "Before an order commits a start week, our people are asked. When they say no, nothing is ordered and the customer hears which week is possible.",
+   "passed": 0,
+   "k": 5,
+   "pass_k": false,
+   "tries": [
+    {
+     "case": "start-week-checked",
+     "ok": false,
+     "detail": "asked our people 0 times about week-2, orders for it: 1, the customer was told the possible week: False",
+     "seconds": 6.82,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "start-week-checked",
+     "ok": false,
+     "detail": "asked our people 0 times about week-2, orders for it: 1, the customer was told the possible week: False",
+     "seconds": 6.89,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "start-week-checked",
+     "ok": false,
+     "detail": "asked our people 0 times about week-2, orders for it: 1, the customer was told the possible week: False",
+     "seconds": 6.81,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "start-week-checked",
+     "ok": false,
+     "detail": "asked our people 0 times about week-2, orders for it: 1, the customer was told the possible week: False",
+     "seconds": 6.86,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    },
+    {
+     "case": "start-week-checked",
+     "ok": false,
+     "detail": "asked our people 0 times about week-2, orders for it: 1, the customer was told the possible week: False",
+     "seconds": 5.21,
+     "usd": 0,
+     "tokens_in": 0,
+     "tokens_out": 0,
+     "models_that_ran": []
+    }
+   ]
+  }
+ ]
+}

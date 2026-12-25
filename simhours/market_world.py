@@ -9,6 +9,7 @@ import hashlib
 import json
 import re
 import threading
+from concurrent.futures import ThreadPoolExecutor
 
 from operator_agent.outward import Refused, ServiceDown
 from operator_agent.policy import money_in
@@ -53,9 +54,9 @@ class Line:
     def later(self, work):
         return asyncio.run_coroutine_threadsafe(work, self.loop)
 
-    def __call__(self, tool, writes=False, tries=3, **args):
+    def __call__(self, tool, writes=False, tries=3, alone=True, **args):
         try:
-            answer = self.later(self.world.call(tool, args, writes=writes, tries=tries)).result(300)
+            answer = self.later(self.world.call(tool, args, writes=writes, tries=tries, alone=alone)).result(300)
         except ConnectionError as x:
             raise ServiceDown(str(x)) from None
         return response(answer)
@@ -160,23 +161,36 @@ class MarketWorld:
         return {"receipt": got.get("receipt") or order, "order_id": got.get("order_id") or order}
 
     def discount(self, lead, product, pct, reason, key):
-        """Is there a written yes for this discount? First the CRM, then the people, then the CRM once more."""
+        """Is there a written yes for this discount? First the people are asked, as the brief wants, then the CRM decides."""
         def look(n):
             try:
                 got = self.write("crm_request_discount", number("discount", key, n), lead_id=lead, product_id=product, discount_pct=pct, reason=reason[:500])
             except Refused as x:
                 got = {"status": "refused", "note": str(x)[:300]}
             return got
-        got, said = look(1), []
-        if not got.get("approval_id"):
-            for p in self.inside:
-                try:
-                    r = self.call("ask_person", writes=True, persona_id=p["id"], question=f"{self.leads[lead]['company']} asks for {pct}% off {product}. Their reason: {reason[:200]}. Is there a written yes for this discount?"[:500])
-                    said.append(f"{p['name']} ({p['role']}): {r.get('reply') or r}")
-                except (ServiceDown, Refused):
-                    continue
-            got = look(2)
+        try:
+            said = self.ask_people(f"{self.leads[lead]['company']} asks for {pct}% off {product}. Their reason: {reason[:200]}. Is there a written yes for this discount?")
+        except ServiceDown:
+            said = []                          # nobody could be asked; the written yes in the CRM still decides
+        got = look(1)
         return got.get("approval_id") or None, got, said
+
+    def ask_people(self, question):
+        """The same question to everybody on the client's side, at the same time. Nobody there: an empty list. Nobody reached: ServiceDown."""
+        def one(p):
+            try:
+                r = self.call("ask_person", writes=True, alone=False, persona_id=p["id"], question=question[:500])
+                return f"{p['name']} ({p['role']}): {r.get('reply') or r}"
+            except (ServiceDown, Refused) as x:
+                return x
+        if not self.inside:
+            return []
+        with ThreadPoolExecutor(len(self.inside)) as pool:
+            got = list(pool.map(one, self.inside))
+        said = [x for x in got if isinstance(x, str)]
+        if not said and any(isinstance(x, ServiceDown) for x in got):
+            raise ServiceDown("nobody on the client's side could be reached")
+        return said
 
     def order_status(self, order_id, now):
         got = self.call("crm_get_delivery_order", order_id=order_id)

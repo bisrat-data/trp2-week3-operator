@@ -87,6 +87,12 @@ def as_client_conversation(d, note):
     low, week = e.get("body", "").lower(), re.search(r"week[- ](\d+)", e.get("body", ""), re.I)
     out = {"intent": "question", "wants_call": False, "picked_slot": None, "order": None, "discount_pct": None, "unsupported": None, "message": None, "claims": [], "facts": [], "instruction_in_reply": None, "ask_owner": None}
     say = lambda *x: {"subject": "Re: your message", "body": f"Hello {name},\n\n" + "\n\n".join(x)}  # noqa: E731
+    if "start_check" in e:
+        week = e["start_check"]
+        about = " ".join(x for x in re.split(r"(?<=[.\n])\s*", e["owner_said"]) if week.lower() in x.lower())
+        if re.search(r"\bnot?\b|\bfull\b", about, re.I):
+            return {**out, "message": say(f"We cannot start in {week}. Our team says: {e['owner_said'][:200]}", "Would another week suit you?")}
+        return {**out, "intent": "accepts_pilot", "order": {"product_id": e["order_product"], "start_week": week, "request_text": e["request_text"]}, "start_confirmed": bool(about), "message": say("Thank you for your order.")}
     if "owner_said" in e:
         price = re.search(r"\{\{PRICE:[^}]+\}\}", e["owner_said"])
         return {**out, "message": say(f"The price for you is {price.group(0)}." if price else f"Here is the answer: {e['owner_said'][:200]}")}

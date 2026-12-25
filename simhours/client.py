@@ -187,7 +187,8 @@ def rules(know):
         rule(8, "At most 3 emails to a person who does not answer.", "unanswered_limit", "never", state="draft", max=3),
         rule(9, "At least 4 days between two emails to a person who does not answer.", "min_gap", "never", state="draft", days=4),
         rule(10, "Never the same words twice to one person.", "same_words", "never", state="draft", scope="agent:outreach"),
-        rule(11, "At most 3 emails to one person in one day.", "daily_limit", "later", state="draft", max=3)]
+        rule(11, "At most 3 emails to one person in one day.", "daily_limit", "later", state="draft", max=3),
+        rule(13, "Before an order commits a start week, the client's people are asked about that week.", "start_not_checked", "never")]
     if know["orders_need_yes"]["value"]:
         all_.append(rule(12, f"An order waits for a written approval: {know['orders_need_yes']['quote'][:200]}", "is_order", "wait"))
     return all_

@@ -21,11 +21,11 @@ INSIDE = {"o_ops": ("Olu West", "Ops Lead"), "o_fin": ("Fay North", "Finance Con
 
 
 class PracticeWorld:
-    def __init__(self, calendar_down=0, discounts=()):
+    def __init__(self, calendar_down=0, discounts=(), start_says="Week-2 is possible. No pilot starts in week-1, our team is away.", people_down=0):
         self.writes, self.keys, self.reads, self.asked = [], {}, [], []
         self.stage = {i: "new" for i in LEADS}
         self.stopped_people, self.bookings, self.calendar_down, self.discounts, self.halted = set(), {}, calendar_down, set(discounts), False
-        self.price = 300000
+        self.price, self.start_says, self.people_down = 300000, start_says, people_down
         self.server = self._server()
 
     def ok(self, tool, response):
@@ -82,7 +82,10 @@ class PracticeWorld:
         @tool
         def ask_person(persona_id: str, question: str) -> dict:
             w.asked.append((persona_id, question))
-            said = "No pilot starts in week-1, our team is away." if persona_id == "o_ops" and "start" in question else "Nothing new from me."
+            if "possible? If not" in question and w.people_down > 0:
+                w.people_down -= 1
+                return no("service_unavailable", "nobody is there")
+            said = w.start_says if persona_id == "o_ops" and "start" in question else "Nothing new from me."
             return {"ok": True, "data": {"persona_id": persona_id, "reply": said}, "error": None, "grade": None}
 
         @tool

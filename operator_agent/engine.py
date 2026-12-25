@@ -414,7 +414,7 @@ class Engine:
         if re.search(r"\b(he|she|him|his|her|hers)\b", msg["body"], re.I):
             found.append("Do not write he or she. Use the name of the person: we do not know which word is right for them.")
         if not found and self.company(e).get("product") and not self.reg.fixes.get("one_agent"):
-            v = self.call(self.reg.agent("reviewer"), {**e, "type": "review", "payload": {"email": msg["body"]}})
+            v = self.call(self.reg.agent("reviewer"), {**e, "type": "review", "payload": {"email": msg["body"], **({"our_people_said": e["payload"]["owner_said"]} if e["payload"].get("owner_said") else {})}})
             if not v.get("ok", False):
                 found = [str(x) for x in v.get("problems") or ["the reviewer said no, without a reason"]]
         return found

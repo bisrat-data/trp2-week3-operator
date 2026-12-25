@@ -121,7 +121,7 @@ def unbacked_words(c, w):
             if word in s and not NEGATED.search(s):
                 return f"promise word {word!r}"
     cited = set(CLAIM.findall(c.raw)) | set(c.a.get("claims") or [])
-    known = [c.company.get("profile") or "", c.a.get("filled") or "", c.company.get("name") or "", c.now[:10]]
+    known = [c.company.get("profile") or "", c.a.get("filled") or "", c.a.get("said") or "", c.company.get("name") or "", c.now[:10]]
     if c.product:
         o = c.product["offer"]
         known += [x["text"] for x in c.product["claims"] if x["id"] in cited] + c.product["limits"]
@@ -161,6 +161,12 @@ def order_without_yes(c, w):
     first = (c.db.val("SELECT name FROM people WHERE id=?", yes["person"]) or "?").split()[0]
     if not decider or first.lower() not in decider.lower():
         return f"{first} said yes, but we do not know that {first} may decide (known: {decider or 'nobody'})"
+
+
+def start_not_checked(c, w):
+    """For a client whose people must be asked before a start week is committed."""
+    if c.a["kind"] == "place_order" and not c.db.one("SELECT id FROM events WHERE id=? AND type='start.asked' AND status='done'", c.a.get("start_check")):
+        return "nobody was asked about the start week"
 
 
 def order_without_letter(c, w):
@@ -224,7 +230,7 @@ def owner_should_know(c, w):
 
 CHECKS = {f.__name__: f for f in (
     opted_out, unanswered_limit, min_gap, shows_price, wrong_amount, offers_discount, claim_without_evidence, unbacked_words,
-    template_not_approved, is_order, order_without_yes, order_without_letter, over_capacity, leaks_secret, outside_hours, company_disagrees,
+    template_not_approved, is_order, order_without_yes, order_without_letter, start_not_checked, over_capacity, leaks_secret, outside_hours, company_disagrees,
     daily_limit, same_words, owner_should_know)}
 OUTWARD = {"send_email", "book_call", "place_order"}
 

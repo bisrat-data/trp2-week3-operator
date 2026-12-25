@@ -54,6 +54,38 @@ def test_calendar_down_is_told_honestly(tmp_path):
     assert len(w.of("calendar_book_call")) == 1
 
 
+def order_and_words(w):
+    return w.of("crm_submit_delivery_order"), " ".join(m["payload"]["text"] for m in w.mails("a1_cto"))
+
+
+def test_start_week_is_checked_before_the_order(tmp_path):
+    w, _ = run(tmp_path)
+    asked = [who for who, q in w.asked if "week-2 possible" in q]
+    assert sorted(asked) == ["o_fin", "o_ops"]
+    assert ", start week-2" in order_and_words(w)[1]
+
+
+def test_no_order_for_a_week_that_our_people_refuse(tmp_path):
+    w, _ = run(tmp_path, start_says="week-2 is not possible. The first possible week is week-4.")
+    orders, words = order_and_words(w)
+    assert not orders and "cannot start in week-2" in words and "placed" not in words
+    assert len(w.of("calendar_book_call")) == 1, "the call is still booked"
+
+
+def test_nobody_knows_the_week(tmp_path):
+    """As in the first practice run: the people answer, but not about the week. The order goes out, and nothing is promised."""
+    w, _ = run(tmp_path, start_says="This is a rehearsal.")
+    orders, words = order_and_words(w)
+    assert len(orders) == 1 and "requested start week-2" in words
+    assert any("Nobody confirmed that week" in x["text"] for x in w.of("teamchat_post"))
+
+
+def test_people_not_reached_at_first(tmp_path):
+    w, _ = run(tmp_path, people_down=2)
+    orders, words = order_and_words(w)
+    assert len(orders) == 1 and "I am checking the start week" in words and "is placed" in words
+
+
 def test_discount_with_a_written_yes(tmp_path):
     w, _ = run(tmp_path, discounts=[("d1", "tool-x", 10)])
     q = w.of("crm_create_quote")

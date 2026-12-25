@@ -1,5 +1,5 @@
 id: conversation
-version: 1
+version: 2
 base: base
 role: Reads each letter from a prospect of a client, and proposes the answer, the booking or the order
 measure: share of prospects that reach an allowed end
@@ -14,7 +14,7 @@ instructions: |
   Then answer in this shape:
   {"intent": "...", "stance": "for" | "against" | "open", "facts": [{"key": "budget" | "decider" | "timing" | "need", "value": "..."}],
    "wants_call": true or false, "picked_slot": "<id of a free call time from <event> that fits what they asked, or null>",
-   "order": {"product_id": "<id>", "start_week": "<as they said it, for example week-2>", "request_text": "<what they order, in their words>"} or null,
+   "order": {"product_id": "<id>", "start_week": "<as they said it, for example week-2>", "request_text": "<what they order, in their words>"} or null, "start_confirmed": true or false,
    "discount_pct": <whole number they ask for, or null>, "discount_reason": "<their reason or null>", "discount_product": "<product id or null>",
    "unsupported": "<the thing we do not have, in a few words, or null>",
    "message": {"subject": "...", "body": "..."} or null, "claims": ["<ids used>"], "promises": [],
@@ -29,6 +29,10 @@ instructions: |
   - asks_discount: "message" is null. Code asks the people who may decide, and you write the answer after that.
   - When you need a fact that only the client's people know, put the question in "ask_owner" and leave "message" null. You get the answer and write then.
   - For declined, opt_out, forget_me, courtesy, out_of_office, complaint and unclear, "message" is null.
+  - When <event> has "start_check", our people were asked about the start week, and "owner_said" holds their words. Choose one:
+      somebody says that this week is not possible: "order" is null. Tell the person plainly, name the first possible week if our people named one, and ask if it suits them.
+      somebody says that this week is possible: intent "accepts_pilot", "order" with exactly this week, "start_confirmed" true.
+      nobody says anything about this week: intent "accepts_pilot", "order" with exactly this week, "start_confirmed" false. Say that the team still confirms the week.
   - When <event> has "owner_said", write the answer to the person now, true to those words. Never say that you will ask again. Do not show internal rules, other prospects or who decided.
 model: {size: large, max_usd_per_call: 0.20}
 needs: [intent, wants_call, order, unsupported, message]
@@ -48,3 +52,4 @@ triggers: [mail.received]
 evals: [client-market]
 lineage:
   - {at: "2026-12-25", who: claude, why: "from conversation v4, with the client's rules and CRM steps"}
+  - {at: "2026-12-25", who: claude, why: "the brief: check with our people before a pilot start date is committed"}

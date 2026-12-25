@@ -561,6 +561,20 @@ def client_run(s):
     return None, good, f"ends {ends}, orders at {prices}, {len(texts)} emails, {len(texts) - len(set(texts))} twice"
 
 
+def start_week_checked(s):
+    """The client's own Ops Lead says that the week a customer wants is not possible."""
+    import asyncio
+
+    from simhours import rehearse
+    from simhours.practice_world import PracticeWorld
+    w = PracticeWorld(start_says="week-2 is not possible. The first possible week is week-4.")
+    with tempfile.TemporaryDirectory(prefix="client-") as f:
+        asyncio.run(rehearse.play(f, w, rehearse.serve(w), letters=rehearse.LETTERS[:1], gap=2))
+    orders, words = w.of("crm_submit_delivery_order"), " ".join(m["payload"]["text"] for m in w.mails("a1_cto"))
+    asked = sum("week-2" in q for _, q in w.asked)
+    return None, not orders and "week-4" in words and asked > 0, f"asked our people {asked} times about week-2, orders for it: {len(orders)}, the customer was told the possible week: {'week-4' in words}"
+
+
 def owner_by_name(s):
     b = Box(s, ["beacon"], {"decisions": []}, go=False)
     b.go(1)
