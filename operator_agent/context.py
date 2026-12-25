@@ -131,6 +131,11 @@ def build(db, reg, now, agent, event, extra=None):
             pack.add(src, "\n---\n".join(f"id: {t['id']}\nslots: {t['slots']}\n{t['body']}" for t in ts), limit, {t["id"]: t["version"] for t in ts}, data=ts)
         elif src == "person_card":
             d = {"name": person["name"], "role": person["role"], "company": company["name"], "stage": company["stage"], "public_profile": company["profile"]} if person and company else {}
+            if d and db.get("client_rules") is not None:       # a stop sign belongs to one person, not to the company
+                d["this_person_asked_us_to_stop"] = bool(person["opted_out"])
+                if company["stage"] == "opted_out" and not person["opted_out"]:
+                    d["stage"] = "talking"
+                    d["note"] = "A colleague asked us to stop. This person did not. They wrote to us by themselves, so they get a normal answer."
             pack.add(src, json.dumps(d, ensure_ascii=False, indent=1), limit, data=d)
         elif src == "memory_prospect":
             rows = [e for s in (company["id"] if company else None, person["id"] if person else None) if s for e in mem.read("prospect", s)]

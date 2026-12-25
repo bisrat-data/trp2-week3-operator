@@ -147,7 +147,7 @@ class Engine:
         for m in self.db.all("SELECT m.* FROM messages m JOIN people p ON p.id=m.person JOIN companies c ON c.id=m.company WHERE m.dir='in' AND p.opted_out IS NULL AND p.forgotten=0 "
                              "AND m.seq=(SELECT max(seq) FROM messages WHERE person=m.person)"):
             c, meta = self.db.one("SELECT * FROM companies WHERE id=?", m["company"]), json.loads(m["meta"] or "{}")
-            if c["stage"] in ENDS | {"handed_to_owner"} or meta.get("intent") in ("courtesy", "declined") or meta.get("reopened"):
+            if c["stage"] in (ENDS - {"opted_out"}) | {"handed_to_owner"} or meta.get("intent") in ("courtesy", "declined") or meta.get("reopened"):
                 continue
             work = (self.db.val("SELECT count(*) FROM events WHERE person=? AND status IN ('new','running') AND (type<>'followup.due' OR json_extract(payload,'$.resume')=1)", m["person"])
                     + self.db.val("SELECT count(*) FROM approvals WHERE person=? AND status='open'", m["person"])
@@ -471,7 +471,7 @@ class Engine:
                 break
             self.log(e, "review", "sent back", "; ".join(problems)[:600], agent=self.reg.agent("reviewer"))
             again = self.call(agent, e, self.extra(e), note="Your email was not allowed. Write it again and fix this:\n- " + "\n- ".join(problems))
-            for k in ("intent", "facts", "refer_to", "picked_slot", "order", "resume_on", "discount_asked", "instruction_in_reply", "no_free_time_named"):
+            for k in ("intent", "facts", "refer_to", "picked_slot", "order", "resume_on", "discount_asked", "instruction_in_reply", "no_free_time_named", "wants_call", "start_confirmed", "unsupported"):
                 if k in out:
                     again[k] = out[k]            # only the words may change now
             problems, out = self.words_problems(e, agent, again), again

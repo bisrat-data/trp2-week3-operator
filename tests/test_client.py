@@ -139,3 +139,64 @@ def test_the_model_cannot_invent_a_price_or_evidence():
     out, notes = client.checked(bad, plain, pages)
     assert out["products"][0]["prices"][0]["minor"] == 300000 and {e["id"] for e in out["evidence"]} == {"ev-check", "ev-log"}
     assert not out["orders_need_yes"]["value"] and len(notes) == 2
+
+
+# ---------- found in the rehearsal with the real AI, 25 December ----------
+def change_answers(monkeypatch, change):
+    """The pretend AI answers, and `change(event, answer)` turns it into what the real AI wrote."""
+    from operator_agent import models
+    real, cards = models.ask, []
+
+    def ask(agent, pack, *a, **k):
+        out, usage = real(agent, pack, *a, **k)
+        if agent["id"] == "conversation":
+            cards.append(pack.data["person_card"])
+            out = change(pack.data["event"], out)
+        return out, usage
+    monkeypatch.setattr(models, "ask", ask)
+    return cards
+
+
+def test_one_email_never_names_two_call_times(tmp_path, monkeypatch):
+    def change(e, out):
+        if "start_check" in e:
+            out["message"]["body"] += "\n\nWould {{SLOTS}} suit you for the call?\n\nBridge Tools Ltd. assistant, an AI agent"
+        return out
+    change_answers(monkeypatch, change)
+    w = PracticeWorld()
+    asyncio.run(rehearse.play(tmp_path, w, rehearse.serve(w), letters=rehearse.LETTERS[:1], gap=2))
+    text = w.mails("a1_cto")[0]["payload"]["text"]
+    assert text.count("day ") == 1 and "suit you" not in text and text.count("AI agent") == 1 and text.endswith("(an AI agent)")
+
+
+def test_the_stop_of_one_person_is_not_the_stop_of_a_colleague(tmp_path, monkeypatch):
+    cards = change_answers(monkeypatch, lambda e, out: out)
+    w, _ = run(tmp_path)
+    bea = [c for c in cards if c["name"] == "Bea Moss"]
+    assert bea and all(c["this_person_asked_us_to_stop"] is False and c["stage"] != "opted_out" for c in bea)
+    assert len(w.mails("b1_dev")) == 2, "two questions, two answers, and no reminder"
+
+
+def test_silence_of_the_ai_goes_to_a_person(tmp_path, monkeypatch):
+    def change(e, out):
+        return {**out, "message": None, "ask_owner": None if "owner_said" in e else "May we write to Bea?"} if e.get("person") == "Bea Moss" else out
+    change_answers(monkeypatch, change)
+    w, _ = run(tmp_path)
+    assert not w.mails("b1_dev") and w.of("crm_upsert_lead") and {x["lead_id"]: x["stage"] for x in w.of("crm_upsert_lead")}["b1"] == "handed_to_owner"
+
+
+def test_an_old_price_is_never_ordered_and_never_left_standing(tmp_path):
+    w = PracticeWorld()
+    mail = lambda day, words: (day, "mail", {"from_person": "d1_ceo", "lead_id": "d1", "subject": "Pilot", "body": words})  # noqa: E731
+    letters = [mail(1.0, "What is the price of the pilot?"), rehearse.LETTERS[5], mail(4.5, "Fine, I order it for week-3."), mail(5.0, "Yes, please order it for week-3.")]
+    asyncio.run(rehearse.play(tmp_path, w, rehearse.serve(w), letters=letters, gap=2))
+    texts = [m["payload"]["text"] for m in w.mails("d1_ceo")]
+    asks = next(t for t in texts if "now costs $3,500" in t)
+    order, = w.of("crm_submit_delivery_order")
+    assert "May I place the order" in asks and "placed" not in asks and order["price_cents"] == 350000
+    assert texts.index(asks) < next(i for i, t in enumerate(texts) if "is placed" in t)
+
+
+def test_a_reminder_names_the_new_price(tmp_path):
+    w, _ = run(tmp_path)
+    assert "now costs $3,500" in w.mails("d1_ceo")[-1]["payload"]["text"]

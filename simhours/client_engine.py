@@ -18,6 +18,14 @@ DELIVERED, FAILED = {"delivered", "live", "completed", "complete", "done"}, {"fa
 PRICE = re.compile(r"\{\{PRICE(?::([a-z0-9._-]+))?\}\}")
 
 
+def unsigned(body):
+    """Without the greeting at the end: code signs each email in one way."""
+    parts = body.rstrip().split("\n\n")
+    while len(parts) > 1 and len(parts[-1]) < 160 and "?" not in parts[-1] and re.search(r"^((best|kind|warm)( regards| wishes)?|regards|sincerely|thank you|thanks)\s*,|\bAI (agent|assistant)\b", parts[-1], re.I):
+        parts.pop()
+    return "\n\n".join(parts)
+
+
 def slot_name(s):
     """p-d3-1000 -> day 3 at 10:00. A real date is written as a date."""
     m = re.search(r"d(\d+)-(\d\d)(\d\d)$", s)
@@ -47,26 +55,41 @@ class ClientOutward(Outward):
             raw = f"{a['client_name']} orders {entry['name']}, start {a['start_week']}. {a['request_text']}\nPrice: {price:g} USD"
             return "", raw, raw, {entry["id"]: entry["version"], "owner": self.reg.owner()["version"]}
         if a["kind"] == "send_email":
-            quotes, priced, claims = {}, [], {}
+            quotes, priced, claims, told = {}, [], {}, {}
 
             def fill(m):
                 entry = self.reg.product(m.group(1) or company["product"])
                 price, d = self.money(a["company"], entry)
                 priced.append(price)
+                told[entry["id"]] = price
                 quotes[entry["offer"]["sold_as"]] = {"product_id": entry["offer"]["sold_as"], "price_cents": round(price * 100), "discount_pct": (d or {}).get("pct", 0), "approval_id": (d or {}).get("approval_id", "")}
                 return f"${price:,.0f}" if price == int(price) else f"${price:,.2f}"
+            if a.get("purpose") == "followup":
+                a["body"] = self.with_new_price(a)
+            if a.get("purpose") in ("answer", "quote") and self.reg.owner()["signs_as"] not in a["body"]:
+                a["body"] = a["body"].rstrip() + "\n\n" + self.reg.owner()["signs_as"]
             a["body"] = PRICE.sub(fill, a["body"]).replace("{{CALL}}", self.done_words(f"call:{a['company']}", "call")).replace("{{ORDER}}", self.done_words(a.get("order_key"), "order"))
             for p in self.reg.products()[:1]:
                 claims = {c["id"]: c.get("ref") for c in p["claims"]}
             named = set(policy.CLAIM.findall(a["body"])) | set(a.get("claims") or [])
-            a.update(quotes=list(quotes.values()), evidence_refs=sorted({claims[i] for i in named if claims.get(i)}))
+            a.update(told=told, quotes=list(quotes.values()), evidence_refs=sorted({claims[i] for i in named if claims.get(i)}))
             subject, text, raw, versions = super().render(a)
             text = re.sub(r"\n{3,}", "\n\n", text).strip()
             done = self.done_words(f"call:{a['company']}", "call") + " " + self.done_words(a.get("order_key"), "order")
-            numbers, priced = re.findall(r"\d[\d,.]*", done), priced + policy.money_in(done)
+            numbers, priced = re.findall(r"\d[\d,.]*", done + " " + self.reg.owner()["signs_as"]), priced + policy.money_in(done)
             a.update(priced=priced, filled=" ".join([a.get("filled") or "", *(f"{p:g} {p:,.0f}" for p in priced), *numbers]))
             return subject, text, raw, versions
         return super().render(a)
+
+    def with_new_price(self, a):
+        """A reminder to somebody who heard an old price also names the price of today."""
+        now = {i: self.money(a["company"], self.reg.product(i))[0] for i in self.db.get("told:" + a["company"]) or {}}
+        new = [i for i, p in (self.db.get("told:" + a["company"]) or {}).items() if p != now[i]]
+        if not new or "{{PRICE:" in a["body"]:
+            return a["body"]
+        lines = " ".join(f"The price has changed since then: {self.reg.product(i)['name']} ({self.reg.product(i)['offer']['price_name']}) now costs {{{{PRICE:{i}}}}}." for i in new)
+        first, _, rest = a["body"].rpartition("\n\n")
+        return f"{first}\n\n{lines}\n\n{rest}"
 
     def written_yes(self, a):
         """When an order needed a yes, the CRM wants the client's own number of that yes."""
@@ -82,6 +105,8 @@ class ClientOutward(Outward):
 
     def _after(self, row, a, key, subject, text, raw, receipt):
         super()._after(row, a, key, subject, text, raw, receipt)
+        if a.get("told"):
+            self.db.put("told:" + row["company"], {**(self.db.get("told:" + row["company"]) or {}), **a["told"]})
         told = self.db.val("SELECT status FROM actions WHERE key=?", f"{row['event']}#0")
         if row["kind"] in ("book_call", "place_order") and told == "sent" and not a.get("told_by"):     # the answer had to say "I will confirm it": now confirm
             self.db.add_event(f"confirm:{key}", "confirm.due", self.now, row["person"], row["company"], {"what": "{{CALL}}" if row["kind"] == "book_call" else "{{ORDER}}", "key": key})
@@ -130,6 +155,8 @@ class ClientEngine(Engine):
         return self.write_from_template(e, "followup-client", "followup") if go is True else go
 
     def write_from_template(self, e, id, purpose):
+        if purpose == "followup" and self.colleague_stopped(e):
+            return "a colleague asked us to stop: no reminder"
         o = {"template_id": id, "slots": {}}
         if self.same_as_before(e, o):
             stage(self.db, e["company"], "silent", "a reminder was already sent", self.now)      # quiet is not lost: the CRM keeps the stage
@@ -153,8 +180,13 @@ class ClientEngine(Engine):
     def extra(self, e):
         if e["type"] in ("mail.received", "mail.unanswered", "owner.answered"):
             free = context.free_slots(self.db, self.reg, self.now, n=5, company=e["company"])
+            if self.call_of(e["company"]) or e["payload"].get("wants_call"):
+                return {"call": "Code books the call and adds the time to your email. Do not offer a time and do not ask about a time."}
             return {"free_call_times": {s: context.slot_words(self.db, s) for s in free}}
         return {}
+
+    def call_of(self, company):
+        return self.db.val("SELECT count(*) FROM actions WHERE kind='book_call' AND company=? AND status NOT IN ('blocked','cancelled')", company)
 
     def offered(self, company):
         return context.free_slots(self.db, self.reg, self.now, n=50)
@@ -165,16 +197,12 @@ class ClientEngine(Engine):
     def _review(self, s):
         e, out = self.event(s), dict(s["output"])
         if s["agent"] == "conversation":
-            if self.start_open(e, out):
+            if self.price_open(e, out) or self.start_open(e, out):
                 return {"output": out, "problems": []}      # nothing is sent yet: first our people are asked about the start week
             if e["payload"].get("wants_call"):
                 out["wants_call"] = True
-            if out.get("wants_call") and out.get("message"):
-                out["message"] = {**out["message"], "body": str(out["message"].get("body", "")).rstrip() + "\n\n{{CALL}}"}
-            if self.valid_order(out) and out.get("message"):
-                out["message"] = {**out["message"], "body": str(out["message"].get("body", "")).rstrip() + "\n\n{{ORDER}}"}
             if out.get("wants_call") and not out.get("message"):
-                out["message"] = {"subject": "Re: your message", "body": f"Hello {self.person(e)['name'].split()[0]},\n\nThank you for your message.\n\n{{{{CALL}}}}"}
+                out["message"] = {"subject": "Re: your message", "body": f"Hello {self.person(e)['name'].split()[0]},\n\nThank you for your message."}
         return super()._review({**s, "output": out})
 
     def valid_order(self, o):
@@ -185,7 +213,21 @@ class ClientEngine(Engine):
     def email(self, e, agent, o):
         """A number that our own people said (a week, a limit) may stand in the answer to that question."""
         weeks = re.findall(r"\bweek[- ]\d+", "\n".join(self.db.get("client_rules", [])), re.I)
+        body, called = unsigned(str(o["message"]["body"])), o.get("wants_call") or self.call_of(e["company"])
+        if called:                             # an email never offers times next to "your call is booked"
+            body = re.sub(r"[^.?!\n]*\{\{SLOTS\}\}[^.?!\n]*[.?!]?", "", body)
+        for word, wanted in (("{{CALL}}", o.get("wants_call")), ("{{ORDER}}", self.valid_order(o))):
+            body = body.replace(word, "").rstrip() + (f"\n\n{word}" if wanted else "")
+        o = {**o, "message": {**o["message"], "body": body}}
         return {**super().email(e, agent, o), "said": "\n".join([str(e["payload"].get("owner_said") or ""), *weeks])}
+
+    def price_open(self, e, o):
+        """The entry they want to order, when we told them a lower price before. They must agree to today's price first."""
+        entry = self.valid_order(o)
+        if not entry or self.db.val("SELECT count(*) FROM actions WHERE key=?", self.order_key(e["company"], entry)):
+            return None
+        told = (self.db.get("told:" + e["company"]) or {}).get(entry["id"])
+        return entry if told is not None and told < self.out.money(e["company"], entry)[0] else None
 
     def start_open(self, e, o):
         """The week that our people must still be asked about, or None. The client's brief: check before a pilot start date is committed."""
@@ -252,6 +294,10 @@ class ClientEngine(Engine):
                 keys.append(self.plan(e, 1, "book_call", "conversation", {"slot": slot, "name": who["name"], "reason": f"{first} asked for a call"}, key=f"call:{c['id']}"))
             else:
                 self.db.add_event(f"callwish:{c['id']}", "call.wanted", self.now, who["id"], c["id"], {})
+        if self.price_open(e, o):
+            o = {**o, "message": {"subject": "Re: your order", "body": f"Hello {first},\n\nThank you for your order. One thing has changed since we told you the price: {entry['name']} now costs {{{{PRICE:{entry['id']}}}}}. May I place the order at this price?"}, "order": None}
+            keys.append(self.plan(e, 0, "send_email", "conversation", {**self.email(e, "conversation", o), "purpose": "quote", "stage_after": "pilot_quoted", "follow_up_days": 4}))
+            return keys
         order_key, week = None, self.start_open(e, o)
         if week:
             self.db.add_event(f"start:{src}", "start.asked", self.now, who["id"], c["id"], {"week": week, "product": entry["id"], "message_id": src, "wants_call": bool(o.get("wants_call")),
@@ -274,9 +320,12 @@ class ClientEngine(Engine):
             a.update(order_key=order_key, stage_after={"quote": "pilot_quoted"}.get(a["purpose"], "talking"))
             if intent == "asks_unsupported":
                 a["stage_after"] = None
-            elif not entry and not o.get("wants_call") and intent not in ("not_now", "out_of_office"):
+            elif not entry and not o.get("wants_call") and intent not in ("not_now", "out_of_office") and not self.colleague_stopped(e):
                 a["follow_up_days"] = 4
             keys.append(self.plan(e, 0, "send_email", "conversation", a))
+        elif again and not keys and not problems:       # our people said nothing useful and the agent stays silent: a person must answer
+            self.world.post(f"hand:{src}", f"{first} at {c['name']} still waits for an answer: {e['payload'].get('question') or words}"[:600])
+            end("handed_to_owner", f"{first} asked something that I could not answer: {e['payload'].get('question') or words}", force=True)
         elif problems and again:
             self.world.post(f"hand:{src}", f"{first} at {c['name']} still waits for an answer.")
             end("handed_to_owner", f"{first} waits for an answer that a person must write: {words}", force=True)
@@ -285,6 +334,10 @@ class ClientEngine(Engine):
             self.world.post(f"hand:{src}", why)
             end("handed_to_owner", why, force=True)
         return keys
+
+    def colleague_stopped(self, e):
+        """After a colleague's stop we only answer the person who writes. No reminders."""
+        return bool(self.db.val("SELECT count(*) FROM people WHERE company=? AND opted_out IS NOT NULL", e["company"]))
 
     def best_slot(self, free):
         """The first free time that is at least a day away; day numbers count from the first day of the run."""
