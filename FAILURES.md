@@ -112,6 +112,12 @@ We stop here with this market. Our score is close to its ceiling, so a fourth ru
 
 The changed `two-minds` case has not been run with the real AI yet.
 
+## What a question about tokens showed
+
+Bisrat asked: "What if the token finish or overflow?" We read the code that packs the context, and it was wrong for long texts. When a block was too long, it kept the **start** and dropped the **end**. In a talk, the end is the newest part. A test with a long talk, a long mail and many promises lost the last message, the last promise and even the call times we had offered.
+
+It had not happened yet: in practice run 3 no block was cut. Now a talk keeps its end, lists keep a little of the start and most of the end, and a long mail is shortened in its own middle. Case `newest-words-survive`: old code 0 of 5 (`evals/results/before-long-talks/v2-scripted-newest-20261225-075420.json`), new code in the table below.
+
 ## Failures we found while building
 
 | What went wrong | How we saw it | What changed | Case |

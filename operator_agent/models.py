@@ -88,7 +88,9 @@ def _claude_cli(size, system, user):
         raise ModelError(f"claude: {(d.get('result') or p.stderr or p.stdout)[:300]}")
     u = d.get("usage") or {}
     tin = sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
-    return d["result"], {"model": name(size), "tokens_in": tin, "tokens_out": int(u.get("output_tokens") or 0),
+    ran = list(d.get("modelUsage") or {})             # the exact versions, for example claude-sonnet-<version>, when the program names them
+    ran = [m for m in ran if name(size) in m] or ran
+    return d["result"], {"model": "+".join(sorted(ran)) or name(size), "tokens_in": tin, "tokens_out": int(u.get("output_tokens") or 0),
                          "usd": float(d.get("total_cost_usd") or 0)}
 
 

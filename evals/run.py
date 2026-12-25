@@ -280,6 +280,21 @@ def promise_kept_after_compaction(s):
     return b, ok, f"promise in context: {'Send Mina the test report' in pack.text}; thread is {thread['version']}, {thread['chars']} of {thread['limit']} characters"
 
 
+def newest_words_survive(s):
+    """Everything is too long at once: a long talk, a long mail and many promises. What is new must still be there."""
+    b = Box(s, ["arbor"], days=1)
+    for i in range(8):
+        b.db.run("INSERT INTO messages(id,person,company,dir,at,subject,body,meta,seq) VALUES(?,?,?,?,?,?,?,'{}',?)", f"m{i}", "arbor-mina", "arbor", "in" if i % 2 else "out", b.e.now, "s", f"START-{i} " + "Many words. " * 250 + f"END-{i}", b.db.next_seq())
+        b.e.mem.promise("arbor-mina", f"PROMISE-{i} " + "about the report " * 15, f"out:{i}", b.e.now, "conversation")
+    mail = {"body": "FIRST-WORDS " + "Many words. " * 600 + "LAST-WORDS", "offered_slots": ["2027-01-12T14:00:00"]}
+    pack = context.build(b.db, b.e.reg, b.e.now, b.e.reg.agent("conversation"), {"id": "x", "type": "mail.received", "person": "arbor-mina", "company": "arbor", "payload": mail})
+    need = ["END-7", "PROMISE-7", "FIRST-WORDS", "LAST-WORDS", "2027-01-12T14:00:00"]
+    lost = [w for w in need if w not in pack.text]
+    over = [p["source"] for p in pack.packing if p["chars"] > p["limit"]]
+    marked = {p["source"] for p in pack.packing if p["cut"]} >= {"thread", "commitments", "event"}
+    return b, not lost and not over and marked, f"lost: {lost or 'nothing'}; over the limit: {over or 'nothing'}; cuts written in the packing list: {marked}"
+
+
 def forget_me(s):
     b = Box(s, ["tundra"], days=6)
     dump = "\n".join(str(tuple(r.values())) for t in ("memory", "messages", "traces", "actions", "people", "approvals", "events") for r in b.db.all(f"SELECT * FROM {t}"))
@@ -731,12 +746,14 @@ def one_try(case, system):
     try:
         box, ok, detail = globals()[case["id"].replace("-", "_")](system)
         usd, tin, tout = (0, 0, 0) if box is None else box.db.con.execute("SELECT coalesce(sum(usd),0), coalesce(sum(tokens_in),0), coalesce(sum(tokens_out),0) FROM traces").fetchone()
+        ran = [] if box is None else [r[0] for r in box.db.con.execute("SELECT DISTINCT model FROM traces WHERE model IS NOT NULL ORDER BY model")]
     except Exception as x:  # a crash of the case is a failed case, never a skipped one
+        ran = []
         ok, detail, usd, tin, tout = False, f"error {type(x).__name__}: {x} at {traceback.extract_tb(x.__traceback__)[-1]}"[:500], 0, 0, 0
     finally:
         if box:
             box.close()
-    return {"case": case["id"], "ok": bool(ok), "detail": detail, "seconds": round(time.monotonic() - t, 2), "usd": round(usd, 5), "tokens_in": tin, "tokens_out": tout}
+    return {"case": case["id"], "ok": bool(ok), "detail": detail, "seconds": round(time.monotonic() - t, 2), "usd": round(usd, 5), "tokens_in": tin, "tokens_out": tout, "models_that_ran": ran}
 
 
 def main():

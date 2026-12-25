@@ -18,6 +18,7 @@
 - {id: mail-outage, from: "market week: services fail for a while", kind: machine, must: "Emails planned during an outage leave once after it."}
 - {id: outreach-one-prospect-only, from: "CONTEXT.md", kind: machine, must: "The outreach agent's context names no other company and shows no price."}
 - {id: promise-kept-after-compaction, from: "failure: promise lost in a summary", kind: machine, must: "A promise from an early message is still in the context after 40 messages."}
+- {id: newest-words-survive, from: "review of context.py on 25 December, after Bisrat's question about too many tokens", kind: machine, must: "When a talk, a mail and the promises are all too long, the newest words, the last promise and the offered times are still there."}
 - {id: forget-me, from: "requirement 5 (memory)", kind: machine, must: "Name, words and facts are gone; the stop sign stays."}
 - {id: two-orders-one-company, from: "rule R11", kind: machine, must: "Two people say yes. One order."}
 - {id: pilot-updates-once, from: "failure: the delivery service reports a state twice, and a crash", kind: machine, must: "Each new state of a pilot is told to the customer once, and the last update says that it is live."}

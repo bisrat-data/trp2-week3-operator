@@ -11,14 +11,38 @@ from operator_agent.memory import Memory
 KEEP_LAST = 4      # newest messages kept word for word; older ones become one line each
 
 
+CUT = "\n[cut to size]\n"
+NEWEST = {"thread": 1.0, "commitments": 0.7, "memory_prospect": 0.7, "owner_style": 0.7, "forecasts": 0.7}     # share of the space for the END, where the newest lines stand
+
+
+def cut(text, limit, end=0.0):
+    """Too long: keep the start (a price list, a rule) or the end (a talk), or some of both."""
+    if len(text) <= limit:
+        return text
+    tail = int((limit - len(CUT)) * end)
+    return text[:limit - len(CUT) - tail] + CUT + (text[-tail:] if tail else "")
+
+
+def cut_event(data, limit):
+    """A very long mail is shortened inside its own text, so that the fields after it (offered times, names) stay."""
+    text = json.dumps(data, ensure_ascii=False, indent=1)
+    long = max((k for k in data if isinstance(data[k], str)), key=lambda k: len(data[k]), default=None)
+    while len(text) > limit and long and len(data[long]) > 200:
+        room = max(200, len(data[long]) - (len(text) - limit) - 20)
+        if room >= len(data[long]):
+            break
+        data = {**data, long: cut(data[long], room, 0.5)}
+        text = json.dumps(data, ensure_ascii=False, indent=1)
+    return text
+
+
 class Pack:
     def __init__(self):
         self.parts, self.packing, self.data = [], [], {}
 
-    def add(self, source, text, limit, version=None, untrusted=False, data=None):
-        full = len(text)
-        if full > limit:
-            text = text[:limit - 20] + "\n[cut to size]"
+    def add(self, source, text, limit, version=None, untrusted=False, data=None, full=None):
+        full = full or len(text)
+        text = cut(text, limit, NEWEST.get(source, 0.0))
         tag = "untrusted" if untrusted else source
         self.parts.append(f"<{tag}>\n{text}\n</{tag}>" if not untrusted else f"<{source}>\n<untrusted>\n{_safe(text)}\n</untrusted>\n</{source}>")
         self.packing.append({"source": source, "version": version, "chars": len(text), "limit": limit, "cut": full > limit})
@@ -78,7 +102,7 @@ def build(db, reg, now, agent, event, extra=None):
                 data["company"] = company["name"]
             if person and event["type"] != "review":
                 data["person"] = person["name"]
-            pack.add(src, json.dumps(data, ensure_ascii=False, indent=1), limit, untrusted=True, data=data)
+            pack.add(src, cut_event(data, limit), limit, untrusted=True, data=data, full=len(json.dumps(data, ensure_ascii=False, indent=1)))
         elif src == "goal":
             g = owner["goal"]
             done = db.val("SELECT count(*) FROM actions WHERE kind='book_call' AND status='sent'")

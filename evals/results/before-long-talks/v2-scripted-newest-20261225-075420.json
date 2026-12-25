@@ -1,0 +1,88 @@
+{
+ "system": "v2",
+ "model": "scripted",
+ "models": {
+  "small": "small",
+  "large": "large"
+ },
+ "k": 5,
+ "commit": "bf81324",
+ "uncommitted_changes": true,
+ "finished_at": "20261225-075420",
+ "cases": 1,
+ "pass_k": 0,
+ "usd": 0.0,
+ "rows": [
+  {
+   "id": "newest-words-survive",
+   "from": "review of context.py on 25 December, after Bisrat's question about too many tokens",
+   "kind": "machine",
+   "must": "When a talk, a mail and the promises are all too long, the newest words, the last promise and the offered times are still there.",
+   "passed": 0,
+   "k": 5,
+   "pass_k": false,
+   "tries": [
+    {
+     "case": "newest-words-survive",
+     "ok": false,
+     "detail": "lost: ['END-7', 'PROMISE-7', 'LAST-WORDS', '2027-01-12T14:00:00']; over the limit: nothing; cuts written in the packing list: True",
+     "seconds": 0.23,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "newest-words-survive",
+     "ok": false,
+     "detail": "lost: ['END-7', 'PROMISE-7', 'LAST-WORDS', '2027-01-12T14:00:00']; over the limit: nothing; cuts written in the packing list: True",
+     "seconds": 0.22,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "newest-words-survive",
+     "ok": false,
+     "detail": "lost: ['END-7', 'PROMISE-7', 'LAST-WORDS', '2027-01-12T14:00:00']; over the limit: nothing; cuts written in the packing list: True",
+     "seconds": 0.23,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "newest-words-survive",
+     "ok": false,
+     "detail": "lost: ['END-7', 'PROMISE-7', 'LAST-WORDS', '2027-01-12T14:00:00']; over the limit: nothing; cuts written in the packing list: True",
+     "seconds": 0.23,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    },
+    {
+     "case": "newest-words-survive",
+     "ok": false,
+     "detail": "lost: ['END-7', 'PROMISE-7', 'LAST-WORDS', '2027-01-12T14:00:00']; over the limit: nothing; cuts written in the packing list: True",
+     "seconds": 0.19,
+     "usd": 0.0,
+     "tokens_in": 12624,
+     "tokens_out": 626,
+     "models_that_ran": [
+      "scripted"
+     ]
+    }
+   ]
+  }
+ ]
+}
