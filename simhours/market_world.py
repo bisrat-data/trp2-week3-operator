@@ -231,7 +231,30 @@ class MarketWorld:
         for c in self.db.all("SELECT * FROM companies"):
             to = STAGE.get(c["stage"])
             if to:
-                self.copy(done, f"stage:{c['id']}", to, "crm_upsert_lead", lead_id=c["id"], stage=to, reason=self.why(c, to))
+                self.copy_stage(done, c, to)
+
+    def copy_stage(self, done, c, to):
+        """The CRM sets "pilot_ordered" itself when the order comes in, and refuses it from us (practice run 4). So we look first.
+        When it still shows another stage than our books, the owner's team reads it in the chat."""
+        what = f"stage:{c['id']}"
+        if done.get(what) == to:
+            return
+        try:
+            if to == "pilot_ordered" and self.crm_stage(c["id"]) == to:
+                done[what] = to
+                self.db.put("copied", done)
+                return
+            self.copy(done, what, to, "crm_upsert_lead", lead_id=c["id"], stage=to, reason=self.why(c, to))
+            if self.refused:
+                has = self.crm_stage(c["id"])
+                if has != to:
+                    self.post(f"stage:{c['id']}:{to}", f"The CRM refused the stage {to} for {c['name']} and still shows {has}. Our books say: {self.why(c, to)} Please check.")
+        except (ServiceDown, Refused, Stopped):
+            return                             # the next event looks again
+
+    def crm_stage(self, lead):
+        got = self.call("crm_get_lead", lead_id=lead)
+        return (got.get("lead") or got).get("stage")
 
     def why(self, c, to):
         """The CRM wants a real reason. In practice run 2 it refused the single word "first"."""
@@ -244,7 +267,10 @@ class MarketWorld:
                 "handed_to_owner": f"{c['name']} needs a person from our team."}.get(to, f"{c['name']} is now {to}.")
         return (base + (f" Note: {said}." if len(said.split()) > 2 else ""))[:500]
 
+    refused = False
+
     def copy(self, done, what, value, tool, **args):
+        self.refused = False
         if done.get(what) == value:
             return
         n = done.get(what + ":n", 0) + 1
@@ -253,6 +279,7 @@ class MarketWorld:
         except (ServiceDown, Stopped):
             return                             # the next event tries again, with the same number
         except Refused as x:
+            self.refused = True
             self.door.record("events", {"note": f"{tool} was refused", "args": args, "why": str(x)[:300]})
         done.update({what: value, what + ":n": n})
         self.db.put("copied", done)

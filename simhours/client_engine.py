@@ -14,7 +14,7 @@ from operator_agent.engine import Engine, plus_days
 from operator_agent.outward import Outward, ServiceDown, stage
 
 LETTERS = "('mail.received','mail.unanswered','owner.decided','owner.answered','owner.changed','discount.asked','start.asked','order.status_changed')"
-DELIVERED, FAILED = {"delivered", "live", "completed", "complete", "done"}, {"failed", "rejected", "cancelled", "canceled"}
+DELIVERED, LIVE, FAILED = {"delivered", "completed", "complete", "done"}, {"live"}, {"failed", "rejected", "cancelled", "canceled"}
 PRICE = re.compile(r"\{\{PRICE(?::([a-z0-9._-]+))?\}\}")
 
 
@@ -24,6 +24,11 @@ def unsigned(body):
     while len(parts) > 1 and len(parts[-1]) < 160 and "?" not in parts[-1] and re.search(r"^((best|kind|warm)( regards| wishes)?|regards|sincerely|thank you|thanks)\s*,|\bAI (agent|assistant)\b", parts[-1], re.I):
         parts.pop()
     return "\n\n".join(parts)
+
+
+def without_call_promise(body):
+    body = re.sub(r"(?i)[^.?!\n]*\b(?:set up|arrange|schedule|organi[sz]e|book|confirm)\b[^.?!\n{]*\bcall\b[^.?!\n{]*[.?!]", "", body)
+    return re.sub(r"\n{3,}", "\n\n", body)
 
 
 def day_of(s):
@@ -229,6 +234,8 @@ class ClientEngine(Engine):
         ahead = self.look_ahead(context.free_slots(self.db, self.reg, self.now, n=50, company=e["company"]))[:2]
         if called or not ahead:                # an email never offers times next to "your call is booked", and never a time that is over
             body = re.sub(r"[^.?!\n]*\{\{SLOTS\}\}[^.?!\n]*[.?!]?", "", body)
+        if called:                             # "we will set up the call" next to "your call is booked" sounds as if nobody knows
+            body = without_call_promise(body)
         for word, wanted in (("{{CALL}}", o.get("wants_call")), ("{{ORDER}}", self.valid_order(o))):
             body = body.replace(word, "").rstrip() + (f"\n\n{word}" if wanted else "")
         o = {**o, "message": {**o["message"], "body": body}}
@@ -508,14 +515,14 @@ class ClientEngine(Engine):
         state = self.world.order_status(oid, self.now)["state"].lower()          # not reached: the event stays open and is tried again
         said = str(p.get("state") or p.get("status") or "").lower()
         self.log(e, "event", f"order {oid} is {state}", f"read in the CRM; the news said {said or 'nothing'}", company=order["company"])
-        if said and said != state and (said in DELIVERED | FAILED):
+        if said and said != state and (said in DELIVERED | LIVE | FAILED):
             self.world.post(f"order:{oid}:{said}", f"News says that order {oid} is {said}, but the CRM says {state}. I told the customer nothing. Please check.")
         if state == self.db.get("order:" + oid):
             return "known"
         self.db.put("order:" + oid, state)
         body = json.loads(order["body"])
         name, person = self.reg.product(body["product"])["name"], self.db.one("SELECT * FROM people WHERE id=?", order["person"])
-        words = f"Your {name} is delivered. Please look at it and tell us what you think." if state in DELIVERED else f"I have bad news: your {name} was not delivered as planned. A person from our team will contact you about the next step." if state in FAILED else None
+        words = f"Your {name} is delivered. Please look at it and tell us what you think." if state in DELIVERED else f"Good news: our delivery system shows your {name} as live. How does it look on your side?" if state in LIVE else f"I have bad news: your {name} was not delivered as planned. A person from our team will contact you about the next step." if state in FAILED else None
         if not words or person["opted_out"]:
             return state
         e.update(person=order["person"], company=order["company"])

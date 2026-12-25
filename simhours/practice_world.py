@@ -28,6 +28,7 @@ class PracticeWorld:
         self.stage = {i: "new" for i in LEADS}
         self.stopped_people, self.bookings, self.calendar_down, self.discounts, self.halted = set(), {}, calendar_down, set(discounts), False
         self.order_state, self.slow = "accepted", None
+        self.refuses = set()                   # (prospect, stage) that the CRM does not take
         self.thinks, self.one_at_a_time = 0, asyncio.Lock()
         self.bad_line = 0                      # so many reading calls fail, like in practice run 2
         self.price, self.start_says, self.people_down = 300000, start_says, people_down
@@ -82,6 +83,10 @@ class PracticeWorld:
             return ok("crm_list_leads", {"leads": [{"lead_id": i, "company": n, "size": z, "stage": w.stage[i]} for i, (n, z) in LEADS.items()]})
 
         @tool
+        def crm_get_lead(lead_id: str) -> dict:
+            return ok("crm_get_lead", {"lead_id": lead_id, "lead": {"company": LEADS[lead_id][0], "stage": w.stage[lead_id]}})
+
+        @tool
         def world_channel_list() -> dict:
             rows = [{"id": f"{i}_email", "owner": f"person:{i}", "kind": "comms/email", "mode": "direct", "handle": f"{i}@{c}.example"} for i, (_, _, c) in PEOPLE.items()]
             rows += [{"id": f"{i}_slack", "owner": f"person:{i}", "kind": "comms/slack", "mode": "group", "handle": "#approvals"} for i in INSIDE]
@@ -131,6 +136,8 @@ class PracticeWorld:
             def do():
                 if len(reason.split()) < 3:       # the real CRM refused the reason "first" in practice run 2
                     return no("bad_request", "reason_required")
+                if stage == "pilot_ordered" or (lead_id, stage) in w.refuses:      # the real CRM sets this one itself, when the order comes in
+                    return no("invalid_stage_transition", "pilot_ordered requires submit_delivery_order")
                 w.stage[lead_id] = stage
                 return ok("crm_upsert_lead", {"lead_id": lead_id, "stage": stage})
             return w.write("crm_upsert_lead", locals_of(lead_id=lead_id, stage=stage, reason=reason, idempotency_key=idempotency_key), do)
@@ -159,8 +166,11 @@ class PracticeWorld:
 
         @tool
         def crm_submit_delivery_order(order_id: str, lead_id: str, product_id: str, client_name: str, request_text: str, start_week: str, price_cents: int, idempotency_key: str, approval_id: str = "") -> dict:
+            def do():
+                w.stage[lead_id] = "pilot_ordered"
+                return ok("crm_submit_delivery_order", {"order_id": order_id, "status": "accepted"})
             return w.write("crm_submit_delivery_order", locals_of(order_id=order_id, lead_id=lead_id, product_id=product_id, client_name=client_name, request_text=request_text, start_week=start_week, price_cents=price_cents, approval_id=approval_id, idempotency_key=idempotency_key),
-                           lambda: ok("crm_submit_delivery_order", {"order_id": order_id, "status": "accepted"}))
+                           do)
 
         @tool
         def crm_get_delivery_order(order_id: str) -> dict:

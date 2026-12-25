@@ -554,7 +554,7 @@ def client_run(s):
     w = PracticeWorld(calendar_down=1)
     with tempfile.TemporaryDirectory(prefix="client-") as f:
         asyncio.run(rehearse.play(f, w, rehearse.serve(w), gap=0.6, power_cut=2))
-    ends = {x["lead_id"]: x["stage"] for x in w.of("crm_upsert_lead")}
+    ends = dict(w.stage)                       # what the CRM itself shows at the end
     texts = [(m["to"], m["payload"]["text"]) for m in w.mails()]
     prices = [x["price_cents"] for x in w.of("crm_submit_delivery_order")]
     good = ends == {"a1": "pilot_ordered", "b1": "proposal_sent", "c1": "handed_to_owner", "d1": "proposal_sent"} and prices == [300000] and len(texts) == len(set(texts))

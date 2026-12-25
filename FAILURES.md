@@ -187,6 +187,16 @@ The tests of this section failed on the code of run 3 (commit 9e52f83) and pass 
 
 **What we learned:** the 20 seconds were our own repair for run 2. We had the times of run 1 (21 to 27 seconds) in a file and did not look at them.
 
+## What practice run 4 in Sim Hours showed
+
+Run 4 scored 93 of 100. All 7 cases were right, and the order was placed. We read the emails and the refused calls too, and found three things that cost no points there.
+
+| What went wrong | Cause | Now |
+|---|---|---|
+| The CRM refused our stage "pilot_ordered" | The CRM says that this stage needs the order call. We think it sets the stage itself. We only wrote the refusal down | We read the stage in the CRM first. If the CRM refuses a stage and shows another one, the client's team is told |
+| A customer read "is delivered" when the order was only "live" | We had put both words in one group | "Live" is told as live, and "delivered" only as delivered |
+| One email said "we will set up the call" and "your call is booked" | The model wrote the first sentence, and code added the second | Code takes out the promise when the call is booked |
+
 ## Failures we found while building
 
 | What went wrong | How we saw it | What changed | Case |

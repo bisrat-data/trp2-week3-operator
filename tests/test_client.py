@@ -14,8 +14,7 @@ def run(tmp_path, power_cut=None, letters=rehearse.LETTERS, **kw):
 
 
 def check(w):
-    last = {x["lead_id"]: x["stage"] for x in w.of("crm_upsert_lead")}
-    assert last == {"a1": "pilot_ordered", "b1": "proposal_sent", "c1": "handed_to_owner", "d1": "proposal_sent"}
+    assert w.stage == {"a1": "pilot_ordered", "b1": "proposal_sent", "c1": "handed_to_owner", "d1": "proposal_sent"}
     order, = w.of("crm_submit_delivery_order")
     assert (order["product_id"], order["price_cents"], order["start_week"]) == ("tool-x", 300000, "week-2")
     assert len(w.of("calendar_book_call")) == 1
@@ -86,7 +85,7 @@ def test_people_not_reached_at_first(tmp_path):
     assert len(orders) == 1 and "I am checking the start week" in words and "is placed" in words
 
 
-@pytest.mark.parametrize("real,told", [("building", False), ("delivered", True)])
+@pytest.mark.parametrize("real,told", [("building", False), ("live", False), ("delivered", True)])
 def test_delivered_is_said_only_when_the_crm_says_so(tmp_path, real, told):
     w = PracticeWorld()
     w.order_state = real
@@ -321,3 +320,23 @@ def test_the_business_name_comes_from_the_pages():
     plain = client.plain_reader(pages)
     out, _ = client.checked({"business": "Checked Plans sales team (business name not stated on the pages)"}, plain, pages)
     assert out["business"] == "Bridge Tools Ltd."
+
+
+def test_the_crm_sets_the_ordered_stage_itself(tmp_path):
+    w, _ = run(tmp_path, letters=rehearse.LETTERS[:1])
+    assert w.stage["a1"] == "pilot_ordered" and "pilot_ordered" not in [x["stage"] for x in w.of("crm_upsert_lead")]
+    assert not [x for x in w.of("teamchat_post") if "CRM refused" in x["text"]]
+
+
+def test_a_refused_stage_is_told_to_the_team(tmp_path):
+    w = PracticeWorld()
+    w.refuses = {("c1", "handed_to_owner")}
+    asyncio.run(rehearse.play(tmp_path, w, rehearse.serve(w), gap=0.6, letters=rehearse.LETTERS[4:5]))
+    said, = [x["text"] for x in w.of("teamchat_post") if "CRM refused" in x["text"]]
+    assert "handed_to_owner" in said and "Crane Co" in said
+
+
+def test_no_promise_of_a_call_next_to_a_booked_call():
+    from simhours.client_engine import without_call_promise
+    body = "Hello Owen,\n\nThank you. Our team still confirms that week.\n\nWe will also set up the call you asked for.\n\nDo you have a question?"
+    assert without_call_promise(body) == "Hello Owen,\n\nThank you. Our team still confirms that week.\n\nDo you have a question?"
