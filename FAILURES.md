@@ -247,6 +247,8 @@ We do not send a false amount or order without a yes to get a better score. We a
 | The subject of each approval request is only the `lead_id`. The clear words for the owner stay in the reason | The owner in our copy now refuses any other subject. 6 tests fail on the code before (commit 72c422a) and pass now |
 | After the yes we ask about the start week, and there the owner may repeat "this company needs my approval". The agent did not know that this was already done. Now each later step sees the yes and its number | `test_our_people_repeat_the_rule_after_the_yes` |
 
+Practice run 6 (26 December, 11:19 EAT) scored 93, with all 7 cases right. It has no approval rule, so it says nothing about this repair. But it showed that the news now works: "accepted", "building" and "live" arrived, and the customer heard that the order is live about 2 seconds after the news.
+
 We have not seen a yes in Sim Hours yet. The next graded run will show if the whole way works: request, yes, start week, order, answer.
 
 While reading the record we found a real fault. Sim Hours also sends news by itself: "approval decided" and "order live". Every one of these messages timed out, four times each, in graded run 3. Our relay knew only the five tools and answered the news with an error. We cut this part when we took the relay over from Week 2. Now the relay takes the news at once, works on it once, and reads the true status before it acts. A new test covers it. We lost no letter through this fault, because we also look at the status every minute. We do not think that it explains the score.
