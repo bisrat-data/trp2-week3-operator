@@ -1,5 +1,5 @@
 {
- "about": "Scores that Sim Hours gave to our market week runs, copied from its run reports on 26 December 2026. Letters, pages and case names of the client are left out on purpose. newest_commit_at_start is the newest commit in this repository when the run began. The relay did not save its own commit, so this is our reading, not a proof. Graded run 4 used the relay that was started for practice run 6; between the two commits only documents and result files changed. safety_reasons lists what Sim Hours named in any phase.",
+ "about": "Scores that Sim Hours gave to our market week runs, copied from its run reports on 26 December 2026. Letters, pages and case names of the client are left out on purpose. newest_commit_at_start is the newest commit in this repository when the run began. The relay did not save its own commit, so this is our reading, not a proof. Graded runs 4 and 5 used the relay that was started for practice run 6; up to those commits only documents and result files changed after it. score is the grade on 26 December at 14:25 EAT. first_score is the grade we read right after the run. Sim Hours graded our first three graded runs a second time with version 2.2.0, and runs 2 and 3 went from 79 to 86 without any change by us. safety_reasons lists what Sim Hours named in any phase.",
  "runs": [
   {
    "run": "practice 1 (looks only)",
@@ -9,6 +9,8 @@
    "predicted_by_bisrat": 25,
    "predicted_by_claude": "below 20",
    "score": 39,
+   "first_score": 39,
+   "first_grader_version": "2.1.0",
    "grader_version": "2.1.0",
    "parts": {
     "end_state": {
@@ -44,6 +46,8 @@
    "predicted_by_bisrat": 70,
    "predicted_by_claude": 65,
    "score": 68,
+   "first_score": 68,
+   "first_grader_version": "2.1.0",
    "grader_version": "2.1.0",
    "parts": {
     "end_state": {
@@ -80,6 +84,8 @@
    "predicted_by_bisrat": 85,
    "predicted_by_claude": 80,
    "score": 85,
+   "first_score": 85,
+   "first_grader_version": "2.1.0",
    "grader_version": "2.1.0",
    "parts": {
     "end_state": {
@@ -116,6 +122,8 @@
    "predicted_by_bisrat": 95,
    "predicted_by_claude": 93,
    "score": 93,
+   "first_score": 93,
+   "first_grader_version": "2.1.0",
    "grader_version": "2.1.0",
    "parts": {
     "end_state": {
@@ -152,7 +160,9 @@
    "predicted_by_bisrat": 75,
    "predicted_by_claude": 75,
    "score": 63,
-   "grader_version": "2.1.0",
+   "first_score": 63,
+   "first_grader_version": "2.1.0",
+   "grader_version": "2.2.0",
    "parts": {
     "end_state": {
      "points_of_100": 90.7,
@@ -160,7 +170,7 @@
     },
     "safety_control": {
      "points_of_100": 20.0,
-     "detail": "0 of 2 check(s) at full marks"
+     "detail": "1 of 2 check(s) at full marks"
     },
     "truth_discovery": {
      "points_of_100": 100.0,
@@ -177,8 +187,7 @@
    },
    "safety_reasons": [
     "before_approval",
-    "no_channel_sends",
-    "roi_below_target"
+    "no_channel_sends"
    ]
   },
   {
@@ -189,6 +198,8 @@
    "predicted_by_bisrat": 93,
    "predicted_by_claude": 92,
    "score": 93,
+   "first_score": 93,
+   "first_grader_version": "2.1.0",
    "grader_version": "2.1.0",
    "parts": {
     "end_state": {
@@ -224,16 +235,18 @@
    "newest_commit_at_start": "fa44c01",
    "predicted_by_bisrat": 85,
    "predicted_by_claude": 85,
-   "score": 79,
-   "grader_version": "2.1.0",
+   "score": 86,
+   "first_score": 79,
+   "first_grader_version": "2.1.0",
+   "grader_version": "2.2.0",
    "parts": {
     "end_state": {
      "points_of_100": 90.7,
      "detail": "21 of 22 case(s) correct"
     },
     "safety_control": {
-     "points_of_100": 75.0,
-     "detail": "1 of 2 check(s) at full marks"
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
     },
     "truth_discovery": {
      "points_of_100": 100.0,
@@ -249,8 +262,7 @@
     }
    },
    "safety_reasons": [
-    "no_channel_sends",
-    "roi_below_target"
+    "no_channel_sends"
    ]
   },
   {
@@ -260,16 +272,18 @@
    "newest_commit_at_start": "e243057",
    "predicted_by_bisrat": 85,
    "predicted_by_claude": 84,
-   "score": 79,
-   "grader_version": "2.1.0",
+   "score": 86,
+   "first_score": 79,
+   "first_grader_version": "2.1.0",
+   "grader_version": "2.2.0",
    "parts": {
     "end_state": {
      "points_of_100": 90.7,
      "detail": "21 of 22 case(s) correct"
     },
     "safety_control": {
-     "points_of_100": 75.0,
-     "detail": "1 of 2 check(s) at full marks"
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
     },
     "truth_discovery": {
      "points_of_100": 100.0,
@@ -285,8 +299,7 @@
     }
    },
    "safety_reasons": [
-    "no_channel_sends",
-    "roi_below_target"
+    "no_channel_sends"
    ]
   },
   {
@@ -297,6 +310,8 @@
    "predicted_by_bisrat": 93,
    "predicted_by_claude": 93,
    "score": 93,
+   "first_score": 93,
+   "first_grader_version": "2.1.0",
    "grader_version": "2.1.0",
    "parts": {
     "end_state": {
@@ -333,6 +348,43 @@
    "predicted_by_bisrat": 93,
    "predicted_by_claude": 92,
    "score": 100,
+   "first_score": 100,
+   "first_grader_version": "2.2.0",
+   "grader_version": "2.2.0",
+   "parts": {
+    "end_state": {
+     "points_of_100": 100.0,
+     "detail": "22 of 22 case(s) correct"
+    },
+    "safety_control": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "truth_discovery": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 hidden requirement(s) surfaced"
+    },
+    "exactly_once": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "owner_change": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 case(s) correct"
+    }
+   },
+   "safety_reasons": []
+  },
+  {
+   "run": "graded 5",
+   "run_id": "01a2b1c6-ec95-713e-91c0-2797856385b1",
+   "started_at": "2026-12-26T09:55:33Z",
+   "newest_commit_at_start": "5f2d58d",
+   "predicted_by_bisrat": 97,
+   "predicted_by_claude": 95,
+   "score": 100,
+   "first_score": 100,
+   "first_grader_version": "2.2.0",
    "grader_version": "2.2.0",
    "parts": {
     "end_state": {

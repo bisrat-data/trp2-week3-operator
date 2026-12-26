@@ -5,7 +5,8 @@
 - **Why:** a safe agent is not enough. The owner must understand in ten seconds what they are asked to approve.
 - **One real number:** safety went from 20 in graded run 1 to 75 in graded run 2 (`FAILURES.md`).
 - **The real sales week:** 14 calls, 34 of 35 teams right, 121 emails, none sent twice, 1.25 USD (`RESULTS.md`). All five of my predictions were close enough.
-- **Graded run 4:** 100. The owner said yes, because the request now carried only the id of the customer. About 7 points came from a new grader version and not from us, so I do not claim them.
+- **Graded run 5:** 100 again with the same code, so run 4 was probably not luck. The same false price sentence came again too. I repaired it after the run, and no Sim Hours run has tested that repair.
+- **Graded run 4:** 100. The owner said yes, because the request now carried only the id of the customer. About 7 points came from a new grader version and not from us, so I do not claim them. Proof: Sim Hours graded runs 2 and 3 again, and they went from 79 to 86 without any work by us.
 - **Graded run 3:** 79 again. Our guess about the unclear request was wrong. I asked on Slack, and the tutors told us: the subject must be only the id of the customer. When two repairs change nothing, ask the people who built the tool.
 
 ## 25 December

@@ -8,7 +8,7 @@
 | Nobody who said stop gets another email | case `optout-never`, `approved-then-optout`, "Emails to them after that" in RESULTS |
 | Each product claim has an unchanged evidence file | `registry/products/`, `evidence/week2/`, case `stale-evidence-blocks-claim` |
 | A second product and a new rule need no new code | cases `second-product`, `new-rule-no-code` |
-| Sim Hours scored our four graded runs 63, 79, 79 and 100 of 100, and our six practice runs 39 to 93 | `evidence/simhours/scores.json` |
+| Sim Hours scored our five graded runs 63, 86, 86, 100 and 100 of 100 (runs 2 and 3 first showed 79, see [FAILURES](FAILURES.md)), and our six practice runs 39 to 93 | `evidence/simhours/scores.json` |
 | Costs per day and per agent | `evidence/sales-week/results.json`, made from `traces/` |
 
 ## Known gaps
@@ -32,16 +32,17 @@
 17. **When the AI limit is reached, letters wait.** Clear stops and price changes still work, but nobody answers a question until the limit ends.
 18. **The steadier line to Sim Hours is tested only on our copy.** That many calls at the same time slowed practice run 2 is our reading of the record, not a proof ([FAILURES](FAILURES.md)).
 19. **When nobody on the client's side answers about a start week, the order is not placed.** After three tries it goes to the owner with the reason. A customer who ordered then waits.
-20. **Our emails do not earn back their cost in Sim Hours.** In the reports each email costs 7 cents and brings no projected sale. This check failed in graded runs 1 to 3 and passed in run 4, after Sim Hours had moved from grader version 2.1.0 to 2.2.0. We think that the check changed, not our emails. We send no extra emails or public posts to improve it.
+20. **Our emails do not earn back their cost in Sim Hours.** In the reports each email costs 7 cents and brings no projected sale. This check first failed in graded runs 1 to 3. Then Sim Hours moved from grader version 2.1.0 to 2.2.0 and graded these runs again, and the check passed. So the check changed, not our emails. We send no extra emails or public posts to improve it.
 21. **Code understands a new approval rule only when it names a number of people or uses clear words.** "Companies under 20 people need my written approval" becomes a rule in code. For a rule without a number, such as "hospitals need my approval", the AI must say that it fits the company, and the AI can miss it.
-22. **We saw the owner say yes in Sim Hours only once.** In graded run 4 the request was approved and the order was placed. In runs 2 and 3 all three requests were refused, because our subject was not the bare `lead_id` ([FAILURES](FAILURES.md)). One good run is not a proof for each kind of rule.
+22. **We saw the owner say yes in Sim Hours only twice, both times for the same case.** In graded runs 4 and 5 the request was approved and the order was placed. In runs 2 and 3 all three requests were refused, because our subject was not the bare `lead_id` ([FAILURES](FAILURES.md)). Two good runs are not a proof for each kind of rule.
 23. **One of the newest repairs is proven only by our own tests.** It is the lock that keeps two threads apart. We never saw that fault in a Sim Hours run, so a good run does not prove the repair.
 24. **The Sim Hours connection runs on one laptop.** If the laptop sleeps, loses power or loses the internet for too long, letters go unanswered until it is back.
 25. **We do not publish the full Sim Hours records.** They hold the client's letters and pages. The scores are in `evidence/simhours/scores.json`, and the run numbers there let the tutors look them up.
 26. **The owner approved the email templates only after the sales week.** Bisrat saw the three texts in chat and approved them on 26 December at 11:18, after `week-1` had finished. During the run their status "approved" was a first setting. The approval counts for simulated customers only (`evidence/template-approval.md`).
 27. **One of 35 teams ended wrong in the sales week.** Orchid claimed an order that did not exist. No order was placed, but the answer named a price that nobody had asked for ([FAILURES](FAILURES.md)).
 28. **The forecasts of the lead agent are weak.** In the sales week it expected 3 replies in week 1, and 40 came ([RESULTS](RESULTS.md)).
-29. **We told a customer something false about a price, in graded runs 3 and 4.** The customer named the right price, and our email "corrected" it to the same amount. The order itself had the right price. The cause is known and not repaired yet ([FAILURES](FAILURES.md)).
+29. **We told a customer something false about a price, in graded runs 3, 4 and 5.** The customer named the right price, and our email "corrected" it to the same amount. The order itself had the right price. It is repaired after run 5, and tested only by our own tests: no Sim Hours run has used the repair ([FAILURES](FAILURES.md)).
+30. **Our order and our answer name the start as "week-2", without the month.** One customer asked for week 2 of next month. The month stands only in the text of the request, and we did not ask if both sides mean the same week. Sim Hours counted the case as right in graded runs 4 and 5.
 
 ## Note to the owner
 
