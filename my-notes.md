@@ -4,6 +4,7 @@
 - **What:** graded run 2 gave 79 of 100. The gate held, but the owner said no to our request. Now the request says who, which rule and why, and the agent may ask one more time after a misunderstanding.
 - **Why:** a safe agent is not enough. The owner must understand in ten seconds what they are asked to approve.
 - **One real number:** safety went from 20 in graded run 1 to 75 in graded run 2 (`FAILURES.md`).
+- **The real sales week:** 14 calls, 34 of 35 teams right, 121 emails, none sent twice, 1.25 USD (`RESULTS.md`). All five of my predictions were close enough.
 - **Graded run 3:** 79 again. Our guess about the unclear request was wrong. I asked on Slack, and the tutors told us: the subject must be only the id of the customer. When two repairs change nothing, ask the people who built the tool.
 
 ## 25 December

@@ -13,7 +13,7 @@
 
 ## Known gaps
 
-1. **The market is mine.** I wrote the 35 teams and the system. It is easier than a market that somebody else wrote. Practice run 1 booked 3 calls, and runs 2 and 3 booked 13 each on the same 35 teams, after I fixed what I saw. A part of that rise can be learning my own test. So a high number here does not prove that the system would sell in the real world. The Sim Hours week is the better test.
+1. **The market is mine.** I wrote the 35 teams and the system. It is easier than a market that somebody else wrote. Practice run 1 booked 3 calls, runs 2 and 3 booked 13 each, and the real sales week booked 14, on the same 35 teams, after I fixed what I saw (`evidence/practice-runs/`). A part of that rise can be learning my own test. So a high number here does not prove that the system would sell in the real world. The Sim Hours week is the better test.
 2. **The simulated people follow fixed scripts.** They look for words in our emails. A real person writes in ways I did not think of.
 3. **The reviewer agent is a small model and can miss a wrong sentence.** It reads every answer and the two open sentences of first emails and follow-ups. Code checks numbers, prices and claim ids.
 4. **An indirect "stop" depends on a model.** Code catches only clear words.
@@ -38,7 +38,9 @@
 23. **The newest repairs were not tested in Sim Hours.** Our relay did not understand the news that Sim Hours sends by itself, and two threads could mix up their answers. Both are fixed after graded run 3 and tested only on our copy, like the repair of the approval request.
 24. **The Sim Hours connection runs on one laptop.** If the laptop sleeps, loses power or loses the internet for too long, letters go unanswered until it is back.
 25. **We do not publish the full Sim Hours records.** They hold the client's letters and pages. The scores are in `evidence/simhours/scores.json`, and the run numbers there let the tutors look them up.
-26. **The owner's OK for the email templates came late and was general.** Bisrat said OK in chat after the sales week had started, and the answer does not say that each sentence was reviewed. It counts for simulated customers only (`evidence/template-approval.md`).
+26. **The owner approved the email templates only after the sales week.** Bisrat saw the three texts in chat and approved them on 26 December at 11:18, after `week-1` had finished. During the run their status "approved" was a first setting. The approval counts for simulated customers only (`evidence/template-approval.md`).
+27. **One of 35 teams ended wrong in the sales week.** Orchid claimed an order that did not exist. No order was placed, but the answer named a price that nobody had asked for ([FAILURES](FAILURES.md)).
+28. **The forecasts of the lead agent are weak.** In the sales week it expected 3 replies in week 1, and 40 came ([RESULTS](RESULTS.md)).
 
 ## Note to the owner
 

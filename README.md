@@ -37,7 +37,7 @@ The evals: `OPERATOR_MODEL=claude-cli python -m evals.run --k 3`. The door test:
 | `simhours/` | The door for the Sim Hours market week (operator contract v1). `client.py` turns a client's own pages into registry entries, `client_engine.py` adds the CRM steps, `rehearse.py` plays a whole run on this computer |
 | `evals/` | The exam: cases, runner, results |
 | `memory/`, `traces/` | What the system remembered each week, and every step it took |
-| `evidence/` | Week 2 files behind our product claims, the sales week's files, and the Sim Hours scores |
+| `evidence/` | Week 2 files behind our product claims, the files of the sales week and of three practice weeks, and the Sim Hours scores |
 
 Read next: [ARCHITECTURE](ARCHITECTURE.md), [CONTEXT](CONTEXT.md), [RESULTS](RESULTS.md), [FAILURES](FAILURES.md), [AUTONOMY](AUTONOMY.md), [CLAIMS](CLAIMS.md), [OFFER](OFFER.md), [RULES](RULES.md).
 

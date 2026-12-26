@@ -1,6 +1,6 @@
 id: first-rule-check
 version: 1
-status: approved      # Bisrat said OK in chat on 26 Dec 2026, for simulated customers only: evidence/template-approval.md
+status: approved      # Bisrat approved it in chat on 26 Dec 2026, after week-1, for simulated customers only: evidence/template-approval.md
 use: first
 subject: "Does {{COMPANY}}'s desk still follow its rules?"
 body: |

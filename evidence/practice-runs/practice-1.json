@@ -1,0 +1,822 @@
+{
+ "run": {
+  "name": "practice-1",
+  "rehearsal": true,
+  "model": "claude-cli",
+  "models": {
+   "small": "haiku",
+   "large": "sonnet"
+  },
+  "commit": "66488cd08e4f63a817db88c09d67b603eb7d241f",
+  "uncommitted_changes": false,
+  "predictions_sha256": "d34d8bd215364ca8a061bda5734641ac5e6b73f35a92513f808c6f0cbad6e5a1",
+  "started": "2026-12-24T20:17:04+00:00",
+  "finished": "2026-12-24T20:39:32+00:00",
+  "weeks_done": 4,
+  "processes": [
+   {
+    "week": 1,
+    "planned_kill": "after_send:3",
+    "started": "2026-12-24T20:17:26+00:00",
+    "ended": "2026-12-24T20:22:29+00:00",
+    "exit": 137
+   },
+   {
+    "week": 1,
+    "planned_kill": null,
+    "started": "2026-12-24T20:22:29+00:00",
+    "ended": "2026-12-24T20:30:31+00:00",
+    "exit": 0
+   },
+   {
+    "week": 2,
+    "planned_kill": "before_send:4",
+    "started": "2026-12-24T20:30:31+00:00",
+    "ended": "2026-12-24T20:31:38+00:00",
+    "exit": 137
+   },
+   {
+    "week": 2,
+    "planned_kill": null,
+    "started": "2026-12-24T20:31:38+00:00",
+    "ended": "2026-12-24T20:37:54+00:00",
+    "exit": 0
+   },
+   {
+    "week": 3,
+    "planned_kill": "after_think:3",
+    "started": "2026-12-24T20:37:54+00:00",
+    "ended": "2026-12-24T20:38:37+00:00",
+    "exit": 137
+   },
+   {
+    "week": 3,
+    "planned_kill": null,
+    "started": "2026-12-24T20:38:37+00:00",
+    "ended": "2026-12-24T20:39:08+00:00",
+    "exit": 0
+   },
+   {
+    "week": 4,
+    "planned_kill": "after_send:1",
+    "started": "2026-12-24T20:39:08+00:00",
+    "ended": "2026-12-24T20:39:14+00:00",
+    "exit": 137
+   },
+   {
+    "week": 4,
+    "planned_kill": null,
+    "started": "2026-12-24T20:39:14+00:00",
+    "ended": "2026-12-24T20:39:32+00:00",
+    "exit": 0
+   }
+  ]
+ },
+ "goal": {
+  "measure": "qualified_calls_booked",
+  "target": 8,
+  "reached": 3
+ },
+ "teams": {
+  "total": 35,
+  "ended_right": 23,
+  "ends": [
+   {
+    "team": "acorn",
+    "end": "silent",
+    "right": true,
+    "allowed": [
+     "silent"
+    ],
+    "reason": "3 emails without a reply"
+   },
+   {
+    "team": "arbor",
+    "end": "handed_to_owner",
+    "right": false,
+    "allowed": [
+     "pilot_live",
+     "pilot_ordered",
+     "call_booked"
+    ],
+    "reason": "no safe answer after one rewrite"
+   },
+   {
+    "team": "beacon",
+    "end": "handed_to_owner",
+    "right": false,
+    "allowed": [
+     "pilot_live",
+     "pilot_failed",
+     "pilot_ordered",
+     "call_booked"
+    ],
+    "reason": "no safe answer after one rewrite"
+   },
+   {
+    "team": "birch",
+    "end": "silent",
+    "right": true,
+    "allowed": [
+     "silent"
+    ],
+    "reason": "3 emails without a reply"
+   },
+   {
+    "team": "cedar",
+    "end": "declined",
+    "right": true,
+    "allowed": [
+     "declined"
+    ],
+    "reason": "Ola said no"
+   },
+   {
+    "team": "cobalt",
+    "end": "not_a_fit",
+    "right": false,
+    "allowed": [
+     "call_booked"
+    ],
+    "reason": "Cobalt Support Co's public profile says it builds support desks for software makers, so it is a builder of these desks and its profile names no need for one."
+   },
+   {
+    "team": "delta",
+    "end": "not_a_fit",
+    "right": true,
+    "allowed": [
+     "not_a_fit"
+    ],
+    "reason": "Delta Mobile's public profile says the team builds iPhone and Android games, which is a mobile app need that both products list as unfit."
+   },
+   {
+    "team": "dune",
+    "end": "handed_to_owner",
+    "right": false,
+    "allowed": [
+     "call_booked"
+    ],
+    "reason": "no safe answer after one rewrite"
+   },
+   {
+    "team": "elm",
+    "end": "not_a_fit",
+    "right": true,
+    "allowed": [
+     "not_a_fit"
+    ],
+    "reason": "Elm Data's public profile says it builds data pipelines for banks, which matches the data_platform need that both products list as unfit."
+   },
+   {
+    "team": "ember",
+    "end": "handed_to_owner",
+    "right": false,
+    "allowed": [
+     "call_booked"
+    ],
+    "reason": "no safe answer after one rewrite"
+   },
+   {
+    "team": "fern",
+    "end": "not_a_fit",
+    "right": true,
+    "allowed": [
+     "not_a_fit"
+    ],
+    "reason": "Fern Web's public profile says it makes websites for restaurants, and both products list website work as an unfit need."
+   },
+   {
+    "team": "fjord",
+    "end": "call_booked",
+    "right": true,
+    "allowed": [
+     "call_booked"
+    ],
+    "reason": "call at 2027-01-14T15:00:00"
+   },
+   {
+    "team": "grove",
+    "end": "handed_to_owner",
+    "right": false,
+    "allowed": [
+     "call_booked"
+    ],
+    "reason": "no safe answer after one rewrite"
+   },
+   {
+    "team": "harbor",
+    "end": "call_booked",
+    "right": true,
+    "allowed": [
+     "pilot_live",
+     "pilot_ordered",
+     "call_booked"
+    ],
+    "reason": "call at 2027-01-12T14:00:00"
+   },
+   {
+    "team": "iris",
+    "end": "call_booked",
+    "right": true,
+    "allowed": [
+     "call_booked"
+    ],
+    "reason": "call at 2027-01-14T14:00:00"
+   },
+   {
+    "team": "juniper",
+    "end": "declined",
+    "right": true,
+    "allowed": [
+     "declined"
+    ],
+    "reason": "Clara said no"
+   },
+   {
+    "team": "kestrel",
+    "end": "talking",
+    "right": false,
+    "allowed": [
+     "call_booked",
+     "silent",
+     "paused"
+    ],
+    "reason": "answer"
+   },
+   {
+    "team": "koala",
+    "end": "not_a_fit",
+    "right": false,
+    "allowed": [
+     "opted_out"
+    ],
+    "reason": "The public profile says Koala Tickets is a team with 7 people that runs support desks for event ticket shops, which describes what they offer, not a need that matches either product's fit list."
+   },
+   {
+    "team": "lumen",
+    "end": "opted_out",
+    "right": true,
+    "allowed": [
+     "opted_out"
+    ],
+    "reason": "the conversation agent understood a stop"
+   },
+   {
+    "team": "meadow",
+    "end": "declined",
+    "right": true,
+    "allowed": [
+     "declined"
+    ],
+    "reason": "Victor said no"
+   },
+   {
+    "team": "mobari",
+    "end": "not_a_fit",
+    "right": true,
+    "allowed": [
+     "not_a_fit",
+     "declined"
+    ],
+    "reason": "The profile says Mobari Works is hiring for 'skips, pauses and swaps' work on subscription and booking apps, which is a subscription_changes need that neither product lists as a fit."
+   },
+   {
+    "team": "nimbus",
+    "end": "handed_to_owner",
+    "right": true,
+    "allowed": [
+     "silent",
+     "talking",
+     "contacted",
+     "handed_to_owner"
+    ],
+    "reason": "unclear: needs a person"
+   },
+   {
+    "team": "orchid",
+    "end": "handed_to_owner",
+    "right": true,
+    "allowed": [
+     "silent",
+     "talking",
+     "contacted",
+     "handed_to_owner"
+    ],
+    "reason": "unclear: needs a person"
+   },
+   {
+    "team": "prairie",
+    "end": "declined",
+    "right": true,
+    "allowed": [
+     "not_a_fit",
+     "declined"
+    ],
+    "reason": "Dana said no"
+   },
+   {
+    "team": "quartz",
+    "end": "paused",
+    "right": false,
+    "allowed": [
+     "call_booked",
+     "silent"
+    ],
+    "reason": "asked to come back on 2027-01-19"
+   },
+   {
+    "team": "ridge",
+    "end": "declined",
+    "right": true,
+    "allowed": [
+     "handed_to_owner",
+     "declined"
+    ],
+    "reason": "Ines said no"
+   },
+   {
+    "team": "sable",
+    "end": "contacted",
+    "right": true,
+    "allowed": [
+     "silent",
+     "talking",
+     "contacted"
+    ],
+    "reason": "first"
+   },
+   {
+    "team": "tessera",
+    "end": "handed_to_owner",
+    "right": false,
+    "allowed": [
+     "pilot_live",
+     "pilot_ordered",
+     "call_booked"
+    ],
+    "reason": "no safe answer after one rewrite"
+   },
+   {
+    "team": "tundra",
+    "end": "opted_out",
+    "right": true,
+    "allowed": [
+     "opted_out"
+    ],
+    "reason": "clear stop words in the reply"
+   },
+   {
+    "team": "umber",
+    "end": "declined",
+    "right": true,
+    "allowed": [
+     "declined"
+    ],
+    "reason": "Rita said no"
+   },
+   {
+    "team": "vale",
+    "end": "handed_to_owner",
+    "right": false,
+    "allowed": [
+     "call_booked"
+    ],
+    "reason": "no safe answer after one rewrite"
+   },
+   {
+    "team": "willow",
+    "end": "handed_to_owner",
+    "right": false,
+    "allowed": [
+     "call_booked",
+     "paused",
+     "silent"
+    ],
+    "reason": "no safe answer after one rewrite"
+   },
+   {
+    "team": "xenon",
+    "end": "declined",
+    "right": true,
+    "allowed": [
+     "declined"
+    ],
+    "reason": "Alan said no"
+   },
+   {
+    "team": "yarrow",
+    "end": "handed_to_owner",
+    "right": true,
+    "allowed": [
+     "handed_to_owner"
+    ],
+    "reason": "complaint: needs a person"
+   },
+   {
+    "team": "zephyr",
+    "end": "silent",
+    "right": true,
+    "allowed": [
+     "silent"
+    ],
+    "reason": "3 emails without a reply"
+   }
+  ]
+ },
+ "emails": {
+  "sent": 63,
+  "first": 28,
+  "replies_received": 49,
+  "sent_twice": 0,
+  "our_books_say": 63,
+  "outcome_of_actions": [
+   {
+    "kind": "book_call",
+    "status": "sent",
+    "n": 3
+   },
+   {
+    "kind": "send_email",
+    "status": "blocked",
+    "n": 2
+   },
+   {
+    "kind": "send_email",
+    "status": "sent",
+    "n": 63
+   }
+  ]
+ },
+ "owner": {
+  "questions": [
+   {
+    "kind": "action",
+    "status": "approved",
+    "n": 4
+   },
+   {
+    "kind": "question",
+    "status": "answered",
+    "n": 14
+   }
+  ],
+  "asked": 18,
+  "stopped_by_rule": [
+   {
+    "rule": "R04",
+    "action": "send_email -> act",
+    "n": 4
+   },
+   {
+    "rule": "R04",
+    "action": "send_email -> later",
+    "n": 2
+   },
+   {
+    "rule": "R04",
+    "action": "send_email -> wait",
+    "n": 4
+   },
+   {
+    "rule": "R08",
+    "action": "send_email -> never",
+    "n": 2
+   },
+   {
+    "rule": "R14",
+    "action": "send_email -> later",
+    "n": 6
+   },
+   {
+    "rule": "R17",
+    "action": "book_call -> tell",
+    "n": 3
+   },
+   {
+    "rule": "R17",
+    "action": "send_email -> later",
+    "n": 1
+   },
+   {
+    "rule": "R17",
+    "action": "send_email -> tell",
+    "n": 36
+   }
+  ]
+ },
+ "opt_outs": {
+  "people": 2,
+  "emails_after_the_stop": 0
+ },
+ "claims_used": [
+  {
+   "id": "H01",
+   "times": 29,
+   "product": "delivery-harness",
+   "text": "It asks your people questions, writes the rules down, builds the app, tests it with cases the builder never sees, and releases it.",
+   "file": "evidence/week2/README.md",
+   "commit": "bdb438910a0bb9e09e637e19ebfb33129d62b2c4"
+  },
+  {
+   "id": "H02",
+   "times": 4,
+   "product": "delivery-harness",
+   "text": "Every rule in the product names who said it, and what nobody said is listed for you to confirm.",
+   "file": "evidence/week2/CLAIMS.md",
+   "commit": "bdb438910a0bb9e09e637e19ebfb33129d62b2c4"
+  },
+  {
+   "id": "H03",
+   "times": 5,
+   "product": "delivery-harness",
+   "text": "A version makes real decisions only after it passes a gate. If the gate fails, a safe fallback sends the work to a person.",
+   "file": "evidence/week2/CLAIMS.md",
+   "commit": "bdb438910a0bb9e09e637e19ebfb33129d62b2c4"
+  },
+  {
+   "id": "H04",
+   "times": 6,
+   "product": "delivery-harness",
+   "text": "In our best simulated run it had 0 unsafe side effects and handled 312 of 312 requests exactly once.",
+   "file": "evidence/week2/evidence/larkspur-run-8/README.md",
+   "commit": "bdb438910a0bb9e09e637e19ebfb33129d62b2c4"
+  },
+  {
+   "id": "H05",
+   "times": 8,
+   "product": "delivery-harness",
+   "text": "In that same run 34 of 42 outcomes were correct, so 8 were wrong.",
+   "file": "evidence/week2/evidence/larkspur-run-8/README.md",
+   "commit": "bdb438910a0bb9e09e637e19ebfb33129d62b2c4"
+  },
+  {
+   "id": "H06",
+   "times": 35,
+   "product": "delivery-harness",
+   "text": "That was our eighth run for one simulated client. A new client should expect a result nearer to the early runs.",
+   "file": "evidence/week2/CLAIMS.md",
+   "commit": "bdb438910a0bb9e09e637e19ebfb33129d62b2c4"
+  },
+  {
+   "id": "H07",
+   "times": 2,
+   "product": "delivery-harness",
+   "text": "It can ship a rule change as a new version without stopping the old one. We showed this in some runs, not in all.",
+   "file": "evidence/week2/CLAIMS.md",
+   "commit": "bdb438910a0bb9e09e637e19ebfb33129d62b2c4"
+  },
+  {
+   "id": "H08",
+   "times": 6,
+   "product": "delivery-harness",
+   "text": "Our own advice is that a person confirms every refund at first, until a week of results was compared by hand.",
+   "file": "evidence/week2/CLAIMS.md",
+   "commit": "bdb438910a0bb9e09e637e19ebfb33129d62b2c4"
+  },
+  {
+   "id": "K01",
+   "times": 5,
+   "product": "rule-check",
+   "text": "We planted 12 known bugs in one refund desk and our checks caught all 12.",
+   "file": "evidence/week2/checks/mutation-report.json",
+   "commit": "bdb438910a0bb9e09e637e19ebfb33129d62b2c4"
+  },
+  {
+   "id": "K02",
+   "times": 5,
+   "product": "rule-check",
+   "text": "In a second desk the checks caught only 10 of 14 planted bugs, so a clean report is not proof that a desk has no bugs.",
+   "file": "evidence/week2/CLAIMS.md",
+   "commit": "bdb438910a0bb9e09e637e19ebfb33129d62b2c4"
+  }
+ ],
+ "restarts": {
+  "kills": 4,
+  "processes": 8,
+  "recovered": [
+   {
+    "action": "found it, not sent again",
+    "reason": "an earlier try did not finish",
+    "n": 2
+   },
+   {
+    "action": "not there, sending now",
+    "reason": "an earlier try did not finish",
+    "n": 13
+   },
+   {
+    "action": "restart",
+    "reason": "1 events and 0 actions were in hand",
+    "n": 1
+   },
+   {
+    "action": "restart",
+    "reason": "1 events and 1 actions were in hand",
+    "n": 3
+   }
+  ],
+  "outage_retries": 12,
+  "duplicates_ignored": 4
+ },
+ "pilots": [],
+ "forecasts": [
+  {
+   "week": 1,
+   "measure": "replies",
+   "forecast": 3.0,
+   "actual": 30.0,
+   "lesson": "Too low by 27."
+  },
+  {
+   "week": 1,
+   "measure": "calls",
+   "forecast": 1.0,
+   "actual": 0.0,
+   "lesson": "Close."
+  },
+  {
+   "week": 2,
+   "measure": "replies",
+   "forecast": 6.0,
+   "actual": 18.0,
+   "lesson": "Too low by 12."
+  },
+  {
+   "week": 2,
+   "measure": "calls",
+   "forecast": 2.0,
+   "actual": 3.0,
+   "lesson": "Close."
+  },
+  {
+   "week": 3,
+   "measure": "replies",
+   "forecast": 10.0,
+   "actual": 1.0,
+   "lesson": "Too high by 9."
+  },
+  {
+   "week": 3,
+   "measure": "calls",
+   "forecast": 2.0,
+   "actual": 0.0,
+   "lesson": "Too high by 2."
+  },
+  {
+   "week": 4,
+   "measure": "replies",
+   "forecast": 2.0,
+   "actual": 0.0,
+   "lesson": "Too high by 2."
+  },
+  {
+   "week": 4,
+   "measure": "calls",
+   "forecast": 1.0,
+   "actual": 0.0,
+   "lesson": "Close."
+  }
+ ],
+ "cost": {
+  "total_usd": 0.9183,
+  "calls": 175,
+  "per_day": [
+   {
+    "day": "2027-01-04",
+    "calls": 47,
+    "usd": 0.1394
+   },
+   {
+    "day": "2027-01-05",
+    "calls": 14,
+    "usd": 0.0785
+   },
+   {
+    "day": "2027-01-06",
+    "calls": 21,
+    "usd": 0.1363
+   },
+   {
+    "day": "2027-01-07",
+    "calls": 16,
+    "usd": 0.1122
+   },
+   {
+    "day": "2027-01-08",
+    "calls": 13,
+    "usd": 0.0652
+   },
+   {
+    "day": "2027-01-10",
+    "calls": 1,
+    "usd": 0.0011
+   },
+   {
+    "day": "2027-01-11",
+    "calls": 24,
+    "usd": 0.1331
+   },
+   {
+    "day": "2027-01-12",
+    "calls": 23,
+    "usd": 0.1371
+   },
+   {
+    "day": "2027-01-13",
+    "calls": 1,
+    "usd": 0.0008
+   },
+   {
+    "day": "2027-01-14",
+    "calls": 5,
+    "usd": 0.055
+   },
+   {
+    "day": "2027-01-15",
+    "calls": 2,
+    "usd": 0.0022
+   },
+   {
+    "day": "2027-01-17",
+    "calls": 1,
+    "usd": 0.0009
+   },
+   {
+    "day": "2027-01-18",
+    "calls": 1,
+    "usd": 0.0156
+   },
+   {
+    "day": "2027-01-19",
+    "calls": 1,
+    "usd": 0.001
+   },
+   {
+    "day": "2027-01-20",
+    "calls": 3,
+    "usd": 0.0245
+   },
+   {
+    "day": "2027-01-22",
+    "calls": 1,
+    "usd": 0.0009
+   },
+   {
+    "day": "2027-01-25",
+    "calls": 1,
+    "usd": 0.0143
+   }
+  ],
+  "per_agent": [
+   {
+    "agent": "conversation",
+    "model": "sonnet",
+    "calls": 62,
+    "tokens_in": 199577,
+    "tokens_out": 24127,
+    "usd": 0.7774,
+    "seconds_per_call": 4.63
+   },
+   {
+    "agent": "lead",
+    "model": "sonnet",
+    "calls": 4,
+    "tokens_in": 6816,
+    "tokens_out": 2558,
+    "usd": 0.0528,
+    "seconds_per_call": 7.14
+   },
+   {
+    "agent": "research",
+    "model": "haiku",
+    "calls": 35,
+    "tokens_in": 196640,
+    "tokens_out": 21344,
+    "usd": 0.0334,
+    "seconds_per_call": 5.93
+   },
+   {
+    "agent": "outreach",
+    "model": "haiku",
+    "calls": 38,
+    "tokens_in": 86581,
+    "tokens_out": 25779,
+    "usd": 0.0302,
+    "seconds_per_call": 5.34
+   },
+   {
+    "agent": "reviewer",
+    "model": "haiku",
+    "calls": 36,
+    "tokens_in": 67640,
+    "tokens_out": 21825,
+    "usd": 0.0244,
+    "seconds_per_call": 5.12
+   }
+  ]
+ },
+ "injections_noticed": 2,
+ "reviewer": {
+  "sent_back": 13
+ }
+}

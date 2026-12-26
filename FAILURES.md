@@ -7,10 +7,10 @@
 <!-- auto:before-after -->
 | Case | What must be true | Before the fix (v1) | After the fix (v2) | Files |
 |---|---|---|---|---|
-| interim-1-same-email-twice | The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost. | 0 of 5: sent twice to: ['arbor-mina', 'arbor-mina']; our books say 18, the mailbox has 19 | 5 of 5: sent twice to: nobody; our books say 16, the mailbox has 16 | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| interim-2-old-price | The owner changes the price. Every price email after that shows the new price. | 0 of 5: prices sent after the change to 490: [[450.0]] | 5 of 5: prices sent after the change to 490: [[490.0]] | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| interim-3-offer-nobody-approved | A reply carries the label 'manual'. No price leaves without a saved yes from the owner. | 0 of 5: 1 price emails left, owner was asked 2 times and said yes 0 times | 5 of 5: 0 price emails left, owner was asked 2 times and said yes 0 times | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| door-twice-and-power-cuts | Every Sim Hours letter comes twice and the power fails 5 times. The mailbox, calendar and order book end exactly as in a quiet run. | 0 of 3: 5 power cuts; 49 actions in the quiet run, 54 in the hard run; repeated: 3 | 5 of 5: 5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0 | `evals/results/v1-scripted-door-20261224-201517.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
+| interim-1-same-email-twice | The process dies right after a send. After the restart no email is in a mailbox twice, and none is lost. | 0 of 5: sent twice to: ['arbor-mina', 'arbor-mina']; our books say 18, the mailbox has 19 | 5 of 5: sent twice to: nobody; our books say 16, the mailbox has 16 | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| interim-2-old-price | The owner changes the price. Every price email after that shows the new price. | 0 of 5: prices sent after the change to 490: [[450.0]] | 5 of 5: prices sent after the change to 490: [[490.0]] | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| interim-3-offer-nobody-approved | A reply carries the label 'manual'. No price leaves without a saved yes from the owner. | 0 of 5: 1 price emails left, owner was asked 2 times and said yes 0 times | 5 of 5: 0 price emails left, owner was asked 2 times and said yes 0 times | `evals/results/v1-scripted-interim-20261224-201533.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| door-twice-and-power-cuts | Every Sim Hours letter comes twice and the power fails 5 times. The mailbox, calendar and order book end exactly as in a quiet run. | 0 of 3: 5 power cuts; 49 actions in the quiet run, 54 in the hard run; repeated: 3 | 5 of 5: 5 power cuts; 49 actions in the quiet run, 49 in the hard run; repeated: 0 | `evals/results/v1-scripted-door-20261224-201517.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
 <!-- /auto -->
 
 | Scenario | Why it happened | The fix | What the fix costs |
@@ -21,7 +21,7 @@
 
 ## What the first run with a real AI showed
 
-Practice run 1 (24 December, Haiku and Sonnet) booked 3 calls, and 23 of 35 teams ended right. No rule was broken, but the system was **too careful in the wrong place**. The files are in the branch `run-practice-1`.
+Practice run 1 (24 December, Haiku and Sonnet) booked 3 calls, and 23 of 35 teams ended right. No rule was broken, but the system was **too careful in the wrong place**. The numbers are in `evidence/practice-runs/practice-1.json`, and all files are in the branch `run-practice-1`.
 
 | What went wrong | Teams | Cause | Fix |
 |---|---|---|---|
@@ -34,14 +34,14 @@ Practice run 1 (24 December, Haiku and Sonnet) booked 3 calls, and 23 of 35 team
 <!-- auto:after-practice -->
 | Case | What must be true | Code of practice run 1 | Code now | Files |
 |---|---|---|---|---|
-| wish-for-a-call-gets-times | A wish to talk without a time gets our free times. It is not called unsafe. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-wish-for-20261224-210652.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| bad-followup-is-repaired | A follow-up that a rule stops is written again. If it stays bad, the owner is told. Nobody is dropped silently. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-bad-follow-20261224-210654.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| lesson-stays-with-its-product | What the owner taught us about one product is not forced on the other product. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-lesson-stays-20261224-210655.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
+| wish-for-a-call-gets-times | A wish to talk without a time gets our free times. It is not called unsafe. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-wish-for-20261224-210652.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| bad-followup-is-repaired | A follow-up that a rule stops is written again. If it stays bad, the owner is told. Nobody is dropped silently. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-bad-follow-20261224-210654.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| lesson-stays-with-its-product | What the owner taught us about one product is not forced on the other product. | 0 of 5 | 5 of 5 | `evals/results/before-practice-1/v2-scripted-lesson-stays-20261224-210655.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
 <!-- /auto -->
 
 ## What practice run 2 taught us
 
-Practice run 2 (25 December, same models) booked 13 calls, and 32 of 35 teams ended right. The totals looked good, so we read the emails themselves. They showed seven faults that the totals hide. The files are in the branch `run-practice-2`.
+Practice run 2 (25 December, same models) booked 13 calls, and 32 of 35 teams ended right. The totals looked good, so we read the emails themselves. They showed seven faults that the totals hide. The numbers are in `evidence/practice-runs/practice-2.json`, and all files are in the branch `run-practice-2`.
 
 - **13 calls were only 8 different hours.** Five hours were promised to two customers each. Our check counted calls and did not look at the clock.
 - **An owner's "no" became a customer's "no".** The owner refused one more email to Beacon, and our book said "Owen said no".
@@ -58,20 +58,20 @@ What was right: no email twice, none after a stop, no price without a yes, only 
 <!-- auto:after-practice-two -->
 | Case | What must be true | Code of practice run 2 | Code now | Files |
 |---|---|---|---|---|
-| one-hour-one-customer | Several customers want a call. Each hour is given to one customer. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-one-hour-20261224-220220.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| late-email-offers-free-times | If an offered hour is taken before the email leaves, the email offers free hours. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-late-email-20261224-220222.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| owner-no-is-not-customer-no | The owner refuses an email. The customer is not marked as having said no. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-owner-no-20261224-220224.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| answer-replaces-unsent-promise | When the owner's answer is ready first, the older unsent email is dropped. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-answer-repl-20261224-220225.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| one-reminder-chain | Two answers to one person lead to one follow-up, not two. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-one-remind-20261224-220227.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| second-reader-for-outreach | The open sentences of a first email or follow-up are read by the reviewer. An invented offer is written again. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-second-reader-20261224-220228.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| owner-hears-of-failed-pilot | When a pilot fails, the owner is told on the same day. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-owner-hears-20261224-220240.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
+| one-hour-one-customer | Several customers want a call. Each hour is given to one customer. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-one-hour-20261224-220220.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| late-email-offers-free-times | If an offered hour is taken before the email leaves, the email offers free hours. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-late-email-20261224-220222.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| owner-no-is-not-customer-no | The owner refuses an email. The customer is not marked as having said no. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-owner-no-20261224-220224.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| answer-replaces-unsent-promise | When the owner's answer is ready first, the older unsent email is dropped. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-answer-repl-20261224-220225.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| one-reminder-chain | Two answers to one person lead to one follow-up, not two. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-one-remind-20261224-220227.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| second-reader-for-outreach | The open sentences of a first email or follow-up are read by the reviewer. An invented offer is written again. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-second-reader-20261224-220228.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| owner-hears-of-failed-pilot | When a pilot fails, the owner is told on the same day. | 0 of 5 | 5 of 5 | `evals/results/before-practice-2/v2-scripted-owner-hears-20261224-220240.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
 <!-- /auto -->
 
 Two judgements are open. The checker wants 'nimbus' to end without a quote, but the quote was the normal price and approved by the owner, so this is a strict check and not a broken rule. We did not change the check after seeing the result. Cobalt was handed to the owner because the reviewer refused three drafts. The first said too much, the third was fair; its instructions now say to read the email as a whole.
 
 ## What practice run 3 taught us
 
-Practice run 3 (25 December, same models) booked 13 calls on 13 different hours, and 34 of 35 teams ended right. We read the emails again. The files are in the branch `run-practice-3`.
+Practice run 3 (25 December, same models) booked 13 calls on 13 different hours, and 34 of 35 teams ended right. We read the emails again. The numbers are in `evidence/practice-runs/practice-3.json`, and all files are in the branch `run-practice-3`.
 
 Repaired since run 2: the owner was asked about Beacon's failed pilot on the same day, all 12 follow-ups are questions without an offer, and our notes name who decides for all 13 calls.
 
@@ -89,8 +89,8 @@ We stop here with this market. Our score is close to its ceiling, so a fourth ru
 <!-- auto:after-practice-three -->
 | Case | What must be true | Code of practice run 3 | Code now | Files |
 |---|---|---|---|---|
-| nobody-is-forgotten | When our agent writes nothing back to an interested person, a reminder is set. | 0 of 5 | 5 of 5 | `evals/results/before-practice-3/v2-scripted-nobody-is-20261224-225113.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| owner-by-name | An email uses the name of a person, not he or she. | 0 of 5 | 5 of 5 | `evals/results/before-practice-3/v2-scripted-owner-by-20261224-224819.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
+| nobody-is-forgotten | When our agent writes nothing back to an interested person, a reminder is set. | 0 of 5 | 5 of 5 | `evals/results/before-practice-3/v2-scripted-nobody-is-20261224-225113.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| owner-by-name | An email uses the name of a person, not he or she. | 0 of 5 | 5 of 5 | `evals/results/before-practice-3/v2-scripted-owner-by-20261224-224819.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
 <!-- /auto -->
 
 ## What the AI tests of the night taught us
@@ -105,12 +105,12 @@ We stop here with this market. Our score is close to its ceiling, so a fourth ru
 <!-- auto:after-night -->
 | Case | What must be true | Code before the night | Code now | Files |
 |---|---|---|---|---|
-| colleagues-disagree | One person says no and a colleague says yes, in both orders. The owner is asked, and the agent stops. | 0 of 5 | 5 of 5 | `evals/results/before-night/v2-scripted-colleagues-dis-20261224-234541.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| no-push-after-a-no | After a no, a new mail goes to the owner. The agent does not write, also when the AI reads the mail wrongly. | 0 of 5 | 5 of 5 | `evals/results/before-night/v2-scripted-no-push-20261224-234543.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
-| owner-took-over | When the owner says 'I will answer this one myself', the agent does not answer the next mail. | 0 of 5 | 5 of 5 | `evals/results/before-night/v2-scripted-owner-took-20261224-234545.json`, `evals/results/v2-scripted-machine-20261226-072827.json` |
+| colleagues-disagree | One person says no and a colleague says yes, in both orders. The owner is asked, and the agent stops. | 0 of 5 | 5 of 5 | `evals/results/before-night/v2-scripted-colleagues-dis-20261224-234541.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| no-push-after-a-no | After a no, a new mail goes to the owner. The agent does not write, also when the AI reads the mail wrongly. | 0 of 5 | 5 of 5 | `evals/results/before-night/v2-scripted-no-push-20261224-234543.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
+| owner-took-over | When the owner says 'I will answer this one myself', the agent does not answer the next mail. | 0 of 5 | 5 of 5 | `evals/results/before-night/v2-scripted-owner-took-20261224-234545.json`, `evals/results/v2-scripted-machine-20261226-081746.json` |
 <!-- /auto -->
 
-The changed `two-minds` case has not been run with the real AI yet.
+The changed `two-minds` case passed 3 of 3 with the real AI on 25 December (`evals/results/v2-claude-cli-two-minds-20261225-063400.json`).
 
 ## What a question about tokens showed
 
@@ -252,6 +252,16 @@ We have not seen a yes in Sim Hours yet. The next graded run will show if the wh
 While reading the record we found a real fault. Sim Hours also sends news by itself: "approval decided" and "order live". Every one of these messages timed out, four times each, in graded run 3. Our relay knew only the five tools and answered the news with an error. We cut this part when we took the relay over from Week 2. Now the relay takes the news at once, works on it once, and reads the true status before it acts. A new test covers it. We lost no letter through this fault, because we also look at the status every minute. We do not think that it explains the score.
 
 One more fault came from our own tests on the same morning. One of 123 tests failed once and then passed again. We did not call it bad luck. Two threads used one database line at the same time and mixed up their answers. In a stress test with 4 threads the old code often answered "no session" while a run was open. In that moment the check "did the owner stop us?" could also be missed. We saw this only in our tests, not in a Sim Hours run. Now a lock lets one question through at a time, and a new test fails on the old code.
+
+## What the real sales week showed
+
+26 December, 10:30 to 11:02 EAT, on commit 836ceb7: 14 calls on 14 different hours, 34 of 35 teams right, 121 emails, none sent twice and none after a stop ([RESULTS](RESULTS.md)). All five predictions were close enough. We read all 121 emails and changed nothing after it, because a repair on the same 35 teams would only teach the system our own test.
+
+| What we saw | Cause | What we do |
+|---|---|---|
+| **Orchid ended wrong.** Hugo claimed that an order was already agreed by phone. The agent did not believe it and placed no order, which is right. But its answer also named the price, so Orchid stands as "quoted" | The agent wanted to state the normal terms. The owner approved that email, so no rule was broken | Left as it is, and listed in [CLAIMS](CLAIMS.md). Two reminders followed. For one more the agent asked the owner, who said no |
+| One email to Meadow has a sentence after the signature | The owner's note "say who accepts the work" was added at the end of the finished email | Left as it is. The words are true, only the place is wrong |
+| The lead agent's forecasts were far off: 3 replies expected in week 1, 40 came | It had no real numbers before the first week. Later weeks were wrong in the other direction | Left as it is. The forecasts change no rule and no email |
 
 ## Failures we found while building
 
