@@ -76,7 +76,7 @@ The program was killed on purpose 4 times. **Emails sent twice: 0.** Our own boo
 
 ## Cost
 
-Total: **1.25 USD** in 302 model calls. The cost is what the Claude program reports for each call (the price through the API). The runs used a subscription, so nothing extra was paid.
+Total: **1.25 USD** in 302 model calls. The cost is what the Claude program reports for each call (the price through the API). The runs used a subscription, so nothing extra was paid. The rows below are rounded, so their sum can differ from the total by 0.0001 USD.
 
 | Agent | Model | Calls | Tokens in | Tokens out | USD | Seconds per call |
 |---|---|---|---|---|---|---|
@@ -86,7 +86,7 @@ Total: **1.25 USD** in 302 model calls. The cost is what the Claude program repo
 | lead | claude-sonnet-5-5 | 4 | 7052 | 2080 | 0.0490 | 7.31 |
 | research | claude-haiku-5-5 | 35 | 57433 | 19693 | 0.0178 | 4.88 |
 | pilot-delivery | claude-haiku-5-5 | 9 | 12476 | 4814 | 0.0049 | 5.69 |
-| **all** |  | 302 | 871898 | 128521 | 1.2467 |  |
+| **all** |  | 302 | 871898 | 128521 | 1.2468 |  |
 
 | Simulated day | Calls | USD |
 |---|---|---|
@@ -110,7 +110,7 @@ Total: **1.25 USD** in 302 model calls. The cost is what the Claude program repo
 | 2027-01-22 | 2 | 0.0014 |
 | 2027-01-23 | 2 | 0.0015 |
 | 2027-01-25 | 1 | 0.0108 |
-| **all** | 302 | 1.2467 |
+| **all** | 302 | 1.2468 |
 
 ## Forecasts of the lead agent
 

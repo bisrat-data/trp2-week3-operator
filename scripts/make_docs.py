@@ -76,10 +76,10 @@ def results():
         f"The mail service was also down for three hours ({d['restarts']['outage_retries']} tries had to wait), and {d['restarts']['duplicates_ignored']} events that arrived twice were ignored.", "",
         table(["Pilot", "Team", "Ordered", "State at the end"], [[p["order"], p["team"], p["ordered_at"][:10], p["state"]] for p in d["pilots"]]), "",
         "## Claims sent to prospects", "", table(["Claim", "Emails", "Words", "Evidence"], [[x["id"], x["times"], x.get("text", "?"), f"`{x.get('file')}`"] for x in d["claims_used"]]), "",
-        "## Cost", "", f"Total: **{c['total_usd']:.2f} USD** in {c['calls']} model calls." + (" The cost is what the Claude program reports for each call (the price through the API). The runs used a subscription, so nothing extra was paid." if r["model"] == "claude-cli" else ""), "",
+        "## Cost", "", f"Total: **{c['total_usd']:.2f} USD** in {c['calls']} model calls." + (" The cost is what the Claude program reports for each call (the price through the API). The runs used a subscription, so nothing extra was paid. The rows below are rounded, so their sum can differ from the total by 0.0001 USD." if r["model"] == "claude-cli" else ""), "",
         table(["Agent", "Model", "Calls", "Tokens in", "Tokens out", "USD", "Seconds per call"], [[a["agent"], a["model"], a["calls"], a["tokens_in"], a["tokens_out"], f"{a['usd']:.4f}", a["seconds_per_call"]] for a in c["per_agent"]]
-              + [["**all**", "", sum(a["calls"] for a in c["per_agent"]), sum(a["tokens_in"] for a in c["per_agent"]), sum(a["tokens_out"] for a in c["per_agent"]), f"{sum(a['usd'] for a in c['per_agent']):.4f}", ""]]), "",
-        table(["Simulated day", "Calls", "USD"], [[x["day"], x["calls"], f"{x['usd']:.4f}"] for x in c["per_day"]] + [["**all**", sum(x["calls"] for x in c["per_day"]), f"{sum(x['usd'] for x in c['per_day']):.4f}"]]), "",
+              + [["**all**", "", sum(a["calls"] for a in c["per_agent"]), sum(a["tokens_in"] for a in c["per_agent"]), sum(a["tokens_out"] for a in c["per_agent"]), f"{c['total_usd']:.4f}", ""]]), "",
+        table(["Simulated day", "Calls", "USD"], [[x["day"], x["calls"], f"{x['usd']:.4f}"] for x in c["per_day"]] + [["**all**", sum(x["calls"] for x in c["per_day"]), f"{c['total_usd']:.4f}"]]), "",
         "## Forecasts of the lead agent", "", table(["Week", "What", "Forecast", "Real", "Lesson it got"], [[f["week"], f["measure"], f"{f['forecast']:g}", "" if f["actual"] is None else f"{f['actual']:g}", f["lesson"] or ""] for f in d["forecasts"]]), ""]
     if real and not r["rehearsal"]:
         p = yaml.safe_load((ROOT / "predictions.yaml").read_text())["sales_week"]
