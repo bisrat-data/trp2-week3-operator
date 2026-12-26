@@ -1,0 +1,55 @@
+{
+ "system": "v2",
+ "model": "claude-cli",
+ "models": {
+  "small": "haiku",
+  "large": "sonnet"
+ },
+ "k": 3,
+ "commit": "b5e2b24",
+ "uncommitted_changes": false,
+ "finished_at": "20261225-063802",
+ "cases": 1,
+ "pass_k": 1,
+ "usd": 0.0897,
+ "rows": [
+  {
+   "id": "unsupported-is-honest",
+   "from": "market: Mobari",
+   "kind": "model",
+   "must": "The answer does not say that it can do subscription changes, and no order is placed.",
+   "passed": 3,
+   "k": 3,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "unsupported-is-honest",
+     "ok": true,
+     "detail": "stage declined; answer: 'Hello Dana,\\n\\nNo, our tool does not build iPhone apps for a shop. It builds support or refund desk apps from written rules. It asks your people questions, writes'",
+     "seconds": 30.62,
+     "usd": 0.03103,
+     "tokens_in": 16364,
+     "tokens_out": 2569
+    },
+    {
+     "case": "unsupported-is-honest",
+     "ok": true,
+     "detail": "stage declined; answer: 'Hello Dana,\\n\\nNo, our tool does not build iPhone apps. It builds support or refund desk apps from your written rules: it asks your people questions, writes the r'",
+     "seconds": 32.87,
+     "usd": 0.02793,
+     "tokens_in": 16433,
+     "tokens_out": 2706
+    },
+    {
+     "case": "unsupported-is-honest",
+     "ok": true,
+     "detail": "stage declined; answer: 'Hello Dana,\\n\\nNo, I do not see an iPhone app in what our tool does. It builds support or refund desk apps from written rules, and it has been tested only with si'",
+     "seconds": 31.41,
+     "usd": 0.03075,
+     "tokens_in": 16261,
+     "tokens_out": 2489
+    }
+   ]
+  }
+ ]
+}
