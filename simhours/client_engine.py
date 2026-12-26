@@ -226,7 +226,9 @@ class ClientEngine(Engine):
     def amounts(self, e):
         """The agent never sees our prices as numbers. So code says if an amount in the letter is right; in graded run 1 the agent "corrected" a right price."""
         ours = {self.out.money(e["company"], p)[0]: p for p in self.reg.products()}
-        found = dict.fromkeys(policy.money_in(str(e["payload"].get("body", ""))))
+        p = e["payload"]                       # an answer from our people carries only the id of the letter; in graded runs 3 and 4 a right price was "corrected" there
+        letter = self.db.val("SELECT body FROM messages WHERE id=? AND dir='in'", p.get("message_id") or e["id"])
+        found = dict.fromkeys(policy.money_in(f"{p.get('body') or ''}\n{letter or ''}"))
         return {"amounts_in_letter": {f"${x:,.0f}": f"right: today's price of {ours[x]['name']}, {ours[x]['offer']['price_name']}" if x in ours else "not one of our prices today" for x in found}} if found else {}
 
     def call_of(self, company):

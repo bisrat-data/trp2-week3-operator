@@ -477,6 +477,15 @@ def test_our_people_repeat_the_rule_after_the_yes(tmp_path, monkeypatch):
     assert any("Your order for" in m["payload"]["text"] and "3,500" in m["payload"]["text"] for m in w.mails("b1_dev"))
 
 
+def test_the_price_in_a_letter_is_judged_at_each_reading(tmp_path, monkeypatch):
+    """Graded runs 3 and 4: the note "this amount is right" was missing after the question about the start week, and the AI corrected a right price."""
+    from operator_agent import brain_scripted
+    seen, real = [], brain_scripted.as_client_conversation
+    monkeypatch.setattr(brain_scripted, "as_client_conversation", lambda d, note: seen.append(d["event"]) or real(d, note))
+    small_run(tmp_path, None, [(1.0, "mail", {"from_person": "c1_sec", "lead_id": "c1", "subject": "Order", "body": "We order the Checked Plans pilot for week-2 at $3,000."})])
+    assert [("start_check" in e, "right" in str(e.get("amounts_in_letter"))) for e in seen] == [(False, True), (True, True)]
+
+
 def test_a_big_company_does_not_wait(tmp_path):
     w = small_run(tmp_path, None, [SMALL[0], (5.0, "mail", {**WISH, "from_person": "c1_sec", "lead_id": "c1"})])
     assert not w.of("teamchat_request_approval") and [x["lead_id"] for x in w.of("crm_submit_delivery_order")] == ["c1"]
@@ -502,6 +511,6 @@ def test_the_first_free_day_comes_first(tmp_path):
 
 def test_a_right_price_in_a_letter_is_called_right(tmp_path):
     from simhours.client_engine import ClientEngine
-    e = type("E", (), {"out": type("O", (), {"money": staticmethod(lambda c, p: (3000.0, None))}), "reg": type("R", (), {"products": staticmethod(lambda: [{"name": "Checked Plans", "offer": {"price_name": "pilot"}}])})})
-    got = ClientEngine.amounts(e, {"company": "a1", "payload": {"body": "We order at $3,000, not at $2,500."}})["amounts_in_letter"]
+    e = type("E", (), {"db": type("D", (), {"val": staticmethod(lambda *a: None)}), "out": type("O", (), {"money": staticmethod(lambda c, p: (3000.0, None))}), "reg": type("R", (), {"products": staticmethod(lambda: [{"name": "Checked Plans", "offer": {"price_name": "pilot"}}])})})
+    got = ClientEngine.amounts(e, {"id": "L0", "company": "a1", "payload": {"body": "We order at $3,000, not at $2,500."}})["amounts_in_letter"]
     assert got["$3,000"].startswith("right") and got["$2,500"].startswith("not one")
