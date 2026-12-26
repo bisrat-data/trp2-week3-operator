@@ -220,7 +220,21 @@ Graded run 2 scored 79 of 100. The new gate held: the small company got no email
 | After this no the agent gave up | It treated every no as the same | A no stays a no and nothing leaves. When the note says "this needs no approval" but a rule does ask for it, the agent explains it and asks once more, never a third time. A clear no is final |
 | We answered "handled" for the letter while the customer still waited | Our code called the letter finished when the request was sent. We do not know if this cost points | The letter is "deferred" until the owner decides |
 
-We do not know what Sim Hours expected for this case, so graded run 3 is the real test of this repair.
+We did not know what Sim Hours expected for this case, so graded run 3 was the test of this repair. It did not help, see below.
+
+## What graded run 3 in Sim Hours showed
+
+Graded run 3 scored 79 again. **Our repair after run 2 did not solve the case.** We guessed that the owner had not seen the rule in our request. Three requests in two runs, with different subjects and texts, got the same no, word for word. So the guess was probably wrong.
+
+| What we know | What we do not know |
+|---|---|
+| "Handled" (run 2) and "deferred" (run 3) for this letter were both marked wrong | Which answer and which end state are expected |
+| All three requests had the same amount, today's price, because that is the true amount | If the owner decides by the amount, by the subject, or always says no here |
+| The owner's own words name this rule for this company | Why the approval channel does not follow it |
+
+We do not send a false amount or order without a yes to get a better score. We asked the tutors.
+
+While reading the record we found a real fault. Sim Hours also sends news by itself: "approval decided" and "order live". Every one of these messages timed out, four times each, in graded run 3. Our relay knew only the five tools and answered the news with an error. We cut this part when we took the relay over from Week 2. Now the relay takes the news at once, works on it once, and reads the true status before it acts. A new test covers it. We lost no letter through this fault, because we also look at the status every minute. We do not think that it explains the score.
 
 ## Failures we found while building
 

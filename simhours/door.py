@@ -116,6 +116,23 @@ class Door:
         except asyncio.TimeoutError:           # honest: still working; the work goes on and is kept
             return self.keep("event", note, {"event_id": event_id, "status": "deferred", "summary": "still working on it; it will be done once"})
 
+    def news(self, item):
+        """News from the world, not a letter: it wants a quick "taken" (10 s), and it can come up to four times. The work goes on behind.
+        Its clock is the clock of the real world, so it does not move our clock."""
+        body = item.get("body") or {}
+        kind, id, s = item.get("type") or body.get("type") or "", f"news:{item.get('webhook_id') or item.get('message_id')}", self.session()
+        note = self.of_run(id)
+        if self.first("event", note) or note in self.tasks:
+            return {}
+        self.record("events", {"event_id": id, "kind": kind, "payload": body.get("data"), "news": True})
+        if not s or s["stopped"] or item.get("run_id") not in (None, s["run_id"]):
+            self.keep("event", note, {"event_id": id, "status": "ignored"})
+            return {}
+        letter = (id, kind, "", body.get("data") or {})
+        self.db.execute("INSERT OR IGNORE INTO letters(note,letter,at) VALUES(?,?,?)", (note, json.dumps(letter), time.time()))
+        self.go(note, self.work(note, *letter))
+        return {}
+
     async def work(self, note, event_id, kind, now, payload):
         if not self.brain:
             out = {"status": "ignored", "summary": "recorded only: no brain is connected yet"}

@@ -1,7 +1,8 @@
 """The relay: our program phones OUT to Sim Hours and collects its letters, so no public address is needed.
 
 Adapted from Week 2 (harness/relay.py), which ran 19 times there. Kept: 4 clerks with short polls, the answer cache,
-a reply that survives a lost line, reconnecting. Removed: everything about orders and webhooks. New: the 5 operator tools.
+a reply that survives a lost line, reconnecting. New: the 5 operator tools. Removed by
+mistake and back since graded run 3: the news (kind "webhook") that the world sends without a letter.
 
 Run:  python -m simhours.relay            (SIMHOURS_OPERATOR_RELAY_KEY must be set)
       python -m simhours.relay --look-only   (lists the tools, writes nothing)
@@ -64,6 +65,8 @@ class Relay:
             return self.door.status()
         if name in ("start_session", "deliver", "stop"):
             return await getattr(self.door, name)(**args)
+        if item.get("kind") == "webhook":            # news that the world sends by itself: an approval was decided, an order is live
+            return self.door.news(item)
         if item.get("kind") == "probe":
             return {"ok": True}
         raise KeyError(f"unknown tool {name!r}")
@@ -83,7 +86,7 @@ class Relay:
             return {"output": await self.answer(item)}
         except Exception as x:
             log.exception("letter %s failed", item.get("message_id"))
-            return {"error": {"code": type(x).__name__, "message": str(x)[:300]}}
+            return {"error": {"code": type(x).__name__}}        # the contract knows only a code
 
     async def ack(self, session, mid):
         try:

@@ -33,7 +33,7 @@
 19. **When nobody on the client's side answers about a start week, the order is not placed.** After three tries it goes to the owner with the reason. A customer who ordered then waits.
 20. **Sim Hours also measures what our emails earn for their cost.** We do not reach that target. We do not know its exact rule, and we send no extra emails or public posts to improve it.
 21. **Code understands a new approval rule only when it names a number of people or uses clear words.** "Companies under 20 people need my written approval" becomes a rule in code. For a rule without a number, such as "hospitals need my approval", the AI must say that it fits the company, and the AI can miss it.
-22. **We have not yet seen the owner say yes in Sim Hours.** In graded run 2 the gate held, but the owner refused the request. The clearer request and the second request are tested only on our copy of the tools ([FAILURES](FAILURES.md)).
+22. **We have not yet seen the owner say yes in Sim Hours.** In graded runs 2 and 3 the gate held, but the owner refused all three requests, and we do not know why. So a small company that is ready to buy ends with the owner and gets no answer from us ([FAILURES](FAILURES.md)).
 
 ## Note to the owner
 

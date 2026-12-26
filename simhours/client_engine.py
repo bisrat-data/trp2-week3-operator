@@ -692,7 +692,7 @@ class ClientEngine(Engine):
             self.log(e, "event", "order news", "we placed no such order: " + json.dumps(p)[:300])
             return "not our order"
         state = self.world.order_status(oid, self.now)["state"].lower()          # not reached: the event stays open and is tried again
-        said = str(p.get("state") or p.get("status") or "").lower()
+        said = str(p.get("state") or p.get("status") or p.get("stage") or "").lower()
         self.log(e, "event", f"order {oid} is {state}", f"read in the CRM; the news said {said or 'nothing'}", company=order["company"])
         if said and said != state and (said in DELIVERED | LIVE | FAILED):
             self.world.post(f"order:{oid}:{said}", f"News says that order {oid} is {said}, but the CRM says {state}. I told the customer nothing. Please check.")

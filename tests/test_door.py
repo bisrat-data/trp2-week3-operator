@@ -107,6 +107,48 @@ def test_relay_answers_a_letter_that_comes_twice_once(tmp_path):
     asyncio.run(go())
 
 
+def test_news_from_the_world_is_taken_at_once_and_worked_on_once(tmp_path):
+    """Graded runs 1 to 3: the world sent "approval decided" and "order live" up to four times, and our relay knew only the five tools."""
+    sent, seen = [], []
+
+    class Brain:
+        async def open_session(self, door, session):
+            pass
+
+        async def event(self, door, e):
+            await asyncio.sleep(0.3)
+            seen.append(e)
+            return {"status": "handled"}
+
+    class Line:
+        async def call_tool(self, name, args):
+            if name == "endpoint_reply":
+                sent.append(args)
+            return type("R", (), {"structured_content": {"status": "accepted"}, "content": []})()
+
+    def item(mid, run="r1"):
+        return {"message_id": mid, "run_id": run, "kind": "webhook", "type": "approval.decided", "webhook_id": "w1" if run == "r1" else "w2", "target": "webhook_url",
+                "body": {"type": "approval.decided", "timestamp": "2031-01-01T00:00:00Z", "data": {"approval_id": "q1", "decision": "approved"}}}
+
+    async def go():
+        r = Relay(d.Door(tmp_path, Brain()))
+        r.session = Line()
+        await r.door.start_session(**{**START, "run_id": "r1"})
+        for x in (item("m1"), item("m2"), item("m3", run="an-old-run")):
+            await r.handle(r.session, x)
+        assert [x["output"] for x in sent] == [{}, {}, {}] and not seen, "the answer does not wait for the work"
+        await asyncio.sleep(0.5)
+        await r.handle(r.session, item("m4"))
+        await asyncio.sleep(0.5)
+        assert [(e["kind"], e["now"], e["payload"]["approval_id"]) for e in seen] == [("approval.decided", "", "q1")]
+    asyncio.run(go())
+
+
+def test_an_error_goes_back_as_a_code_only(tmp_path):
+    r = Relay(d.Door(tmp_path, None))
+    assert asyncio.run(r.make_reply({"message_id": "m1", "kind": "call", "tool": "nothing"})) == {"error": {"code": "KeyError"}}
+
+
 SERVER = """
 import sys
 from mcp.server import MCPServer

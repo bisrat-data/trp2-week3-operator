@@ -436,6 +436,34 @@ def test_a_waiting_letter_is_not_called_finished(tmp_path):
     assert letter["status"] == "deferred"
 
 
+def test_news_of_a_decision_is_used_without_a_letter(tmp_path):
+    """The world itself tells us that the request was decided. No chat letter comes. The status in the channel still decides, not the news."""
+    from simhours.client_office import ClientOffice
+    from simhours.door import Door
+    w = PracticeWorld()
+    url = rehearse.serve(w)
+
+    async def go():
+        office = ClientOffice()
+        door = Door(tmp_path, office)
+        await door.start_session(run_id="r1", client_name="Bridge Tools", brief="", goal={"text": "x", "measure": "ends"}, products=["tool-x"], virtual_now=rehearse.when(0),
+                                 world={"mcp_url": url, "operator_token": "local-test", "expires_at": ""})
+        for n, (day, kind, p) in enumerate(SMALL[:2]):
+            await door.deliver(f"L{n}", {"owner": "owner.changed", "mail": "mail.received"}[kind], rehearse.when(day), p)
+        clock = office.engine.now
+        news = {"kind": "webhook", "type": "approval.decided", "run_id": "r1", "body": {"timestamp": "2031-01-01T00:00:00Z", "data": {"approval_id": "req-1", "decision": "approved"}}}
+        door.news({**news, "webhook_id": "w1"})
+        await asyncio.gather(*door.tasks.values())
+        assert not w.of("crm_submit_delivery_order"), "the news says yes, the channel still says pending"
+        w.requests["req-1"]["status"] = "approved"
+        door.news({**news, "webhook_id": "w2"})
+        await asyncio.gather(*door.tasks.values())
+        await asyncio.sleep(2)
+        assert [x["approval_id"] for x in w.of("crm_submit_delivery_order")] == ["req-1"] and office.engine.now == clock
+        office.quiet_loop.cancel()
+    asyncio.run(go())
+
+
 def test_the_tool_wants_a_number_as_subject(tmp_path):
     w = PracticeWorld()
     w.plain_subjects = False
