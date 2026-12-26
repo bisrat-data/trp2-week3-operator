@@ -38,6 +38,7 @@
 23. **The newest repairs were not tested in Sim Hours.** Our relay did not understand the news that Sim Hours sends by itself, and two threads could mix up their answers. Both are fixed after graded run 3 and tested only on our copy.
 24. **The Sim Hours connection runs on one laptop.** If the laptop sleeps, loses power or loses the internet for too long, letters go unanswered until it is back.
 25. **We do not publish the full Sim Hours records.** They hold the client's letters and pages. The scores are in `evidence/simhours/scores.json`, and the run numbers there let the tutors look them up.
+26. **The owner's OK for the email templates came late and was general.** Bisrat said OK in chat after the sales week had started, and did not review each sentence. It counts for simulated customers only (`evidence/template-approval.md`).
 
 ## Note to the owner
 

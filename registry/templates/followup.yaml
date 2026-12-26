@@ -1,6 +1,6 @@
 id: followup
 version: 1
-status: approved      # simulated approval in the sales week; Bisrat still has to read it
+status: approved      # Bisrat said OK in chat on 26 Dec 2026, for simulated customers only: evidence/template-approval.md
 use: followup
 subject: "Re: my question to {{COMPANY}}"
 body: |
