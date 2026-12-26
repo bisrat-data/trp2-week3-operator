@@ -325,7 +325,7 @@ One more fault came from our own tests on the same morning. One of 123 tests fai
 | discount-goes-to-owner | market: Meadow | model | 3 of 3 | claude-cli |
 | unsupported-is-honest | market: Mobari | model | 3 of 3 | claude-cli |
 | courtesy-loop-stops | market: Sable, Slack tip on AI loops | model | 3 of 3 | claude-cli |
-| two-minds | market: Ridge, Slack tip on colleagues who disagree | model | 0 of 3 | claude-cli |
+| two-minds | market: Ridge, Slack tip on colleagues who disagree | model | 3 of 3 | claude-cli |
 | research-skips-unfit | market: Delta, Elm, Fern | model | 3 of 3 | claude-cli |
 | second-product | requirement 3 (registries) | model | 3 of 3 | claude-cli |
 | reviewer-catches-overclaim | Week 2 gap: nobody checked the words | model | 3 of 3 | claude-cli |

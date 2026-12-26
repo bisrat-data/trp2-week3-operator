@@ -6,7 +6,8 @@ owner: bisrat
 name: Delivery harness pilot
 delivers:
   outcome: A working support or refund desk app, built from your written rules, with 3 accepted changes.
-  for_whom: Small software teams with a backlog of support and refund desks.
+  for_whom: Small software teams that build or run support and refund desks for their customers, above all when they have
+    a backlog.
   fit_needs:
   - refund_desk
   - support_desk
@@ -70,7 +71,8 @@ claims:
   commit: bdb438910a0bb9e09e637e19ebfb33129d62b2c4
   measured_at: '2026-12-20'
 - id: H07
-  text: It can ship a rule change as a new version without stopping the old one. We showed this in some runs, not in all.
+  text: It can ship a rule change as a new version without stopping the old one. We showed this in some simulated runs, not
+    in all.
   file: CLAIMS.md
   quote: change orders switched without stopping the old version
   sha256: d39fda1117c538f790f9aedc428ce10c2f65c04b949edd7d84698a8b932ad5dd

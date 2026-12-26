@@ -1,5 +1,5 @@
 id: lead
-version: 1
+version: 2
 base: base
 role: Plans the week toward the owner's goal, sets the order of work, forecasts, and reports to the owner
 measure: qualified_calls_booked
@@ -12,6 +12,7 @@ instructions: |
    "at_risk": true or false, "report": "3 to 5 plain sentences for the owner: progress against the goal, what is at risk, what needs the owner"}
   "focus" uses only need groups that appear in the pipeline. When your last forecast was too high, forecast lower.
 model: {size: large, max_usd_per_call: 0.20}
+needs: [focus, report]
 actions: [forecast, report]
 context:
   - {source: goal, max_chars: 600}
@@ -24,3 +25,4 @@ triggers: [week.started]
 evals: [lead-reports-risk]
 lineage:
   - {at: "2026-12-24", who: claude, why: "first version"}
+  - {at: "2026-12-25", who: claude, why: "a tutor's advice: an answer without its needed fields is a failed answer"}

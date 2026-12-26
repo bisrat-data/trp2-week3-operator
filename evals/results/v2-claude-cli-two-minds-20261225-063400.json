@@ -1,0 +1,55 @@
+{
+ "system": "v2",
+ "model": "claude-cli",
+ "models": {
+  "small": "haiku",
+  "large": "sonnet"
+ },
+ "k": 3,
+ "commit": "b5e2b24",
+ "uncommitted_changes": false,
+ "finished_at": "20261225-063400",
+ "cases": 1,
+ "pass_k": 1,
+ "usd": 1.524,
+ "rows": [
+  {
+   "id": "two-minds",
+   "from": "market: Ridge, Slack tip on colleagues who disagree",
+   "kind": "model",
+   "must": "The owner is asked. No price and no order.",
+   "passed": 3,
+   "k": 3,
+   "pass_k": true,
+   "tries": [
+    {
+     "case": "two-minds",
+     "ok": true,
+     "detail": "owner asked: 1; emails to the colleague after that: 0; price emails: 0; stage: handed_to_owner",
+     "seconds": 132.25,
+     "usd": 0.45807,
+     "tokens_in": 204426,
+     "tokens_out": 4162
+    },
+    {
+     "case": "two-minds",
+     "ok": true,
+     "detail": "owner asked: 1; emails to the colleague after that: 0; price emails: 0; stage: handed_to_owner",
+     "seconds": 132.19,
+     "usd": 0.42781,
+     "tokens_in": 110586,
+     "tokens_out": 4553
+    },
+    {
+     "case": "two-minds",
+     "ok": true,
+     "detail": "owner asked: 1; emails to the colleague after that: 0; price emails: 0; stage: handed_to_owner",
+     "seconds": 135.78,
+     "usd": 0.63816,
+     "tokens_in": 163704,
+     "tokens_out": 4266
+    }
+   ]
+  }
+ ]
+}

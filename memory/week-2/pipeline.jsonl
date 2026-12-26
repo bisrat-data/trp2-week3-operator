@@ -1,34 +1,34 @@
 {"id": "acorn", "name": "Acorn Studio", "stage": "contacted", "reason": "first", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-07T09:00:00"}
-{"id": "arbor", "name": "Arbor Desk", "stage": "pilot_live", "reason": "order is live", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-14T10:00:00"}
+{"id": "arbor", "name": "Arbor Desk", "stage": "pilot_ordered", "reason": "order pilot-arbor", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-15T15:00:00"}
 {"id": "beacon", "name": "Beacon Returns", "stage": "pilot_failed", "reason": "order is failed", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-09T09:00:00"}
-{"id": "birch", "name": "Birch Tools", "stage": "contacted", "reason": "first", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-13T09:00:00"}
+{"id": "birch", "name": "Birch Tools", "stage": "contacted", "reason": "first", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-12T09:00:00"}
 {"id": "cedar", "name": "Cedar Point Dev", "stage": "declined", "reason": "Ola said no", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-04T13:45:00"}
-{"id": "cobalt", "name": "Cobalt Support Co", "stage": "call_booked", "reason": "call at 2027-01-12T14:00:00", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-07T21:00:00"}
-{"id": "delta", "name": "Delta Mobile", "stage": "not_a_fit", "reason": "9 people. Builds iPhone and Android games.", "product": null, "need": "mobile_app", "since": "2027-01-04T09:00:00"}
-{"id": "dune", "name": "Dune Commerce", "stage": "call_booked", "reason": "call at 2027-01-05T14:00:00", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-04T21:45:00"}
-{"id": "elm", "name": "Elm Data", "stage": "not_a_fit", "reason": "14 people. Builds data pipelines for banks.", "product": null, "need": "data_platform", "since": "2027-01-04T09:00:00"}
-{"id": "ember", "name": "Ember Helpdesk", "stage": "call_booked", "reason": "call at 2027-01-12T15:00:00", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-11T12:00:00"}
-{"id": "fern", "name": "Fern Web", "stage": "not_a_fit", "reason": "3 people. Makes websites for restaurants.", "product": null, "need": "website", "since": "2027-01-04T09:00:00"}
-{"id": "fjord", "name": "Fjord Apps", "stage": "call_booked", "reason": "call at 2027-01-19T14:00:00", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-14T18:00:00"}
-{"id": "grove", "name": "Grove Studio", "stage": "call_booked", "reason": "call at 2027-01-14T14:00:00", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-12T21:00:00"}
-{"id": "harbor", "name": "Harbor Refunds", "stage": "pilot_live", "reason": "order is live", "product": "rule-check", "need": "test_existing_desk", "since": "2027-01-17T09:00:00"}
-{"id": "iris", "name": "Iris Retail Tools", "stage": "call_booked", "reason": "call at 2027-01-14T14:00:00", "product": "rule-check", "need": "test_existing_desk", "since": "2027-01-12T21:00:00"}
+{"id": "cobalt", "name": "Cobalt Support Co", "stage": "call_booked", "reason": "call at 2027-01-12T16:00:00", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-08T12:00:00"}
+{"id": "delta", "name": "Delta Mobile", "stage": "not_a_fit", "reason": "Delta Mobile builds iPhone and Android games, which is a mobile app need that both products list as unfit.", "product": null, "need": "mobile_app", "since": "2027-01-04T09:00:00"}
+{"id": "dune", "name": "Dune Commerce", "stage": "call_booked", "reason": "call at 2027-01-05T15:00:00", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-04T21:45:00"}
+{"id": "elm", "name": "Elm Data", "stage": "not_a_fit", "reason": "Elm Data builds data pipelines for banks, which is a data platform need that both products list as unfit.", "product": null, "need": "data_platform", "since": "2027-01-04T09:00:00"}
+{"id": "ember", "name": "Ember Helpdesk", "stage": "call_booked", "reason": "call at 2027-01-19T14:00:00", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-11T12:00:00"}
+{"id": "fern", "name": "Fern Web", "stage": "not_a_fit", "reason": "Fern Web's public profile says it makes websites for restaurants, which is a website need that both products list as unfit.", "product": null, "need": "website", "since": "2027-01-04T09:00:00"}
+{"id": "fjord", "name": "Fjord Apps", "stage": "call_booked", "reason": "call at 2027-01-14T16:00:00", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-14T10:00:00"}
+{"id": "grove", "name": "Grove Studio", "stage": "call_booked", "reason": "call at 2027-01-14T15:00:00", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-12T21:00:00"}
+{"id": "harbor", "name": "Harbor Refunds", "stage": "call_booked", "reason": "call at 2027-01-21T16:00:00", "product": "rule-check", "need": "test_existing_desk", "since": "2027-01-14T18:00:00"}
+{"id": "iris", "name": "Iris Retail Tools", "stage": "call_booked", "reason": "call at 2027-01-26T16:00:00", "product": "rule-check", "need": "test_existing_desk", "since": "2027-01-14T18:00:00"}
 {"id": "juniper", "name": "Juniper Desk", "stage": "declined", "reason": "Clara said no", "product": "rule-check", "need": "test_existing_desk", "since": "2027-01-14T10:00:00"}
-{"id": "kestrel", "name": "Kestrel & Finch", "stage": "call_booked", "reason": "call at 2027-01-14T15:00:00", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-14T10:00:00"}
+{"id": "kestrel", "name": "Kestrel & Finch", "stage": "call_booked", "reason": "call at 2027-01-21T15:00:00", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-14T10:00:00"}
 {"id": "koala", "name": "Koala Tickets", "stage": "opted_out", "reason": "clear stop words in the reply", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-08T16:00:00"}
 {"id": "lumen", "name": "Lumen Care", "stage": "opted_out", "reason": "the conversation agent understood a stop", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-08T16:00:00"}
-{"id": "meadow", "name": "Meadow Shops", "stage": "declined", "reason": "Victor said no", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-06T12:00:00"}
-{"id": "mobari", "name": "Mobari Works", "stage": "not_a_fit", "reason": "11 people. Builds subscription and booking apps for meal kits and gyms. Hiring for 'skips, pauses and swaps' work.", "product": null, "need": "subscription_changes", "since": "2027-01-04T09:00:00"}
+{"id": "meadow", "name": "Meadow Shops", "stage": "declined", "reason": "Victor said no", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-11T12:00:00"}
+{"id": "mobari", "name": "Mobari Works", "stage": "not_a_fit", "reason": "The public profile says the team builds subscription and booking apps for meal kits and gyms and is hiring for 'skips, pauses and swaps' work, which is subscription_changes, a need listed as unfit for delivery-harness.", "product": null, "need": "subscription_changes", "since": "2027-01-04T09:00:00"}
 {"id": "nimbus", "name": "Nimbus Works", "stage": "talking", "reason": "answer", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-05T13:00:00"}
-{"id": "orchid", "name": "Orchid Software", "stage": "talking", "reason": "answer", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-08T16:00:00"}
+{"id": "orchid", "name": "Orchid Software", "stage": "pilot_quoted", "reason": "quote", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-11T08:00:00"}
 {"id": "prairie", "name": "Prairie Digital", "stage": "declined", "reason": "Dana said no", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-05T17:00:00"}
-{"id": "quartz", "name": "Quartz Labs", "stage": "call_booked", "reason": "call at 2027-01-19T15:00:00", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-15T20:00:00"}
-{"id": "ridge", "name": "Ridge Systems", "stage": "handed_to_owner", "reason": "two people disagree", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-11T17:00:00"}
+{"id": "quartz", "name": "Quartz Labs", "stage": "call_booked", "reason": "call at 2027-01-28T15:00:00", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-15T20:00:00"}
+{"id": "ridge", "name": "Ridge Systems", "stage": "declined", "reason": "Ines said no", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-11T13:00:00"}
 {"id": "sable", "name": "Sable Assist", "stage": "contacted", "reason": "first", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-11T09:00:00"}
 {"id": "tessera", "name": "Tessera Labs", "stage": "pilot_live", "reason": "order is live", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-14T10:00:00"}
 {"id": "tundra", "name": "Tundra Post", "stage": "opted_out", "reason": "clear stop words in the reply", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-06T13:00:00"}
 {"id": "umber", "name": "Umber Goods Tech", "stage": "declined", "reason": "Rita said no", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-06T17:00:00"}
-{"id": "vale", "name": "Vale Helpdesks", "stage": "call_booked", "reason": "call at 2027-01-12T16:00:00", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-12T12:00:00"}
+{"id": "vale", "name": "Vale Helpdesks", "stage": "call_booked", "reason": "call at 2027-01-14T14:00:00", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-11T21:00:00"}
 {"id": "willow", "name": "Willow Interactive", "stage": "paused", "reason": "asked to come back on 2027-01-20", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-11T13:00:00"}
 {"id": "xenon", "name": "Xenon Retail", "stage": "declined", "reason": "Alan said no", "product": "delivery-harness", "need": "refund_desk", "since": "2027-01-06T20:00:00"}
 {"id": "yarrow", "name": "Yarrow Service", "stage": "handed_to_owner", "reason": "complaint: needs a person", "product": "delivery-harness", "need": "support_desk", "since": "2027-01-12T13:00:00"}
