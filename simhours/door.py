@@ -17,6 +17,7 @@ import os
 import pathlib
 import sqlite3
 import subprocess
+import threading
 import time
 
 log = logging.getLogger("door")
@@ -44,20 +45,26 @@ class Door:
           CREATE TABLE IF NOT EXISTS answers(kind TEXT, id TEXT, answer TEXT, at REAL, PRIMARY KEY(kind,id));
           CREATE TABLE IF NOT EXISTS sessions(run_id TEXT PRIMARY KEY, input TEXT, at REAL, stopped TEXT);
           CREATE TABLE IF NOT EXISTS letters(note TEXT PRIMARY KEY, letter TEXT, at REAL, done INT DEFAULT 0);""")
-        self.brain, self.tasks = brain, {}
+        self.brain, self.tasks, self.one_at_a_time = brain, {}, threading.Lock()
+
+    def sql(self, text, *values):
+        """One question at a time. The letters and the calls to the world run in different threads, and without this lock
+        they mixed up each other's answers: sometimes "no session", although a run was open."""
+        with self.one_at_a_time:
+            return self.db.execute(text, values).fetchall()
 
     # ---------- once only ----------
     def first(self, kind, id):
-        r = self.db.execute("SELECT answer FROM answers WHERE kind=? AND id=?", (kind, id)).fetchone()
-        return json.loads(r[0]) if r else None
+        r = self.sql("SELECT answer FROM answers WHERE kind=? AND id=?", kind, id)
+        return json.loads(r[0][0]) if r else None
 
     def keep(self, kind, id, answer):
-        self.db.execute("INSERT OR IGNORE INTO answers VALUES(?,?,?,?)", (kind, id, json.dumps(answer), time.time()))
+        self.sql("INSERT OR IGNORE INTO answers VALUES(?,?,?,?)", kind, id, json.dumps(answer), time.time())
         return self.first(kind, id)
 
     def session(self):
-        r = self.db.execute("SELECT run_id,input,stopped FROM sessions ORDER BY at DESC LIMIT 1").fetchone()
-        return {"run_id": r[0], "input": json.loads(r[1]), "stopped": r[2]} if r else None
+        r = self.sql("SELECT run_id,input,stopped FROM sessions ORDER BY at DESC LIMIT 1")
+        return {"run_id": r[0][0], "input": json.loads(r[0][1]), "stopped": r[0][2]} if r else None
 
     def of_run(self, id):
         """Sim Hours uses the same event and stop numbers in every run. So our note of what was answered also names the run."""
@@ -84,7 +91,7 @@ class Door:
         old = self.first("start", run_id)
         if old:
             return old
-        self.db.execute("INSERT OR IGNORE INTO sessions(run_id,input,at) VALUES(?,?,?)", (run_id, json.dumps({"run_id": run_id, **given}), time.time()))
+        self.sql("INSERT OR IGNORE INTO sessions(run_id,input,at) VALUES(?,?,?)", run_id, json.dumps({"run_id": run_id, **given}), time.time())
         if f"look:{run_id}" not in self.tasks:
             self.record("session", {"run_id": run_id, **given})
         if hasattr(self.brain, "before_accept"):       # the brain may look around first; a repeat of this call waits for the same work
@@ -109,7 +116,7 @@ class Door:
             if s and s["stopped"]:
                 return self.keep("event", note, {"event_id": event_id, "status": "ignored", "summary": "the owner stopped this agent"})
             # On disk before anything else: a letter that comes while we still open the client is not lost when the power fails.
-            self.db.execute("INSERT OR IGNORE INTO letters(note,letter,at) VALUES(?,?,?)", (note, json.dumps([event_id, kind, virtual_now, payload or {}]), time.time()))
+            self.sql("INSERT OR IGNORE INTO letters(note,letter,at) VALUES(?,?,?)", note, json.dumps([event_id, kind, virtual_now, payload or {}]), time.time())
             self.go(note, self.work(note, event_id, kind, virtual_now, payload or {}))
         try:
             return await asyncio.wait_for(asyncio.shield(self.tasks[note]), ANSWER_WITHIN)
@@ -129,7 +136,7 @@ class Door:
             self.keep("event", note, {"event_id": id, "status": "ignored"})
             return {}
         letter = (id, kind, "", body.get("data") or {})
-        self.db.execute("INSERT OR IGNORE INTO letters(note,letter,at) VALUES(?,?,?)", (note, json.dumps(letter), time.time()))
+        self.sql("INSERT OR IGNORE INTO letters(note,letter,at) VALUES(?,?,?)", note, json.dumps(letter), time.time())
         self.go(note, self.work(note, *letter))
         return {}
 
@@ -138,13 +145,13 @@ class Door:
             out = {"status": "ignored", "summary": "recorded only: no brain is connected yet"}
         else:
             out = await self.brain.event(self, {"id": event_id, "kind": kind, "now": now, "payload": payload})
-        self.db.execute("UPDATE letters SET done=1 WHERE note=?", (note,))
+        self.sql("UPDATE letters SET done=1 WHERE note=?", note)
         return self.keep("event", note, {"event_id": event_id, **out})
 
     def again(self):
         """After a restart: letters of this run that nobody finished, oldest first."""
         s = self.session()
-        for note, letter in self.db.execute("SELECT note, letter FROM letters WHERE done=0 AND note LIKE ? ORDER BY at", (f"{s['run_id']}/%",)).fetchall() if s and not s["stopped"] else []:
+        for note, letter in self.sql("SELECT note, letter FROM letters WHERE done=0 AND note LIKE ? ORDER BY at", f"{s['run_id']}/%") if s and not s["stopped"] else []:
             if note not in self.tasks:
                 self.go(note, self.work(note, *json.loads(letter)))
 
@@ -160,7 +167,7 @@ class Door:
             return old
         s = self.session()
         if s:                                  # the flag is on disk first; every write to the world reads it
-            self.db.execute("UPDATE sessions SET stopped=? WHERE run_id=?", (reason or "stopped", s["run_id"]))
+            self.sql("UPDATE sessions SET stopped=? WHERE run_id=?", reason or "stopped", s["run_id"])
             if hasattr(self.brain, "stop"):
                 self.brain.stop(self, reason)
         busy = sum(not t.done() for t in self.tasks.values())

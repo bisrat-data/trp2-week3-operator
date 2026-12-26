@@ -1,6 +1,7 @@
 """The five tools against the rules of the operator contract v1 (PDF of 24 Dec)."""
 import asyncio
 import json
+import threading
 
 import pytest
 
@@ -142,6 +143,24 @@ def test_news_from_the_world_is_taken_at_once_and_worked_on_once(tmp_path):
         await asyncio.sleep(0.5)
         assert [(e["kind"], e["now"], e["payload"]["approval_id"]) for e in seen] == [("approval.decided", "", "q1")]
     asyncio.run(go())
+
+
+def test_two_threads_do_not_mix_up_the_answers(tmp_path):
+    """Found on 26 December: one test failed once in many runs. The cause was here, and it could also have hidden a stop."""
+    a, wrong = d.Door(tmp_path), []
+    asyncio.run(a.start_session(**START))
+
+    def work(n):
+        for i in range(400):
+            try:
+                if a.session() is None or a.keep("event", f"{n}/{i}", {"n": n, "i": i}) != {"n": n, "i": i}:
+                    wrong.append((n, i))
+            except Exception as x:
+                wrong.append(repr(x))
+    threads = [threading.Thread(target=work, args=(n,)) for n in range(4)]
+    [t.start() for t in threads]
+    [t.join() for t in threads]
+    assert not wrong
 
 
 def test_an_error_goes_back_as_a_code_only(tmp_path):
