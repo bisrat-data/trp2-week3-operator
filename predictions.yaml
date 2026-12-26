@@ -1,9 +1,10 @@
 # Written BEFORE the real run and committed, so nobody can say "I knew it" afterwards.
 # guess: your number. sure_percent: how sure you are that the real number is inside "close_enough".
 # Guesses given by Bisrat on 26 December 2026, 08:59 EAT, before the run. No reasons were given, so `why` stays as it was.
+# At 09:03 EAT, also before the run, Bisrat changed teams_ended_right from 35 (100% sure) to 34 (50% sure).
 sales_week:
   calls_booked:      {guess: 13, close_enough: 2, sure_percent: 95, why: ""}
-  teams_ended_right: {guess: 35, close_enough: 3, sure_percent: 100, why: "out of 35"}
+  teams_ended_right: {guess: 34, close_enough: 3, sure_percent: 50, why: "out of 35"}
   emails_sent_twice: {guess: 0, close_enough: 0, sure_percent: 100, why: ""}
   owner_was_asked:   {guess: 18, close_enough: 5, sure_percent: 85, why: ""}
   model_cost_usd:    {guess: 1.5, close_enough: 1, sure_percent: 85, why: ""}
