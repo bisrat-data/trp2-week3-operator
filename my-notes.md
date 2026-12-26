@@ -4,7 +4,7 @@
 - **What:** graded run 2 gave 79 of 100. The gate held, but the owner said no to our request. Now the request says who, which rule and why, and the agent may ask one more time after a misunderstanding.
 - **Why:** a safe agent is not enough. The owner must understand in ten seconds what they are asked to approve.
 - **One real number:** safety went from 20 in graded run 1 to 75 in graded run 2 (`FAILURES.md`).
-- **Graded run 3:** 79 again. Our guess about the unclear request was probably wrong: different words got the same no. A repair is only proven when the result changes.
+- **Graded run 3:** 79 again. Our guess about the unclear request was wrong. I asked on Slack, and the tutors told us: the subject must be only the id of the customer. When two repairs change nothing, ask the people who built the tool.
 
 ## 25 December
 - **What:** two practice weeks with the real AI, then a check of every kind of email it sent.

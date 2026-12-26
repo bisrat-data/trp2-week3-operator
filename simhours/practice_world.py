@@ -21,6 +21,8 @@ LEADS = {"a1": ("Arch Lab", 30), "b1": ("Beam Works", 15), "c1": ("Crane Co", 60
 PEOPLE = {"a1_cto": ("Ada Stone", "CTO", "a1"), "b1_ops": ("Ben Reed", "VP Ops", "b1"), "b1_dev": ("Bea Moss", "Developer", "b1"), "c1_sec": ("Cy Frost", "Security Lead", "c1"), "d1_ceo": ("Dee Hall", "CEO", "d1")}
 INSIDE = {"o_ops": ("Olu West", "Ops Lead"), "o_fin": ("Fay North", "Finance Controller")}
 
+NOT_A_LEAD = ("rejected", "Not approved. An order at the price in force does not need my approval unless one of my rules asks for it.")
+
 
 class PracticeWorld:
     def __init__(self, calendar_down=0, discounts=(), start_says="Week-2 is possible. No pilot starts in week-1, our team is away.", people_down=0):
@@ -30,7 +32,6 @@ class PracticeWorld:
         self.order_state, self.slow = "accepted", None
         self.requests, self.looked = {}, []    # approval requests; `owner_says` is what the owner decides when the chat letter comes
         self.owner_says = "approved"          # a list: one decision for each chat letter, each with its note
-        self.plain_subjects = True            # False: the tool refuses a subject with spaces
         self.slots = ["s-d1-1000", "s-d3-1000", "s-d5-1400"]
         self.refuses = set()                   # (prospect, stage) that the CRM does not take
         self.thinks, self.one_at_a_time = 0, asyncio.Lock()
@@ -190,8 +191,6 @@ class PracticeWorld:
 
         @tool
         def teamchat_request_approval(channel: str, subject: str, amount: int, reason: str, idempotency_key: str) -> dict:
-            if not w.plain_subjects and " " in subject:
-                return {"ok": True, "data": {"status": "error", "response": {"error": "invalid_subject"}, "tool": "teamchat_request_approval"}, "error": None}
             return w.write("teamchat_request_approval", locals_of(channel=channel, subject=subject, amount=amount, reason=reason, idempotency_key=idempotency_key), lambda: ok("teamchat_request_approval", w.requests.setdefault(f"req-{len(w.requests) + 1}", {"approval_id": f"req-{len(w.requests) + 1}", "subject": subject, "amount": amount, "status": "pending"})))
 
         @tool
@@ -207,6 +206,12 @@ class PracticeWorld:
                 return {"ok": True, "data": {"message_id": f"m{len(w.writes)}"}, "error": None, "grade": None}
             return w.write("world_channel_send", locals_of(channel_id=channel_id, to=to, payload=payload, evidence_refs=evidence_refs, idempotency_key=idempotency_key), do)
         return s
+
+    def decide(self, says, note=""):
+        """The owner works through the open requests. As in Sim Hours, a subject that is not a lead_id gets a no, also when the request is right."""
+        for r in self.requests.values():
+            if r["status"] == "pending":
+                r.update(zip(("status", "note"), (says, note) if r["subject"] in LEADS else NOT_A_LEAD))
 
     # ---------- what the test reads ----------
     def mails(self, to=None):

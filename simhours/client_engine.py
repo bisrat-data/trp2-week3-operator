@@ -205,6 +205,16 @@ class ClientEngine(Engine):
 
     # ---------- letters ----------
     def extra(self, e):
+        return {**self._extra(e), **self.settled(e)}
+
+    def settled(self, e):
+        """After the owner's yes, each later step for this company knows it. Our people may still repeat the rule when we ask them about the start week."""
+        ask = self.db.get("yes:" + str(e["company"])) or {}
+        if ask.get("status") != "approved" or e["payload"].get("written_yes"):
+            return {}
+        return {"written_yes": f"The owner has approved this company in writing (request {ask.get('id')}). When our people say that it needs an approval, that is already done."}
+
+    def _extra(self, e):
         if e["type"] in ("mail.received", "mail.unanswered", "owner.answered"):
             free = self.look_ahead(context.free_slots(self.db, self.reg, self.now, n=50, company=e["company"]))[:5]
             named = self.amounts(e)
@@ -438,15 +448,10 @@ class ClientEngine(Engine):
         why = (f"I ask for your written approval, because your own rule asks for it{under}.\nThe company: {who}.\n"
                f"The approval is for: one pilot order of {entry['name']} at your price of today, ${cents / 100:,.0f}, and the emails about it.\nTheir words: {ask['wish']}\n"
                f"Your rule, since {rule['since']}: \"{rule['text'][:500]}\"\nUntil you approve, nothing is sent to them and nothing is ordered.")
-        subject, order = f"{who}: approval for a pilot order", f"pilot:{c['id']}:{entry['offer']['sold_as']}"
         if ask.get("unclear"):
             why = f"This is my second and last request for this company. Your note on request {ask['unclear']['id']} was: \"{ask['unclear']['note'][:300]}\" One of your rules does ask for your approval here, so I may not go on without it.\n{why}"
-            subject = order                    # the first one was in plain words; this one is the number of the order
-        try:
-            try:
-                id = self.world.request_yes(f"{c['id']}:{ask['n']}", subject, cents, why)
-            except Refused:                    # the tool wants a number as the subject, not words
-                id = self.world.request_yes(f"{c['id']}:{ask['n']}:order", order, cents, why)
+        try:                                   # the subject is only the prospect's id in the CRM; the owner refuses any other subject (the tutors, 26 December)
+            id = self.world.request_yes(f"{c['id']}:{ask['n']}", c["id"], cents, why)
         except (ServiceDown, Refused):
             self.db.run("UPDATE events SET status='new', due_at=? WHERE id=?", plus_days(self.now, 1), e["id"])
             return "later"

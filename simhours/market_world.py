@@ -207,8 +207,8 @@ class MarketWorld:
                 self.db.add_event(f"decided:{item['approval_id']}", "owner.decided", now, payload={"approval_id": item["approval_id"], "decision": "answered", "note": said[:1000]})
             else:
                 money = money_in(item["shown"])
-                got = self.write("teamchat_request_approval", number("ask", item["approval_id"]), channel=self.channels["approvals"], subject=f"{item['action']} {item['company']}",
-                                 amount=round(100 * money[-1]) if money else 0, reason=f"{item.get('why') or ''}\n{item['shown']}".strip()[:2000])
+                got = self.write("teamchat_request_approval", number("ask", item["approval_id"]), channel=self.channels["approvals"], subject=str(item["company"]),
+                                 amount=round(100 * money[-1]) if money else 0, reason=f"I ask for your written approval for: {item['action'].replace('_', ' ')}.\n{item.get('why') or ''}\n{item['shown']}".strip()[:2000])
                 self.db.put("approval:" + str(got.get("approval_id") or got.get("id")), item["approval_id"])
             waiting = [x for x in self.db.get("ask_later", []) if x["approval_id"] != item["approval_id"]]
         except (ServiceDown, Refused, Stopped) as x:
@@ -217,7 +217,7 @@ class MarketWorld:
         self.db.put("ask_later", waiting)
 
     def request_yes(self, key, subject, cents, reason):
-        """One request in the client's approval channel. Answers its number. No answer from the tool: ServiceDown, and the caller tries again."""
+        """One request in the client's approval channel. The subject must be the lead_id exactly as the CRM shows it. Answers the number of the request. No answer from the tool: ServiceDown, and the caller tries again."""
         got = self.write("teamchat_request_approval", number("yes", key), channel=self.channels["approvals"], subject=subject, amount=int(cents), reason=reason[:2000])
         got = got.get("approval") if isinstance(got.get("approval"), dict) else got
         return str(got.get("approval_id") or got.get("id"))

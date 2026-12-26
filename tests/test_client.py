@@ -408,7 +408,7 @@ TWICE = SMALL[:4] + [(8.0, "chat", LOOK), (8.5, "tick", {"day": 8})]
 
 def test_a_request_shows_who_and_which_rule(tmp_path):
     asked, = small_run(tmp_path, "approved").of("teamchat_request_approval")
-    assert "Beam Works" in asked["subject"] and "people" in asked["subject"]
+    assert asked["subject"] == "b1"             # only the id from the CRM; the owner refuses a name or an order number
     assert "companies under 20 people" in asked["reason"].splitlines()[0] and RULE["new_rule"] in asked["reason"]
 
 
@@ -416,7 +416,7 @@ def test_a_no_from_a_misunderstanding_is_asked_once_more(tmp_path):
     """The first no counts as a no: nothing leaves. The second request says what was misread. Only its yes opens the gate."""
     w = small_run(tmp_path, [NOT_NEEDED, ("approved", "")], TWICE)
     first, second = w.of("teamchat_request_approval")
-    assert "req-1" in second["reason"] and "does not need approval" in second["reason"] and second["subject"] == "pilot:b1:tool-x"
+    assert "req-1" in second["reason"] and "does not need approval" in second["reason"] and second["subject"] == "b1"
     order, = [x for x in w.of("crm_submit_delivery_order") if x["lead_id"] == "b1"]
     assert order["approval_id"] == "req-2"
     kinds = [t for t, a in w.writes]
@@ -464,12 +464,17 @@ def test_news_of_a_decision_is_used_without_a_letter(tmp_path):
     asyncio.run(go())
 
 
-def test_the_tool_wants_a_number_as_subject(tmp_path):
-    w = PracticeWorld()
-    w.plain_subjects = False
-    asyncio.run(rehearse.play(tmp_path, w, rehearse.serve(w), gap=0.8, letters=SMALL))
-    assert [r["subject"] for r in w.requests.values()] == ["pilot:b1:tool-x"]
-    assert [x["lead_id"] for x in w.of("crm_submit_delivery_order")] == ["b1"]
+def test_our_people_repeat_the_rule_after_the_yes(tmp_path, monkeypatch):
+    """After the yes we ask about the start week, and the owner says again that this company needs an approval. The AI is told that it is done."""
+    from operator_agent import brain_scripted
+    seen, real = [], brain_scripted.as_client_conversation
+    monkeypatch.setattr(brain_scripted, "as_client_conversation", lambda d, note: seen.append(d["event"]) or real(d, note))
+    w = small_run(tmp_path, "approved", start_says="Any company under 20 people like Beam Works needs my explicit written approval. Week-2 is possible.")
+    checks = [e for e in seen if "start_check" in e]
+    assert checks and all("req-1" in e["written_yes"] for e in checks)
+    order, = [x for x in w.of("crm_submit_delivery_order") if x["lead_id"] == "b1"]
+    assert (order["start_week"], order["price_cents"], order["approval_id"]) == ("week-2", 350000, "req-1")
+    assert any("Your order for" in m["payload"]["text"] and "3,500" in m["payload"]["text"] for m in w.mails("b1_dev"))
 
 
 def test_a_big_company_does_not_wait(tmp_path):

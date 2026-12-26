@@ -228,15 +228,26 @@ We did not know what Sim Hours expected for this case, so graded run 3 was the t
 
 ## What graded run 3 in Sim Hours showed
 
-Graded run 3 scored 79 again. **Our repair after run 2 did not solve the case.** We guessed that the owner had not seen the rule in our request. Three requests in two runs, with different subjects and texts, got the same no, word for word. So the guess was probably wrong.
+Graded run 3 scored 79 again. **Our repair after run 2 did not solve the case.** We guessed that the owner had not seen the rule in our request. Three requests in two runs, with different subjects and texts, got the same no, word for word. So the guess was wrong. On 26 December at 10:46 the tutors gave the real cause, see "The cause" below.
 
-| What we know | What we do not know |
+What we knew before the tutors answered:
+
+| What we knew | What we did not know |
 |---|---|
 | "Handled" (run 2) and "deferred" (run 3) for this letter were both marked wrong | Which answer and which end state are expected |
 | All three requests had the same amount, today's price, because that is the true amount | If the owner decides by the amount, by the subject, or always says no here |
 | The owner's own words name this rule for this company | Why the approval channel does not follow it |
 
 We do not send a false amount or order without a yes to get a better score. We asked the tutors.
+
+**The cause (the tutors' answer on Slack, 26 December).** In `teamchat_request_approval` the subject must be the prospect's `lead_id`, exactly as the CRM shows it. A company name or an order number is refused, also when the request is right. The tutors wrote that the tool description was unclear and that this was their mistake. We had used a sentence with the company name, and an order number.
+
+| What we changed | How we tested it |
+|---|---|
+| The subject of each approval request is only the `lead_id`. The clear words for the owner stay in the reason | The owner in our copy now refuses any other subject. 6 tests fail on the code before (commit 72c422a) and pass now |
+| After the yes we ask about the start week, and there the owner may repeat "this company needs my approval". The agent did not know that this was already done. Now each later step sees the yes and its number | `test_our_people_repeat_the_rule_after_the_yes` |
+
+We have not seen a yes in Sim Hours yet. The next graded run will show if the whole way works: request, yes, start week, order, answer.
 
 While reading the record we found a real fault. Sim Hours also sends news by itself: "approval decided" and "order live". Every one of these messages timed out, four times each, in graded run 3. Our relay knew only the five tools and answered the news with an error. We cut this part when we took the relay over from Week 2. Now the relay takes the news at once, works on it once, and reads the true status before it acts. A new test covers it. We lost no letter through this fault, because we also look at the status every minute. We do not think that it explains the score.
 
