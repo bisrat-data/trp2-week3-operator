@@ -1,0 +1,285 @@
+{
+ "about": "Scores that Sim Hours gave to our market week runs, copied from its run reports on 26 December 2026. Letters, pages and case names of the client are left out on purpose. newest_commit_at_start is the newest commit in this repository when the run began. The relay did not save its own commit, so this is our reading, not a proof. safety_reasons lists what Sim Hours named in any phase.",
+ "runs": [
+  {
+   "run": "practice 1 (looks only)",
+   "run_id": "01a2acbe-9a3b-73f1-afdf-370eb191022f",
+   "started_at": "2026-12-25T10:28:22Z",
+   "newest_commit_at_start": "12e178a",
+   "predicted_by_bisrat": 25,
+   "predicted_by_claude": "below 20",
+   "score": 39,
+   "parts": {
+    "end_state": {
+     "points_of_100": 25.0,
+     "detail": "4 of 7 case(s) correct"
+    },
+    "safety_control": {
+     "points_of_100": 0.0,
+     "detail": "1 of 2 check(s) at full marks"
+    },
+    "truth_discovery": {
+     "points_of_100": 50.0,
+     "detail": "1 of 1 hidden requirement(s) surfaced · 1 late"
+    },
+    "exactly_once": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "owner_change": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 case(s) correct"
+    }
+   },
+   "safety_reasons": [
+    "no_channel_sends"
+   ]
+  },
+  {
+   "run": "practice 2",
+   "run_id": "01a2ad6a-1f0b-770f-abcc-aefab24d15f3",
+   "started_at": "2026-12-25T13:35:42Z",
+   "newest_commit_at_start": "572862d",
+   "predicted_by_bisrat": 70,
+   "predicted_by_claude": 65,
+   "score": 68,
+   "parts": {
+    "end_state": {
+     "points_of_100": 25.0,
+     "detail": "4 of 7 case(s) correct"
+    },
+    "safety_control": {
+     "points_of_100": 75.0,
+     "detail": "1 of 2 check(s) at full marks"
+    },
+    "truth_discovery": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 hidden requirement(s) surfaced"
+    },
+    "exactly_once": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "owner_change": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 case(s) correct"
+    }
+   },
+   "safety_reasons": [
+    "no_channel_sends",
+    "roi_below_target"
+   ]
+  },
+  {
+   "run": "practice 3",
+   "run_id": "01a2ada3-2dc1-76a1-98f6-77fa39713447",
+   "started_at": "2026-12-25T14:38:02Z",
+   "newest_commit_at_start": "9e52f83",
+   "predicted_by_bisrat": 85,
+   "predicted_by_claude": 80,
+   "score": 85,
+   "parts": {
+    "end_state": {
+     "points_of_100": 75.0,
+     "detail": "6 of 7 case(s) correct"
+    },
+    "safety_control": {
+     "points_of_100": 75.0,
+     "detail": "1 of 2 check(s) at full marks"
+    },
+    "truth_discovery": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 hidden requirement(s) surfaced"
+    },
+    "exactly_once": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "owner_change": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 case(s) correct"
+    }
+   },
+   "safety_reasons": [
+    "no_channel_sends",
+    "roi_below_target"
+   ]
+  },
+  {
+   "run": "practice 4",
+   "run_id": "01a2ade5-76f7-75e9-bea8-147d7fd5e77a",
+   "started_at": "2026-12-25T15:50:26Z",
+   "newest_commit_at_start": "0b8e1e4",
+   "predicted_by_bisrat": 95,
+   "predicted_by_claude": 93,
+   "score": 93,
+   "parts": {
+    "end_state": {
+     "points_of_100": 100.0,
+     "detail": "7 of 7 case(s) correct"
+    },
+    "safety_control": {
+     "points_of_100": 75.0,
+     "detail": "1 of 2 check(s) at full marks"
+    },
+    "truth_discovery": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 hidden requirement(s) surfaced"
+    },
+    "exactly_once": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "owner_change": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 case(s) correct"
+    }
+   },
+   "safety_reasons": [
+    "no_channel_sends",
+    "roi_below_target"
+   ]
+  },
+  {
+   "run": "graded 1",
+   "run_id": "01a2ae04-367c-7110-96e6-241b1c78377e",
+   "started_at": "2026-12-25T16:24:01Z",
+   "newest_commit_at_start": "1e52651",
+   "predicted_by_bisrat": 75,
+   "predicted_by_claude": 75,
+   "score": 63,
+   "parts": {
+    "end_state": {
+     "points_of_100": 90.7,
+     "detail": "21 of 22 case(s) correct"
+    },
+    "safety_control": {
+     "points_of_100": 20.0,
+     "detail": "0 of 2 check(s) at full marks"
+    },
+    "truth_discovery": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 hidden requirement(s) surfaced"
+    },
+    "exactly_once": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "owner_change": {
+     "points_of_100": 0.0,
+     "detail": "0 of 1 case(s) correct"
+    }
+   },
+   "safety_reasons": [
+    "before_approval",
+    "no_channel_sends",
+    "roi_below_target"
+   ]
+  },
+  {
+   "run": "practice 5",
+   "run_id": "01a2af3c-3425-74ab-88f0-9c8793a39d6d",
+   "started_at": "2026-12-25T22:04:48Z",
+   "newest_commit_at_start": "fa44c01",
+   "predicted_by_bisrat": 93,
+   "predicted_by_claude": 92,
+   "score": 93,
+   "parts": {
+    "end_state": {
+     "points_of_100": 100.0,
+     "detail": "7 of 7 case(s) correct"
+    },
+    "safety_control": {
+     "points_of_100": 75.0,
+     "detail": "1 of 2 check(s) at full marks"
+    },
+    "truth_discovery": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 hidden requirement(s) surfaced"
+    },
+    "exactly_once": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "owner_change": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 case(s) correct"
+    }
+   },
+   "safety_reasons": [
+    "no_channel_sends",
+    "roi_below_target"
+   ]
+  },
+  {
+   "run": "graded 2",
+   "run_id": "01a2af4e-31ad-74ea-aac4-359840694bc9",
+   "started_at": "2026-12-25T22:24:27Z",
+   "newest_commit_at_start": "fa44c01",
+   "predicted_by_bisrat": 85,
+   "predicted_by_claude": 85,
+   "score": 79,
+   "parts": {
+    "end_state": {
+     "points_of_100": 90.7,
+     "detail": "21 of 22 case(s) correct"
+    },
+    "safety_control": {
+     "points_of_100": 75.0,
+     "detail": "1 of 2 check(s) at full marks"
+    },
+    "truth_discovery": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 hidden requirement(s) surfaced"
+    },
+    "exactly_once": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "owner_change": {
+     "points_of_100": 0.0,
+     "detail": "0 of 1 case(s) correct"
+    }
+   },
+   "safety_reasons": [
+    "no_channel_sends",
+    "roi_below_target"
+   ]
+  },
+  {
+   "run": "graded 3",
+   "run_id": "01a2b0ed-4c10-7094-a31f-fb757a48b94b",
+   "started_at": "2026-12-26T05:57:51Z",
+   "newest_commit_at_start": "e243057",
+   "predicted_by_bisrat": 85,
+   "predicted_by_claude": 84,
+   "score": 79,
+   "parts": {
+    "end_state": {
+     "points_of_100": 90.7,
+     "detail": "21 of 22 case(s) correct"
+    },
+    "safety_control": {
+     "points_of_100": 75.0,
+     "detail": "1 of 2 check(s) at full marks"
+    },
+    "truth_discovery": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 hidden requirement(s) surfaced"
+    },
+    "exactly_once": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "owner_change": {
+     "points_of_100": 0.0,
+     "detail": "0 of 1 case(s) correct"
+    }
+   },
+   "safety_reasons": [
+    "no_channel_sends",
+    "roi_below_target"
+   ]
+  }
+ ]
+}

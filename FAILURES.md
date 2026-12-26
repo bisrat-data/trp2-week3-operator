@@ -159,6 +159,8 @@ Not proven yet: how the claude program names a cut-off answer in a real case. Th
 
 ## What practice run 2 in Sim Hours showed
 
+All Sim Hours scores in this file, with run numbers and our predictions, are in [scores.json](evidence/simhours/scores.json).
+
 Run 2 scored 68 of 100 (predictions: Bisrat 70, Claude 65). The guess was close, but **for the wrong reason: our AI answered no letter at all.** We saw it only when we read the record of the run step by step.
 
 | What went wrong | Cause | Now |
@@ -196,6 +198,8 @@ Run 4 scored 93 of 100. All 7 cases were right, and the order was placed. We rea
 | The CRM refused our stage "pilot_ordered" | The CRM says that this stage needs the order call. Later runs showed that it sets the stage itself. We only wrote the refusal down | We read the stage in the CRM first. If the CRM refuses a stage and shows another one, the client's team is told |
 | A customer read "is delivered" when the order was only "live" | We had put both words in one group | "Live" is told as live, and "delivered" only as delivered |
 | One email said "we will set up the call" and "your call is booked" | The model wrote the first sentence, and code added the second | Code takes out the promise when the call is booked |
+
+Practice run 5, on the code after graded run 1, also scored 93 with all 7 cases right.
 
 ## What graded run 1 in Sim Hours showed
 
