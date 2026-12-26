@@ -275,7 +275,7 @@ Graded run 5 (26 December, 12:55 to 13:57 EAT) scored **100** again, with all 22
 
 The false sentence about the price came a third time, to the same customer. We expected this, because the repair was waiting for the run to close. It is now in the main version.
 
-We found one weak place in both runs. A customer asked to start in week 2 of next month. Our order field and our answer say only "week-2". It cost no points, but a real customer could understand another week. We left it as it is and list it in [CLAIMS](CLAIMS.md).
+We compared all 22 emails of run 5 with the letters they answer and with the client's pages. We found no other false sentence. We found three places where a real customer could misunderstand us, and none of them cost points: an order for "week-2" does not name the month, "your order is live" goes out weeks before the wished start, and call times have a day number and no date. We left them as they are and list them in [CLAIMS](CLAIMS.md).
 
 **What we learned:** the same code gave the same score twice, and the same mistake twice. A repeated run shows that a result is steady, not that it has no faults.
 

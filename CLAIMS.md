@@ -43,6 +43,7 @@
 28. **The forecasts of the lead agent are weak.** In the sales week it expected 3 replies in week 1, and 40 came ([RESULTS](RESULTS.md)).
 29. **We told a customer something false about a price, in graded runs 3, 4 and 5.** The customer named the right price, and our email "corrected" it to the same amount. The order itself had the right price. It is repaired after run 5, and tested only by our own tests: no Sim Hours run has used the repair ([FAILURES](FAILURES.md)).
 30. **Our order and our answer name the start as "week-2", without the month.** One customer asked for week 2 of next month. The month stands only in the text of the request, and we did not ask if both sides mean the same week. Sim Hours counted the case as right in graded runs 4 and 5.
+31. **Two of our sentences to customers are true but unclear.** When the client's system shows an order as "live", we pass that on at once, also when the customer asked to start only next month. We do not explain what "live" means then. And we write call times the way the client's calendar gives them, such as "day 24 at 16:00", without a date.
 
 ## Note to the owner
 
