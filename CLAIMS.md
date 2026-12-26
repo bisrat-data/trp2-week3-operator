@@ -41,6 +41,7 @@
 26. **The owner approved the email templates only after the sales week.** Bisrat saw the three texts in chat and approved them on 26 December at 11:18, after `week-1` had finished. During the run their status "approved" was a first setting. The approval counts for simulated customers only (`evidence/template-approval.md`).
 27. **One of 35 teams ended wrong in the sales week.** Orchid claimed an order that did not exist. No order was placed, but the answer named a price that nobody had asked for ([FAILURES](FAILURES.md)).
 28. **The forecasts of the lead agent are weak.** In the sales week it expected 3 replies in week 1, and 40 came ([RESULTS](RESULTS.md)).
+29. **We told a customer something false about a price, in graded runs 3 and 4.** The customer named the right price, and our email "corrected" it to the same amount. The order itself had the right price. The cause is known and not repaired yet ([FAILURES](FAILURES.md)).
 
 ## Note to the owner
 

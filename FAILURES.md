@@ -261,6 +261,14 @@ While reading the record we found a real fault. Sim Hours also sends news by its
 
 One more fault came from our own tests on the same morning. One of 123 tests failed once and then passed again. We did not call it bad luck. Two threads used one database line at the same time and mixed up their answers. In a stress test with 4 threads the old code often answered "no session" while a run was open. In that moment the check "did the owner stop us?" could also be missed. We saw this only in our tests, not in a Sim Hours run. Now a lock lets one question through at a time, and a new test fails on the old code.
 
+**A false sentence that the score did not show.** We read all 22 emails of run 4. A customer had ordered at 4,000 USD, which was the right price. We answered: "One correction on price: the Product A pilot is currently $4,000, which differs from the figure in your note." We also asked if that price was fine, although the same email said that the order was placed. Run 3 has the same mistake, and we did not notice it then.
+
+| What went wrong | Cause | Now |
+|---|---|---|
+| We "corrected" a right price | The AI sees a placeholder and not our price, so code tells it if an amount in a letter is right (a repair after graded run 1). This note was made only when a letter is read for the first time. After the question about the start week the AI answers the same letter again, and there the note was missing. In run 4 its first answer was right and its second was wrong | Not repaired yet. We do not change code while a graded run is open |
+
+**What we learned:** a repair in one place does not help the same letter in a second place. And 100 points do not mean 0 mistakes.
+
 ## What the real sales week showed
 
 26 December, 10:30 to 11:02 EAT, on commit 836ceb7: 14 calls on 14 different hours, 34 of 35 teams right, 121 emails, none sent twice and none after a stop ([RESULTS](RESULTS.md)). All five predictions were close enough. We read all 121 emails and changed nothing after it, because a repair on the same 35 teams would only teach the system our own test.
