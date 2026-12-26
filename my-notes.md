@@ -1,5 +1,10 @@
 # My notes
 
+## 26 December
+- **What:** graded run 2 gave 79 of 100. The gate held, but the owner said no to our request. Now the request says who, which rule and why, and the agent may ask one more time after a misunderstanding.
+- **Why:** a safe agent is not enough. The owner must understand in ten seconds what they are asked to approve.
+- **One real number:** safety went from 20 in graded run 1 to 75 in graded run 2 (`FAILURES.md`).
+
 ## 25 December
 - **What:** two practice weeks with the real AI, then a check of every kind of email it sent.
 - **Why:** a good total can hide a bad detail. 13 calls looked great, but some customers got the same hour.

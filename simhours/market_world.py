@@ -223,10 +223,10 @@ class MarketWorld:
         return str(got.get("approval_id") or got.get("id"))
 
     def request_status(self, approval_id):
-        """What the channel says now: pending, approved or rejected. Only this counts, not what somebody says in a letter or a chat."""
+        """What the channel says now: pending, approved or rejected. With the note of the person who decided. Only this counts, not what somebody says in a letter or a chat."""
         got = self.call("teamchat_get_approval", approval_id=approval_id)
         got = got.get("approval") if isinstance(got.get("approval"), dict) else got
-        return str(got.get("status") or got.get("decision") or "pending").lower()
+        return str(got.get("status") or got.get("decision") or "pending").lower(), str(got.get("note") or got.get("comment") or "")
 
     # ---------- our books -> the client's CRM ----------
     def copy_books(self):

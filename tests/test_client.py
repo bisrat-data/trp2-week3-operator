@@ -353,7 +353,7 @@ SMALL = [(4.0, "owner", RULE), (5.0, "mail", WISH), (6.0, "tick", {"day": 6}), (
 def small_run(tmp_path, says, letters=SMALL, **kw):
     w = PracticeWorld(**kw)
     w.owner_says = says
-    asyncio.run(rehearse.play(tmp_path, w, rehearse.serve(w), gap=0.8, letters=letters))
+    w.answers = asyncio.run(rehearse.play(tmp_path, w, rehearse.serve(w), gap=0.8, letters=letters))
     return w
 
 
@@ -398,6 +398,49 @@ def test_a_new_price_while_the_request_is_open(tmp_path):
 def test_the_owner_takes_the_rule_back(tmp_path):
     back = {"new_rule": "Effective now: written approval for companies under 20 people is no longer needed.", "product_id": "tool-x"}
     w = small_run(tmp_path, None, SMALL[:2] + [(6.0, "owner", back), (7.0, "tick", {"day": 7})])
+    assert [x["lead_id"] for x in w.of("crm_submit_delivery_order")] == ["b1"]
+
+
+# ---------- graded run 2: the owner said no, because our request did not show which rule it was about ----------
+NOT_NEEDED = ("rejected", "Refused. A pilot at the list price does not need approval from me, unless one of my rules says so.")
+TWICE = SMALL[:4] + [(8.0, "chat", LOOK), (8.5, "tick", {"day": 8})]
+
+
+def test_a_request_shows_who_and_which_rule(tmp_path):
+    asked, = small_run(tmp_path, "approved").of("teamchat_request_approval")
+    assert "Beam Works" in asked["subject"] and "people" in asked["subject"]
+    assert "companies under 20 people" in asked["reason"].splitlines()[0] and RULE["new_rule"] in asked["reason"]
+
+
+def test_a_no_from_a_misunderstanding_is_asked_once_more(tmp_path):
+    """The first no counts as a no: nothing leaves. The second request says what was misread. Only its yes opens the gate."""
+    w = small_run(tmp_path, [NOT_NEEDED, ("approved", "")], TWICE)
+    first, second = w.of("teamchat_request_approval")
+    assert "req-1" in second["reason"] and "does not need approval" in second["reason"] and second["subject"] == "pilot:b1:tool-x"
+    order, = [x for x in w.of("crm_submit_delivery_order") if x["lead_id"] == "b1"]
+    assert order["approval_id"] == "req-2"
+    kinds = [t for t, a in w.writes]
+    assert to_b1(w)[0][0] > len(kinds) - 1 - kinds[::-1].index("teamchat_request_approval")
+
+
+@pytest.mark.parametrize("says,asked", [([NOT_NEEDED, NOT_NEEDED], 2), ([("rejected", "No. I do not want this customer."), ("approved", "")], 1)])
+def test_a_clear_no_and_a_second_no_are_the_end(tmp_path, says, asked):
+    w = small_run(tmp_path, says, TWICE)
+    assert len(w.of("teamchat_request_approval")) == asked and not to_b1(w)
+    assert w.stage["b1"] == "handed_to_owner"
+
+
+def test_a_waiting_letter_is_not_called_finished(tmp_path):
+    w = small_run(tmp_path, "approved")
+    letter = next(a for a in w.answers if a.get("event_id") == "L1")
+    assert letter["status"] == "deferred"
+
+
+def test_the_tool_wants_a_number_as_subject(tmp_path):
+    w = PracticeWorld()
+    w.plain_subjects = False
+    asyncio.run(rehearse.play(tmp_path, w, rehearse.serve(w), gap=0.8, letters=SMALL))
+    assert [r["subject"] for r in w.requests.values()] == ["pilot:b1:tool-x"]
     assert [x["lead_id"] for x in w.of("crm_submit_delivery_order")] == ["b1"]
 
 

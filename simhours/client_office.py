@@ -1,7 +1,7 @@
 """The office for a client in Sim Hours: read the client first, then answer letters, then do the quiet work.
 
 Sim Hours moves its clock on as soon as a letter is answered. So we answer a letter when its work is DONE, or after
-50 seconds with "deferred": then the work goes on and is kept. "handled" is said only for finished work.
+50 seconds with "deferred": then the work goes on and is kept. A letter that waits for the owner's written yes is also "deferred". "handled" is said only for finished work.
 """
 import asyncio
 import json
@@ -182,7 +182,7 @@ class ClientOffice(Office):
         self.world.copy_books()
         row = eng.db.one("SELECT status, note FROM events WHERE id=?", id)
         left = eng.db.val(f"SELECT count(*) FROM events WHERE status='new' AND due_at<=? AND type NOT IN {QUIET}", now)
-        if row["status"] != "done" or left:
+        if row["status"] != "done" or left or eng.waits_for_yes(company, id):
             return {"status": "deferred", "summary": "it is kept, and I go on with it"}
         return {"status": "handled", "summary": str(row["note"])[:300]}
 

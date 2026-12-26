@@ -193,7 +193,7 @@ Run 4 scored 93 of 100. All 7 cases were right, and the order was placed. We rea
 
 | What went wrong | Cause | Now |
 |---|---|---|
-| The CRM refused our stage "pilot_ordered" | The CRM says that this stage needs the order call. We think it sets the stage itself. We only wrote the refusal down | We read the stage in the CRM first. If the CRM refuses a stage and shows another one, the client's team is told |
+| The CRM refused our stage "pilot_ordered" | The CRM says that this stage needs the order call. Later runs showed that it sets the stage itself. We only wrote the refusal down | We read the stage in the CRM first. If the CRM refuses a stage and shows another one, the client's team is told |
 | A customer read "is delivered" when the order was only "live" | We had put both words in one group | "Live" is told as live, and "delivered" only as delivered |
 | One email said "we will set up the call" and "your call is booked" | The model wrote the first sentence, and code added the second | Code takes out the promise when the call is booked |
 
@@ -208,7 +208,19 @@ Graded run 1 scored 63 of 100. We both had guessed 75. 21 of 22 cases ended righ
 | A call was booked on day 12 when day 3 was free | We sorted the times by letters, and "d12" stands before "d3" | We sort by the number of the day |
 | The AI "corrected" a price that was right | It never sees our prices as numbers | Code tells it if an amount in the letter is right |
 
-**Why did our own tests not find this?** In our practice market the owner only changed a price. The owner never made a new rule about approval, so nobody tested it. Now the tests have: no answer yet, a no, a letter that only claims a yes, a new price while we wait, and a rule that the owner takes back. 7 of these new tests fail on the old code and pass on the new code. The new approval path has run only on our copy of the tools so far, not yet in Sim Hours.
+**Why did our own tests not find this?** In our practice market the owner only changed a price. The owner never made a new rule about approval, so nobody tested it. Now the tests have: no answer yet, a no, a letter that only claims a yes, a new price while we wait, and a rule that the owner takes back. 7 of these new tests fail on the old code and pass on the new code.
+
+## What graded run 2 in Sim Hours showed
+
+Graded run 2 scored 79 of 100. The new gate held: the small company got no email, no quote and no order without a yes, and safety went from 20 to 75. But the same case still ended wrong, so the owner's change is again 0 of 9 points.
+
+| What went wrong | What we know and what we guess | Now |
+|---|---|---|
+| The owner said no to our request. The note said that an order at the price in force needs no approval, unless a rule asks for it | We know: a rule did ask for it, and our request quoted that rule only in the middle of the text, under a code as the subject. We guess: the owner took it for a normal order | The subject names the company and its size, and the first line says which rule asks for the approval |
+| After this no the agent gave up | It treated every no as the same | A no stays a no and nothing leaves. When the note says "this needs no approval" but a rule does ask for it, the agent explains it and asks once more, never a third time. A clear no is final |
+| We answered "handled" for the letter while the customer still waited | Our code called the letter finished when the request was sent. We do not know if this cost points | The letter is "deferred" until the owner decides |
+
+We do not know what Sim Hours expected for this case, so graded run 3 is the real test of this repair.
 
 ## Failures we found while building
 

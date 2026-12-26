@@ -29,7 +29,8 @@ class PracticeWorld:
         self.stopped_people, self.bookings, self.calendar_down, self.discounts, self.halted = set(), {}, calendar_down, set(discounts), False
         self.order_state, self.slow = "accepted", None
         self.requests, self.looked = {}, []    # approval requests; `owner_says` is what the owner decides when the chat letter comes
-        self.owner_says = "approved"
+        self.owner_says = "approved"          # a list: one decision for each chat letter, each with its note
+        self.plain_subjects = True            # False: the tool refuses a subject with spaces
         self.slots = ["s-d1-1000", "s-d3-1000", "s-d5-1400"]
         self.refuses = set()                   # (prospect, stage) that the CRM does not take
         self.thinks, self.one_at_a_time = 0, asyncio.Lock()
@@ -189,6 +190,8 @@ class PracticeWorld:
 
         @tool
         def teamchat_request_approval(channel: str, subject: str, amount: int, reason: str, idempotency_key: str) -> dict:
+            if not w.plain_subjects and " " in subject:
+                return {"ok": True, "data": {"status": "error", "response": {"error": "invalid_subject"}, "tool": "teamchat_request_approval"}, "error": None}
             return w.write("teamchat_request_approval", locals_of(channel=channel, subject=subject, amount=amount, reason=reason, idempotency_key=idempotency_key), lambda: ok("teamchat_request_approval", w.requests.setdefault(f"req-{len(w.requests) + 1}", {"approval_id": f"req-{len(w.requests) + 1}", "subject": subject, "amount": amount, "status": "pending"})))
 
         @tool

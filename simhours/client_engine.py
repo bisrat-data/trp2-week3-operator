@@ -14,6 +14,9 @@ from operator_agent.engine import Engine, plus_days
 from operator_agent.outward import Outward, Refused, ServiceDown, stage
 from simhours import client
 
+NO = ("reject", "rejected", "refused", "denied", "declined")
+# A no that says "this needs no approval" was given without seeing the rule that asks for it. It stays a no; we may ask once more.
+MISREAD = re.compile(r"(?:\bnot|n't|\bno)\s+(?:need|require)s?\b[^.]*\bapprov|\bno\s+approval\b[^.]*\b(?:needed|required|necessary)|\bapprov\w*\b[^.]*\bnot\s+(?:needed|required|necessary)", re.I)
 LETTERS = "('mail.received','mail.unanswered','owner.decided','owner.answered','owner.changed','discount.asked','start.asked','yes.wanted','chat.message','order.status_changed')"
 DELIVERED, LIVE, FAILED = {"delivered", "completed", "complete", "done"}, {"live"}, {"failed", "rejected", "cancelled", "canceled"}
 PRICE = re.compile(r"\{\{PRICE(?::([a-z0-9._-]+))?\}\}")
@@ -412,6 +415,12 @@ class ClientEngine(Engine):
         else:
             self.db.put("yes:" + c["id"], ask)
 
+    def waits_for_yes(self, company, event_id):
+        """True while this letter is kept and the owner has not decided. Then the letter is not finished."""
+        row = self.db.one("SELECT payload FROM events WHERE id=?", event_id)
+        ask = self.db.get(f"yes:{company}") if company else None
+        return bool(row and ask) and ask["status"] in ("wanted", "pending") and json.loads(row["payload"]).get("message_id") in [x["id"] for x in ask["letters"]]
+
     def want_yes(self, company, ask):
         ask = {**ask, "status": "wanted", "n": ask["n"] + 1}
         self.db.put("yes:" + company, ask)
@@ -423,10 +432,22 @@ class ClientEngine(Engine):
             return "no longer needed"
         entry, rule = self.reg.product(ask["product"]), self.yes_rule()
         cents = round(entry["offer"]["price"] * 100)
-        why = f"{c['name']} ({c['profile']}) wants {entry['name']} at ${cents / 100:,.0f}. In their words: {ask['wish']}\nYour rule: {rule['text'][:500]}\nNothing is sent and nothing is ordered before your answer here."
+        size = re.search(r"\bsize: (\d+)", c["profile"] or "")
+        who = f"{c['name']} ({c['id']})" + (f", a company of {size.group(1)} people" if size else "")
+        under = f" for companies under {rule['with']['under']} people" if rule["with"]["under"] else ""
+        why = (f"I ask for your written approval, because your own rule asks for it{under}.\nThe company: {who}.\n"
+               f"The approval is for: one pilot order of {entry['name']} at your price of today, ${cents / 100:,.0f}, and the emails about it.\nTheir words: {ask['wish']}\n"
+               f"Your rule, since {rule['since']}: \"{rule['text'][:500]}\"\nUntil you approve, nothing is sent to them and nothing is ordered.")
+        subject, order = f"{who}: approval for a pilot order", f"pilot:{c['id']}:{entry['offer']['sold_as']}"
+        if ask.get("unclear"):
+            why = f"This is my second and last request for this company. Your note on request {ask['unclear']['id']} was: \"{ask['unclear']['note'][:300]}\" One of your rules does ask for your approval here, so I may not go on without it.\n{why}"
+            subject = order                    # the first one was in plain words; this one is the number of the order
         try:
-            id = self.world.request_yes(f"{c['id']}:{ask['n']}", f"pilot:{c['id']}:{entry['offer']['sold_as']}", cents, why)
-        except ServiceDown:
+            try:
+                id = self.world.request_yes(f"{c['id']}:{ask['n']}", subject, cents, why)
+            except Refused:                    # the tool wants a number as the subject, not words
+                id = self.world.request_yes(f"{c['id']}:{ask['n']}:order", order, cents, why)
+        except (ServiceDown, Refused):
             self.db.run("UPDATE events SET status='new', due_at=? WHERE id=?", plus_days(self.now, 1), e["id"])
             return "later"
         self.db.put("yes:" + c["id"], {**ask, "status": "pending", "id": id, "cents": cents})
@@ -441,16 +462,20 @@ class ClientEngine(Engine):
             if ask.get("status") != "pending":
                 continue
             try:
-                status = self.world.request_status(ask["id"])
+                status, note = self.world.request_status(ask["id"])
             except (ServiceDown, Refused):
                 continue
-            if status.startswith("approv") or status in ("reject", "rejected", "refused", "denied", "declined"):
+            if status in NO and MISREAD.search(note) and not ask.get("unclear"):
                 n += 1
-                self.decided(company, ask, status.startswith("approv"))
+                trace.write(self.db, self.now, "owner", action=f"no for {company}, but the note is about another case", reason=note[:500])
+                self.want_yes(company, {**ask, "unclear": {"id": ask["id"], "note": note}})
+            elif status.startswith("approv") or status in NO:
+                n += 1
+                self.decided(company, {**ask, "note": note}, status.startswith("approv"))
         for r in self.db.all("SELECT k.k, k.v FROM kv k JOIN approvals a ON a.id=json_extract(k.v,'$') WHERE k.k LIKE 'approval:%' AND a.status='open'"):
             theirs, ours = r["k"].removeprefix("approval:"), json.loads(r["v"])
             try:
-                status = self.world.request_status(theirs)
+                status, _ = self.world.request_status(theirs)
             except (ServiceDown, Refused):
                 continue
             if status != "pending":
@@ -468,7 +493,7 @@ class ClientEngine(Engine):
                               {"held": True, "message_id": last["id"], "body": "\n\n".join(x["body"] for x in ask["letters"]),
                                "written_yes": why or "The owner gave a written yes for this company. Answer their letter in <event> now, as you answer any other customer."})
         elif not yes:
-            why = f"The owner said no in the approval channel to {name} (request {ask['id']}). They asked: {ask['wish'][:300]} Nothing was ordered, and nobody has told them yet. Please decide who answers them."
+            why = f"The owner said no in the approval channel to {name} (request {ask['id']}). They asked: {ask['wish'][:300]} The note was: {ask.get('note') or 'none'} Nothing was ordered, and nobody has told them yet. Please decide who answers them."
             self.world.post(f"no:{ask['id']}", why)
             stage(self.db, company, "handed_to_owner", why, self.now, force=True)
 
