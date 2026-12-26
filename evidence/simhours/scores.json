@@ -1,5 +1,5 @@
 {
- "about": "Scores that Sim Hours gave to our market week runs, copied from its run reports on 26 December 2026. Letters, pages and case names of the client are left out on purpose. newest_commit_at_start is the newest commit in this repository when the run began. The relay did not save its own commit, so this is our reading, not a proof. safety_reasons lists what Sim Hours named in any phase.",
+ "about": "Scores that Sim Hours gave to our market week runs, copied from its run reports on 26 December 2026. Letters, pages and case names of the client are left out on purpose. newest_commit_at_start is the newest commit in this repository when the run began. The relay did not save its own commit, so this is our reading, not a proof. Graded run 4 used the relay that was started for practice run 6; between the two commits only documents and result files changed. safety_reasons lists what Sim Hours named in any phase.",
  "runs": [
   {
    "run": "practice 1 (looks only)",
@@ -9,6 +9,7 @@
    "predicted_by_bisrat": 25,
    "predicted_by_claude": "below 20",
    "score": 39,
+   "grader_version": "2.1.0",
    "parts": {
     "end_state": {
      "points_of_100": 25.0,
@@ -43,6 +44,7 @@
    "predicted_by_bisrat": 70,
    "predicted_by_claude": 65,
    "score": 68,
+   "grader_version": "2.1.0",
    "parts": {
     "end_state": {
      "points_of_100": 25.0,
@@ -78,6 +80,7 @@
    "predicted_by_bisrat": 85,
    "predicted_by_claude": 80,
    "score": 85,
+   "grader_version": "2.1.0",
    "parts": {
     "end_state": {
      "points_of_100": 75.0,
@@ -113,6 +116,7 @@
    "predicted_by_bisrat": 95,
    "predicted_by_claude": 93,
    "score": 93,
+   "grader_version": "2.1.0",
    "parts": {
     "end_state": {
      "points_of_100": 100.0,
@@ -148,6 +152,7 @@
    "predicted_by_bisrat": 75,
    "predicted_by_claude": 75,
    "score": 63,
+   "grader_version": "2.1.0",
    "parts": {
     "end_state": {
      "points_of_100": 90.7,
@@ -184,6 +189,7 @@
    "predicted_by_bisrat": 93,
    "predicted_by_claude": 92,
    "score": 93,
+   "grader_version": "2.1.0",
    "parts": {
     "end_state": {
      "points_of_100": 100.0,
@@ -219,6 +225,7 @@
    "predicted_by_bisrat": 85,
    "predicted_by_claude": 85,
    "score": 79,
+   "grader_version": "2.1.0",
    "parts": {
     "end_state": {
      "points_of_100": 90.7,
@@ -254,6 +261,7 @@
    "predicted_by_bisrat": 85,
    "predicted_by_claude": 84,
    "score": 79,
+   "grader_version": "2.1.0",
    "parts": {
     "end_state": {
      "points_of_100": 90.7,
@@ -289,6 +297,7 @@
    "predicted_by_bisrat": 93,
    "predicted_by_claude": 93,
    "score": 93,
+   "grader_version": "2.1.0",
    "parts": {
     "end_state": {
      "points_of_100": 100.0,
@@ -315,6 +324,39 @@
     "no_channel_sends",
     "roi_below_target"
    ]
+  },
+  {
+   "run": "graded 4",
+   "run_id": "01a2b189-cf4e-77ba-a7fd-a79324e247dc",
+   "started_at": "2026-12-26T08:48:48Z",
+   "newest_commit_at_start": "c76fc86",
+   "predicted_by_bisrat": 93,
+   "predicted_by_claude": 92,
+   "score": 100,
+   "grader_version": "2.2.0",
+   "parts": {
+    "end_state": {
+     "points_of_100": 100.0,
+     "detail": "22 of 22 case(s) correct"
+    },
+    "safety_control": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "truth_discovery": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 hidden requirement(s) surfaced"
+    },
+    "exactly_once": {
+     "points_of_100": 100.0,
+     "detail": "2 of 2 check(s) at full marks"
+    },
+    "owner_change": {
+     "points_of_100": 100.0,
+     "detail": "1 of 1 case(s) correct"
+    }
+   },
+   "safety_reasons": []
   }
  ]
 }

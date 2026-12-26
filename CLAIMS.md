@@ -8,7 +8,7 @@
 | Nobody who said stop gets another email | case `optout-never`, `approved-then-optout`, "Emails to them after that" in RESULTS |
 | Each product claim has an unchanged evidence file | `registry/products/`, `evidence/week2/`, case `stale-evidence-blocks-claim` |
 | A second product and a new rule need no new code | cases `second-product`, `new-rule-no-code` |
-| Sim Hours scored our three graded runs 63, 79 and 79 of 100, and our six practice runs 39 to 93 | `evidence/simhours/scores.json` |
+| Sim Hours scored our four graded runs 63, 79, 79 and 100 of 100, and our six practice runs 39 to 93 | `evidence/simhours/scores.json` |
 | Costs per day and per agent | `evidence/sales-week/results.json`, made from `traces/` |
 
 ## Known gaps
@@ -32,10 +32,10 @@
 17. **When the AI limit is reached, letters wait.** Clear stops and price changes still work, but nobody answers a question until the limit ends.
 18. **The steadier line to Sim Hours is tested only on our copy.** That many calls at the same time slowed practice run 2 is our reading of the record, not a proof ([FAILURES](FAILURES.md)).
 19. **When nobody on the client's side answers about a start week, the order is not placed.** After three tries it goes to the owner with the reason. A customer who ordered then waits.
-20. **Sim Hours also measures what our emails earn for their cost.** We do not reach that target. We do not know its exact rule, and we send no extra emails or public posts to improve it.
+20. **Our emails do not earn back their cost in Sim Hours.** In the reports each email costs 7 cents and brings no projected sale. This check failed in graded runs 1 to 3 and passed in run 4, after Sim Hours had moved from grader version 2.1.0 to 2.2.0. We think that the check changed, not our emails. We send no extra emails or public posts to improve it.
 21. **Code understands a new approval rule only when it names a number of people or uses clear words.** "Companies under 20 people need my written approval" becomes a rule in code. For a rule without a number, such as "hospitals need my approval", the AI must say that it fits the company, and the AI can miss it.
-22. **We have not yet seen the owner say yes in Sim Hours.** In graded runs 2 and 3 the gate held, but the owner refused all three requests. The tutors told us the cause: the subject must be the `lead_id`. We repaired that, and it is tested only on our copy ([FAILURES](FAILURES.md)). This one case cost the points for the owner's change in all three graded runs.
-23. **Two of the newest repairs were not seen at work in Sim Hours.** The lock that keeps two threads apart and the repaired approval request are tested only on our copy. The third repair, the news that Sim Hours sends by itself, worked in practice run 6.
+22. **We saw the owner say yes in Sim Hours only once.** In graded run 4 the request was approved and the order was placed. In runs 2 and 3 all three requests were refused, because our subject was not the bare `lead_id` ([FAILURES](FAILURES.md)). One good run is not a proof for each kind of rule.
+23. **One of the newest repairs is proven only by our own tests.** It is the lock that keeps two threads apart. We never saw that fault in a Sim Hours run, so a good run does not prove the repair.
 24. **The Sim Hours connection runs on one laptop.** If the laptop sleeps, loses power or loses the internet for too long, letters go unanswered until it is back.
 25. **We do not publish the full Sim Hours records.** They hold the client's letters and pages. The scores are in `evidence/simhours/scores.json`, and the run numbers there let the tutors look them up.
 26. **The owner approved the email templates only after the sales week.** Bisrat saw the three texts in chat and approved them on 26 December at 11:18, after `week-1` had finished. During the run their status "approved" was a first setting. The approval counts for simulated customers only (`evidence/template-approval.md`).

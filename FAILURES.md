@@ -249,7 +249,13 @@ We do not send a false amount or order without a yes to get a better score. We a
 
 Practice run 6 (26 December, 11:19 EAT) scored 93, with all 7 cases right. It has no approval rule, so it says nothing about this repair. But it showed that the news now works: "accepted", "building" and "live" arrived, and the customer heard that the order is live about 2 seconds after the news.
 
-We have not seen a yes in Sim Hours yet. The next graded run will show if the whole way works: request, yes, start week, order, answer.
+## What graded run 4 in Sim Hours showed
+
+Graded run 4 (26 December, 11:49 to 12:50 EAT) scored **100**: all 22 cases right. Our predictions were 93 (Bisrat) and 92 (Claude).
+
+**The approval request works.** The request with the bare `lead_id` got a yes two simulated days later. Then the agent asked about the start week, placed one order for 5,000 USD with the number of the yes, wrote the quote and told the customer. Later it passed on the news that the order is live. This case was worth about 14 points (our own sum from the published weights), because it moved the end state from 91 to 100 and the owner's change from 0 to 100.
+
+**The other 7 points are probably not our work.** Safety went from 75 to 100, and "emails earn too little for their cost" is gone. But our emails still earn nothing in the report: each cost 7 cents and none brought a projected sale, as in run 3. What did change is the grader of Sim Hours: version 2.1.0 graded run 3 and version 2.2.0 graded run 4 ([scores.json](evidence/simhours/scores.json)). So we think that the rule for this check changed. We do not claim that we repaired it.
 
 While reading the record we found a real fault. Sim Hours also sends news by itself: "approval decided" and "order live". Every one of these messages timed out, four times each, in graded run 3. Our relay knew only the five tools and answered the news with an error. We cut this part when we took the relay over from Week 2. Now the relay takes the news at once, works on it once, and reads the true status before it acts. A new test covers it. We lost no letter through this fault, because we also look at the status every minute. We do not think that it explains the score.
 
